@@ -3,71 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luong Quang TungTung - Portfolio</title>
+    <title>Luong Quang Tung - Portfolio</title>
+    <meta name="description" content="Portfolio of Luong Quang Tung, a Mathematics and Informatics student focused on Java backend development, data analysis, and optimization.">
     <link rel="icon" href="./image/logo.png" type="image/png">
+    <script>
+        const storedTheme = localStorage.getItem('theme');
+        const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+            document.documentElement.classList.add('light-mode');
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
 </head>
 <body>
     <div id="header">
         <div class="container">
             <nav>
-                <img src="./image/SnapBG.ai_1743695056322.png" class="logo">
+                <a href="#header" class="brand">
+                    <img src="./image/SnapBG.ai_1743695056322.png" class="logo" alt="Luong Quang Tung logo" width="1280" height="346">
+                </a>
+
                 <ul id="sidemenu">
-                    <li><a href="#header"> Home </a></li>
-                    <li><a href="#about"> About </a></li>
-                    <li><a href="#services"> Services </a></li>
-                    <li><a href="#portfolio"> Portfolio </a></li>
-                    <li><a href="#contact"> Contact </a></li>
-                    <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="menu-control">
+                        <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </li>
                 </ul>
-                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+
+                <div class="nav-actions">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
             </nav>
 
             <div class="header-text">
-                <p>
-                    Mathematics and Informatics
-                    <!-- <img src="./img/flag.png" alt="USA Flag" style="width:100px; height:auto;"> -->
-                </p>
-                <p>I'm a student at Hanoi University of Science</p>
-                <h1>Hi, I'm <span>Luong Quang Tung</span><br> From VietNam</h1>
+                <p class="eyebrow">Mathematics & Informatics Student</p>
+                <p class="eyebrow">Java Backend Developer</p>
+                <h1>Hi, I'm <span>Luong Quang Tung</span><br>Architecting Scalable Backend Solutions.</h1>
+                <p class="hero-copy">I leverage mathematical logic and the Java ecosystem to build robust, optimized server-side applications.</p>
+                <div class="hero-actions">
+                    <a href="#portfolio" class="btn btn2">View my work</a>
+                    <a href="#contact" class="btn">Contact me</a>
+                </div>
             </div>
         </div>
     </div>
-<!-- ----------------- ABOUT ----------------- -->
+
     <div id="about">
         <div class="container">
             <div class="row">
                 <div class="about-col-1">
-                    <img src="./image/IMG_0931.JPG" alt="">
+                    <img src="./image/DSCF0888.JPG" alt="Portrait of Luong Quang Tung" width="1536" height="2048" loading="lazy" decoding="async">
                 </div>
                 <div class="about-col-2">
-                    <h1 class="sub-title">About Me</h1>
-                    <p>I'm a chill guy</p>
-
+                    <p class="section-kicker">About Me</p>
+                    <h1 class="sub-title">Calm mindset. Logical moves.</h1>
+                    <p class="about-copy">I am a Mathematics and Informatics student at Hanoi University of Science (VNU-HUS). 
+                        My academic background focuses on statistical analysis and algorithmic optimization, 
+                        which directly shapes how I approach software design.</p>
                     <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                        <button class="tab-links active-link" type="button" data-tab="skills">Skills</button>
+                        <button class="tab-links" type="button" data-tab="experience">Experience</button>
+                        <button class="tab-links" type="button" data-tab="education">Education</button>
                     </div>
+
                     <div class="tab-contents active-tab" id="skills">
                         <ul>
-                            <li><span>University entrance exam score</span><br>Score: 25.85</li>
-                            <li><span>Swimming</span><br>Encouragement prize in provincial swimming competition</li>
+                            <li><span>Backend</span><br>Java Core, Spring Boot Framework, Maven</li>
+                            <li><span>Data & Math</span><br>R Studio, Multivariate Analysis, Optimization Models</li>
+                            <li><span>Tools</span><br>MySQL, Git/GitHub, Postman, PostgreSQL</li>
                         </ul>
                     </div>
 
                     <div class="tab-contents" id="experience">
                         <ul>
-                            <li><span>2023 - 2024</span><br>HTML 5 & CSS Basic</li>
-                            <li><span>2024 - 2025</span><br>Java Core & OOP Basic</li>
+                            <li><span>2023 - 2024</span><br>HTML5, CSS, responsive static websites</li>
+                            <li><span>2024 - 2025</span><br>Java Core, OOP fundamentals, Big Data & AI training (Samsung Innovation Campus)</li>
+                            <li><span>2025 - Current</span><br>Backend development with Spring Boot framework, RESTful APIs, and Statistical Data Analysis (R Studio)</li>
                         </ul>
                     </div>
 
                     <div class="tab-contents" id="education">
                         <ul>
                             <li><span>2023 - Current</span><br>Hanoi University of Science - VNU</li>
-                            <li><span>2020</span><br>Thai Hoa High School</li>
+                            <li><span>2020 - 2023</span><br>Thai Hoa High School</li>
                         </ul>
                     </div>
                 </div>
@@ -75,162 +108,171 @@
         </div>
     </div>
 
-<!-- ----------------- SERVICES ----------------- -->
+    <div id="services">
+        <div class="container">
+            <p class="section-kicker">What I Do</p>
+            <h1 class="sub-title">Useful help, no overcomplication.</h1>
 
-<div id="services">
-    <div class="container">
-        <h1 class="sub-title">My Services</h1>
-
-        <div class="services-list">
-            <div>
-                <i class="fa-solid fa-flag-usa"></i>
-                <h2>Math Tutor</h2>
-                <p>I am confident in my math knowledge, and can help students improve their math.</p>
-                <a href="#">Learn more</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-language"></i>
-                <h2>NON</h2>
-                <p>...</p>
-                <a href="#">Learn more</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-face-kiss"></i>
-                <h2>NON</h2>
-                <p>...</p>
-                <a href="#">Learn more</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ----------------- PORTFOLIO ------------------->
-
-<div id="portfolio">
-    <div class="container">
-        <h1 class="sub-title">My Work</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="./image/IMG_0101.PNG" alt="">
-                <div class="layer">
-                    <h3>Math Tutor</h3>
-                    <p>Hire me because cheap and quality.</p>
-                    <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="services-list">
+                <div>
+                    <i class="fa-solid fa-server"></i>
+                    <h2>Backend Engineering</h2>
+                    <p>Building secure and high-performance APIs using Java/Spring Boot.</p>
+                    <a href="#contact">Ask for tutoring</a>
                 </div>
-            </div>
-            <div class="work">
-                <img src="./image/IMG_4050.JPG" alt="">
-                <div class="layer">
-                    <h3>Swimming Instructor</h3>
-                    <p>Believe me, I can teach you swimming.</p> 
-                    </p>
-                    <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <div>
+                    <i class="fa-solid fa-database"></i>
+                    <h2>Database Design</h2>
+                    <p>Designing and optimizing relational database schemas (MySQL) and managing data integrity.</p>
+                    <a href="#portfolio">See examples</a>
                 </div>
-            </div>
-            <div class="work">
-                <img src="./image/chillguy.png" alt="">
-                <div class="layer">
-                    <h3>where you can say anything</h3>
-                    <p>I am a chill guy, so I can listen to you.</p>
-                    <p>But I can't help you with your problems.</p>
-                    </p>
-                    <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <div>
+                    <i class="fa-solid fa-square-root-variable"></i>
+                    <h2>Data & Optimization</h2>
+                    <p>Applying computer science mathematics and R Studio to analyze data structures and optimize system logic.</p>
+                    <a href="#contact">Start a chat</a>
                 </div>
             </div>
         </div>
-        <a href="#" class="btn">See more</a>
     </div>
-</div>
 
-<!-- ----------------- CONTACT ----------------- -->
- <div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">Contact Me</h1>
-                <p><i class="fa-solid fa-paper-plane"></i>tungquang2573@gmail.com</p>
-                <p><i class="fa-solid fa-mobile-screen-button"></i>0372498550</p>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/tungquang2612"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.threads.net/@tquang_mitsdiu?hl=vi"><i class="fa-brands fa-threads"></i></a>
-                    <a href="https://www.instagram.com/tquang_mitsdiu/"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/tquang39"><i class="fa-brands fa-github"></i></a>
+    <div id="portfolio">
+        <div class="container">
+            <p class="section-kicker">Selected Work</p>
+            <h1 class="sub-title">Small things I can do well.</h1>
+            <div class="work-list">
+                <div class="work">
+                    <img src="./image/IMG_0101.PNG" alt="Dynamic quiz platform preview" width="1242" height="2182" loading="lazy" decoding="async">
+                    <div class="layer">
+                        <h3>Dynamic Quiz Platform Backend</h3>
+                        <p>A robust backend application developed using Java and Spring Boot. 
+                            Features comprehensive RESTful APIs, secure data validation, and optimized relational database design with MySQL/PostgreSQL.</p>
+                        <a href="#contact" aria-label="Contact for backend development"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
-                <a href="" download class="btn btn2">Download my CV</a>
+                <div class="work">
+                    <img src="./image/pj2.png" alt="Early academic warning system preview" width="287" height="437" loading="lazy" decoding="async">
+                    <div class="layer">
+                        <h3>Early Academic Warning System</h3>
+                        <p>An analytical system leveraging the Random Forest algorithm in R Studio to process academic datasets and optimize early intervention predictions for students.</p>
+                        <a href="#about" aria-label="Read more about data analytics"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="./image/chillguy.png" alt="Algorithmic optimization illustration" width="614" height="1000" loading="lazy" decoding="async">
+                    <div class="layer">
+                        <h3>Algorithmic Optimization</h3>
+                        <p>Optimizing algorithms for better performance and efficiency.</p>
+                        <a href="#contact" aria-label="Contact Luong Quang Tung"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
             </div>
-            <div class="contact-right">
-                <form name="submit-to-google-sheet">
-                    <input type="text" name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                    <button type="submit" class="btn btn2">Submit</button>
-                </form>
-                <span id="msg"></span>
-            </div>
+            <a href="https://github.com/tquang39" class="btn" target="_blank" rel="noopener">See GitHub</a>
         </div>
     </div>
 
-    <div class="copyright">
-        <p>Copyright © Quang Tung. Made with <i class="fa-solid fa-face-kiss-wink-heart"></i> by votomcocanxi</p>
+    <div id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="contact-left">
+                    <p class="section-kicker">Contact</p>
+                    <h1 class="sub-title">Let's make hard things simpler.</h1>
+                    <p><i class="fa-solid fa-paper-plane"></i>tungquang2573@gmail.com</p>
+                    <p><i class="fa-solid fa-mobile-screen-button"></i>0372498550</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/tungquang2612" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.threads.net/@tquang_mitsdiu?hl=vi" aria-label="Threads" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a>
+                        <a href="https://www.instagram.com/tquang_mitsdiu/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/tquang39" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    <a href="#contact" class="btn btn2">Send a message</a>
+                </div>
+                <div class="contact-right">
+                    <form name="submit-to-google-sheet">
+                        <input type="text" name="Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn2">Submit</button>
+                    </form>
+                    <span id="msg"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>Copyright © Quang Tung <i class="fa-solid fa-heart"></i></p>
+        </div>
     </div>
-
- </div>
-
-
-
-
 
     <script>
-        var tablinks = document.getElementsByClassName('tab-links');
-        var tabcontents = document.getElementsByClassName('tab-contents');
-        function opentab(tabname) {
-            for (tablink of tablinks) {
+        const tablinks = document.getElementsByClassName('tab-links');
+        const tabcontents = document.getElementsByClassName('tab-contents');
+        const sidemenu = document.getElementById('sidemenu');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const openMenuButton = document.querySelector('.open-icon');
+        const closeMenuButton = document.querySelector('.close-icon');
+
+        function opentab(tabButton, tabname) {
+            for (const tablink of tablinks) {
                 tablink.classList.remove('active-link');
             }
 
-            for (tabcontent of tabcontents) {
+            for (const tabcontent of tabcontents) {
                 tabcontent.classList.remove('active-tab');
             }
-            
-            event.currentTarget.classList.add('active-link');
+
+            tabButton.classList.add('active-link');
             document.getElementById(tabname).classList.add('active-tab');
         }
+
+        for (const tablink of tablinks) {
+            tablink.addEventListener('click', () => {
+                opentab(tablink, tablink.dataset.tab);
+            });
+        }
+
+        function setTheme(theme) {
+            document.documentElement.classList.toggle('light-mode', theme === 'light');
+            themeIcon.className = theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            localStorage.setItem('theme', theme);
+        }
+
+        setTheme(document.documentElement.classList.contains('light-mode') ? 'light' : 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.classList.contains('light-mode') ? 'dark' : 'light';
+            setTheme(nextTheme);
+        });
+
+        openMenuButton.addEventListener('click', () => {
+            sidemenu.classList.add('is-open');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            sidemenu.classList.remove('is-open');
+        });
     </script>
 
     <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzhyYf5xhpSUc0N7jxexPf83PXnyixGeGVJtzq5eXjNBJPqFgGr7i73MEMuNoh4LQXtSg/exec';
+        const form = document.forms['submit-to-google-sheet'];
+        const msg = document.getElementById('msg');
 
-        var sidemenu = document.getElementById('sidemenu');
-
-        function openmenu() {
-            sidemenu.style.right = "0";
-        }
-
-        function closemenu() {
-            sidemenu.style.right = "-200px";
-        }
-
-    </script>
-
-    <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzhyYf5xhpSUc0N7jxexPf83PXnyixGeGVJtzq5eXjNBJPqFgGr7i73MEMuNoh4LQXtSg/exec'
-        const form = document.forms['submit-to-google-sheet']
-        const msg = document.getElementById('msg')
-  
         form.addEventListener('submit', e => {
-            e.preventDefault()
+            e.preventDefault();
             fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-            .then(response => {
-                msg.innerHTML = "Thanks for submitting your message. I'll get back to you soon."
-                setTimeout(function(){
-                    msg.innerHTML = ""
-                }, 5000)
-                form.reset()
-                console.log('Success!', response)
-            })
-            .catch(error => console.error('Error!', error.message))
-        })
+                .then(response => {
+                    msg.innerHTML = "Thanks for submitting your message. I'll get back to you soon.";
+                    setTimeout(function(){
+                        msg.innerHTML = '';
+                    }, 5000);
+                    form.reset();
+                    console.log('Success!', response);
+                })
+                .catch(error => console.error('Error!', error.message));
+        });
     </script>
-
 </body>
 </html>
