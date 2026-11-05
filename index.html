@@ -3,30 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luong Quang Tung - Portfolio</title>
-    <meta name="description" content="Portfolio of Luong Quang Tung, a Mathematics and Informatics student focused on Java backend development, data analysis, and optimization.">
+    <title>Luong Quang Tung | Java Backend Developer &amp; Portfolio</title>
+
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Portfolio of Luong Quang Tung, a Mathematics and Informatics student at VNU-HUS focused on Java backend development, data analysis, and algorithmic optimization.">
+    <meta name="keywords" content="Luong Quang Tung, Java Backend Developer, Spring Boot, Mathematics and Informatics, VNU-HUS, R Studio, MySQL, PostgreSQL">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/">
     <link rel="icon" href="./image/logo.png" type="image/png">
-    <script>
-        const storedTheme = localStorage.getItem('theme');
-        const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
-        if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
-            document.documentElement.classList.add('light-mode');
-        }
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:site_name" content="Luong Quang Tung Portfolio">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://tquang39.github.io/Personal-Porfolio/">
+    <meta property="og:title" content="Luong Quang Tung | Java Backend Developer">
+    <meta property="og:description" content="Architecting scalable backend solutions with Java, Spring Boot, and mathematical optimization.">
+    <meta property="og:image" content="https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="2048">
+    <meta property="og:image:alt" content="Portrait of Luong Quang Tung">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Luong Quang Tung | Java Backend Developer">
+    <meta name="twitter:description" content="Architecting scalable backend solutions with Java, Spring Boot, and mathematical optimization.">
+    <meta name="twitter:image" content="https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG">
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Luong Quang Tung",
+      "url": "https://tquang39.github.io/Personal-Porfolio/",
+      "image": "https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG",
+      "jobTitle": "Java Backend Developer",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Hanoi University of Science, Vietnam National University"
+      },
+      "knowsAbout": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "PostgreSQL",
+        "RESTful APIs",
+        "R Studio",
+        "Algorithmic Optimization"
+      ],
+      "sameAs": [
+        "https://github.com/tquang39",
+        "https://www.linkedin.com/in/quangt%C3%B9ng2612/",
+        "https://www.facebook.com/tungquang2612",
+        "https://www.instagram.com/tquang_mitsdiu/",
+        "https://www.threads.net/@tquang_mitsdiu?hl=vi"
+      ]
+    }
     </script>
+
+    <!-- Theme Detection (Supports both legacy 'theme' and 'portfolio-theme' keys) -->
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <!-- Typography: Bricolage Grotesque + DM Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
     <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
 </head>
 <body>
-    <div id="header">
-        <div class="container">
-            <nav>
-                <a href="#header" class="brand">
-                    <img src="./image/SnapBG.ai_1743695056322.png" class="logo" alt="Luong Quang Tung logo" width="1280" height="346">
-                </a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+    <!-- Navigation Header -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <a href="#header" class="brand" aria-label="Luong Quang Tung home">
+                <img src="./image/SnapBG.ai_1743695056322.png" class="logo" alt="Luong Quang Tung logo" width="1280" height="346">
+            </a>
+
+            <nav aria-label="Primary">
                 <ul id="sidemenu">
                     <li><a href="#header">Home</a></li>
                     <li><a href="#about">About</a></li>
@@ -39,240 +104,415 @@
                         </button>
                     </li>
                 </ul>
-
-                <div class="nav-actions">
-                    <button class="theme-toggle" type="button" aria-label="Switch theme">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
-                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
             </nav>
 
-            <div class="header-text">
-                <p class="eyebrow">Mathematics & Informatics Student</p>
-                <p class="eyebrow">Java Backend Developer</p>
-                <h1>Hi, I'm <span>Luong Quang Tung</span><br>Architecting Scalable Backend Solutions.</h1>
-                <p class="hero-copy">I leverage mathematical logic and the Java ecosystem to build robust, optimized server-side applications.</p>
-                <div class="hero-actions">
-                    <a href="#portfolio" class="btn btn2">View my work</a>
-                    <a href="#contact" class="btn">Contact me</a>
-                </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" type="button" aria-label="Switch theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
 
-    <div id="about">
-        <div class="container">
-            <div class="row">
-                <div class="about-col-1">
-                    <img src="./image/DSCF0888.JPG" alt="Portrait of Luong Quang Tung" width="1536" height="2048" loading="lazy" decoding="async">
-                </div>
-                <div class="about-col-2">
-                    <p class="section-kicker">About Me</p>
-                    <h1 class="sub-title">Calm mindset. Logical moves.</h1>
-                    <p class="about-copy">I am a Mathematics and Informatics student at Hanoi University of Science (VNU-HUS). 
-                        My academic background focuses on statistical analysis and algorithmic optimization, 
-                        which directly shapes how I approach software design.</p>
-                    <div class="tab-titles">
-                        <button class="tab-links active-link" type="button" data-tab="skills">Skills</button>
-                        <button class="tab-links" type="button" data-tab="experience">Experience</button>
-                        <button class="tab-links" type="button" data-tab="education">Education</button>
+    <main>
+        <!-- Hero Stage -->
+        <section id="header">
+            <div class="container">
+                <div class="hero-stage">
+                    <div class="header-text">
+                        <h1 class="hero-title">Luong Quang Tung. Scalable backend systems.</h1>
+                        <div class="hero-meta">
+                            <span class="hero-role-pill">Mathematics &amp; Informatics Student</span>
+                            <span class="hero-role-pill">Java Backend Developer</span>
+                        </div>
+                        <p class="hero-copy">Engineering fault-tolerant Java and Spring Boot server-side services with mathematical precision.</p>
+                        <div class="hero-actions">
+                            <a href="#portfolio" class="btn btn-primary">View my work</a>
+                            <a href="./assets/cv/Luong-Quang-Tung-CV.pdf" download="Luong-Quang-Tung-CV.pdf" class="btn btn-secondary" id="cvDownloadBtn" aria-label="Download Luong Quang Tung curriculum vitae">
+                                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">Contact me</a>
+                        </div>
+
+                        <div class="hero-ledger">
+                            <div class="ledger-item">
+                                <span class="ledger-key">Backend core</span>
+                                <span class="ledger-val">Java · Spring Boot</span>
+                            </div>
+                            <div class="ledger-item">
+                                <span class="ledger-key">Data &amp; storage</span>
+                                <span class="ledger-val">MySQL · PostgreSQL</span>
+                            </div>
+                            <div class="ledger-item">
+                                <span class="ledger-key">Analytics &amp; math</span>
+                                <span class="ledger-val">R Studio · Models</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="tab-contents active-tab" id="skills">
-                        <ul>
-                            <li><span>Backend</span><br>Java Core, Spring Boot Framework, Maven</li>
-                            <li><span>Data & Math</span><br>R Studio, Multivariate Analysis, Optimization Models</li>
-                            <li><span>Tools</span><br>MySQL, Git/GitHub, Postman, PostgreSQL</li>
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="experience">
-                        <ul>
-                            <li><span>2023 - 2024</span><br>HTML5, CSS, responsive static websites</li>
-                            <li><span>2024 - 2025</span><br>Java Core, OOP fundamentals, Big Data & AI training (Samsung Innovation Campus)</li>
-                            <li><span>2025 - Current</span><br>Backend development with Spring Boot framework, RESTful APIs, and Statistical Data Analysis (R Studio)</li>
-                        </ul>
-                    </div>
-
-                    <div class="tab-contents" id="education">
-                        <ul>
-                            <li><span>2023 - Current</span><br>Hanoi University of Science - VNU</li>
-                            <li><span>2020 - 2023</span><br>Thai Hoa High School</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="services">
-        <div class="container">
-            <p class="section-kicker">What I Do</p>
-            <h1 class="sub-title">Useful help, no overcomplication.</h1>
-
-            <div class="services-list">
-                <div>
-                    <i class="fa-solid fa-server"></i>
-                    <h2>Backend Engineering</h2>
-                    <p>Building secure and high-performance APIs using Java/Spring Boot.</p>
-                    <a href="#contact">Ask for tutoring</a>
-                </div>
-                <div>
-                    <i class="fa-solid fa-database"></i>
-                    <h2>Database Design</h2>
-                    <p>Designing and optimizing relational database schemas (MySQL) and managing data integrity.</p>
-                    <a href="#portfolio">See examples</a>
-                </div>
-                <div>
-                    <i class="fa-solid fa-square-root-variable"></i>
-                    <h2>Data & Optimization</h2>
-                    <p>Applying computer science mathematics and R Studio to analyze data structures and optimize system logic.</p>
-                    <a href="#contact">Start a chat</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="portfolio">
-        <div class="container">
-            <p class="section-kicker">Selected Work</p>
-            <h1 class="sub-title">Small things I can do well.</h1>
-            <div class="work-list">
-                <div class="work">
-                    <img src="./image/IMG_0101.PNG" alt="Dynamic quiz platform preview" width="1242" height="2182" loading="lazy" decoding="async">
-                    <div class="layer">
-                        <h3>Dynamic Quiz Platform Backend</h3>
-                        <p>A robust backend application developed using Java and Spring Boot. 
-                            Features comprehensive RESTful APIs, secure data validation, and optimized relational database design with MySQL/PostgreSQL.</p>
-                        <a href="#contact" aria-label="Contact for backend development"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <div class="work">
-                    <img src="./image/pj2.png" alt="Early academic warning system preview" width="287" height="437" loading="lazy" decoding="async">
-                    <div class="layer">
-                        <h3>Early Academic Warning System</h3>
-                        <p>An analytical system leveraging the Random Forest algorithm in R Studio to process academic datasets and optimize early intervention predictions for students.</p>
-                        <a href="#about" aria-label="Read more about data analytics"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <div class="work">
-                    <img src="./image/chillguy.png" alt="Algorithmic optimization illustration" width="614" height="1000" loading="lazy" decoding="async">
-                    <div class="layer">
-                        <h3>Algorithmic Optimization</h3>
-                        <p>Optimizing algorithms for better performance and efficiency.</p>
-                        <a href="#contact" aria-label="Contact Luong Quang Tung"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <div class="hero-portrait-stage">
+                        <img src="./image/bg1.png" class="hero-portrait-img" alt="Luong Quang Tung portrait" width="800" height="1000" fetchpriority="high">
+                        <div class="hero-portrait-caption">
+                            <span class="caption-name">Luong Quang Tung</span>
+                            <span class="caption-school">VNU-HUS · Hanoi</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            <a href="https://github.com/tquang39" class="btn" target="_blank" rel="noopener">See GitHub</a>
-        </div>
-    </div>
+        </section>
 
-    <div id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="contact-left">
-                    <p class="section-kicker">Contact</p>
-                    <h1 class="sub-title">Let's make hard things simpler.</h1>
-                    <p><i class="fa-solid fa-paper-plane"></i>tungquang2573@gmail.com</p>
-                    <p><i class="fa-solid fa-mobile-screen-button"></i>0372498550</p>
-                    <div class="social-icons">
-                        <a href="https://www.facebook.com/tungquang2612" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://www.threads.net/@tquang_mitsdiu?hl=vi" aria-label="Threads" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a>
-                        <a href="https://www.instagram.com/tquang_mitsdiu/" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/tquang39" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                    <a href="#contact" class="btn btn2">Send a message</a>
+        <!-- 01. About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Calm mindset. Logical moves.</h2>
+                    <p class="section-label">About me</p>
                 </div>
-                <div class="contact-right">
-                    <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btn btn2">Submit</button>
-                    </form>
-                    <span id="msg"></span>
+
+                <div class="about-grid">
+                    <div class="about-col-1">
+                        <div class="about-photo-wrap">
+                            <img src="./image/DSCF0888.JPG" alt="Portrait of Luong Quang Tung" width="1536" height="2048" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+
+                    <div class="about-col-2">
+                        <p class="about-copy">
+                            I am a Mathematics and Informatics student at Hanoi University of Science (VNU-HUS).
+                            My academic background focuses on statistical analysis and algorithmic optimization,
+                            which directly shapes how I approach software design.
+                        </p>
+
+                        <div class="tab-titles" role="tablist" aria-label="Profile details">
+                            <button class="tab-links active-link" type="button" data-tab="skills" role="tab" aria-selected="true">Skills</button>
+                            <button class="tab-links" type="button" data-tab="experience" role="tab" aria-selected="false">Experience</button>
+                            <button class="tab-links" type="button" data-tab="education" role="tab" aria-selected="false">Education</button>
+                        </div>
+
+                        <div class="tab-contents active-tab" id="skills" role="tabpanel">
+                            <ul class="spec-table">
+                                <li class="spec-row">
+                                    <span class="spec-term">Backend</span>
+                                    <span class="spec-detail">Java Core, Spring Boot Framework, Maven</span>
+                                </li>
+                                <li class="spec-row">
+                                    <span class="spec-term">Data &amp; Math</span>
+                                    <span class="spec-detail">R Studio, Multivariate Analysis, Optimization Models</span>
+                                </li>
+                                <li class="spec-row">
+                                    <span class="spec-term">Tools</span>
+                                    <span class="spec-detail">MySQL, Git/GitHub, Postman, PostgreSQL</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-contents" id="experience" role="tabpanel">
+                            <ul class="spec-table">
+                                <li class="spec-row">
+                                    <span class="spec-term">2025 - Current</span>
+                                    <span class="spec-detail">Backend development with Spring Boot framework, RESTful APIs, and Statistical Data Analysis (R Studio)</span>
+                                </li>
+                                <li class="spec-row">
+                                    <span class="spec-term">2024 - 2025</span>
+                                    <span class="spec-detail">Java Core, OOP fundamentals, Big Data &amp; AI training (Samsung Innovation Campus)</span>
+                                </li>
+                                <li class="spec-row">
+                                    <span class="spec-term">2023 - 2024</span>
+                                    <span class="spec-detail">HTML5, CSS, responsive static websites</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-contents" id="education" role="tabpanel">
+                            <ul class="spec-table">
+                                <li class="spec-row">
+                                    <span class="spec-term">2023 - Current</span>
+                                    <span class="spec-detail">Hanoi University of Science - VNU</span>
+                                </li>
+                                <li class="spec-row">
+                                    <span class="spec-term">2020 - 2023</span>
+                                    <span class="spec-detail">Thai Hoa High School</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
+
+        <!-- 02. Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Useful help, no overcomplication.</h2>
+                    <p class="section-label">What I do</p>
+                </div>
+
+                <div class="services-matrix">
+                    <article class="service-row">
+                        <h3>Backend Engineering</h3>
+                        <p>Building secure and high-performance APIs using Java/Spring Boot.</p>
+                        <a href="#contact" class="service-link">Ask for tutoring</a>
+                    </article>
+
+                    <article class="service-row">
+                        <h3>Database Design</h3>
+                        <p>Designing and optimizing relational database schemas (MySQL) and managing data integrity.</p>
+                        <a href="#portfolio" class="service-link">See examples</a>
+                    </article>
+
+                    <article class="service-row">
+                        <h3>Data &amp; Optimization</h3>
+                        <p>Applying computer science mathematics and R Studio to analyze data structures and optimize system logic.</p>
+                        <a href="#contact" class="service-link">Start a chat</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Portfolio Section -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Small things I can do well.</h2>
+                    <p class="section-label">Selected work</p>
+                </div>
+
+                <div class="work-showcase">
+                    <!-- Featured Project: Live Interactive Architecture Console -->
+                    <article class="work-item-featured">
+                        <div class="api-console-frame" id="quizApiConsole">
+                            <div class="console-header">
+                                <div class="console-dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="console-tabs" role="tablist">
+                                    <button type="button" class="console-tab-btn is-active" data-console-tab="response">Api response</button>
+                                    <button type="button" class="console-tab-btn" data-console-tab="sql">Sql schema</button>
+                                    <button type="button" class="console-tab-btn" data-console-tab="preview">Snapshot</button>
+                                </div>
+                            </div>
+
+                            <div class="console-endpoint-bar">
+                                <span class="http-method">GET</span>
+                                <span class="endpoint-url">/api/v1/quiz/generate?category=algorithms</span>
+                                <button type="button" class="run-query-btn" id="runEndpointBtn" title="Simulate real HTTP API call">
+                                    <i class="fa-solid fa-play" aria-hidden="true"></i> <span>Send</span>
+                                </button>
+                            </div>
+
+                            <div class="console-body">
+                                <div class="console-view is-active" id="consoleViewResponse">
+                                    <pre class="json-output"><code>{
+  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
+  <span class="json-k">"latency"</span>: <span class="json-s" id="jsonLatency">"14ms"</span>,
+  <span class="json-k">"quizId"</span>: <span class="json-s">"qz-8421b"</span>,
+  <span class="json-k">"questions"</span>: [
+    { <span class="json-k">"id"</span>: <span class="json-n">101</span>, <span class="json-k">"type"</span>: <span class="json-s">"BINARY_TREE"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"MEDIUM"</span> },
+    { <span class="json-k">"id"</span>: <span class="json-n">102</span>, <span class="json-k">"type"</span>: <span class="json-s">"GRAPH_BFS"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"HARD"</span> }
+  ]
+}</code></pre>
+                                    <div class="console-status-strip">
+                                        <span>Engine: <b>Spring Boot 3.x</b></span>
+                                        <span>ACID: <b>Enforced</b></span>
+                                    </div>
+                                </div>
+
+                                <div class="console-view" id="consoleViewSql">
+                                    <pre class="json-output"><code><span class="json-k">SELECT</span> q.id, q.title, q.difficulty
+<span class="json-k">FROM</span> questions q
+<span class="json-k">JOIN</span> quiz_categories c <span class="json-k">ON</span> q.cat_id = c.id
+<span class="json-k">WHERE</span> c.code = <span class="json-s">'ALGO'</span>
+<span class="json-k">ORDER BY</span> RAND()
+<span class="json-k">LIMIT</span> <span class="json-n">10</span>;
+<span class="json-s">-- Index: idx_quiz_cat (0.84ms)</span></code></pre>
+                                </div>
+
+                                <div class="console-view" id="consoleViewPreview">
+                                    <div class="work-preview" style="height: 220px; padding: 0;">
+                                        <img src="./image/IMG_0101.PNG" alt="Dynamic quiz platform snapshot" width="1242" height="2182" loading="lazy" decoding="async">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="work-content">
+                            <h3>Dynamic Quiz Platform Backend</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">Java</span>
+                                <span class="work-tag">Spring Boot</span>
+                                <span class="work-tag">MySQL &amp; PostgreSQL</span>
+                                <span class="work-tag">RESTful APIs</span>
+                            </div>
+                            <p>
+                                Production backend architecture with RESTful APIs, rigorous validation, and optimized schemas on MySQL and PostgreSQL.
+                            </p>
+                            <div class="work-actions">
+                                <a href="#contact" class="btn btn-primary" aria-label="Contact for backend development">Discuss architecture</a>
+                                <a href="https://github.com/tquang39" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="./image/pj2.png" alt="Early academic warning system preview" width="287" height="437" loading="lazy" decoding="async">
+                        </div>
+                        <div class="work-content">
+                            <h3>Early Academic Warning System</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">R Studio</span>
+                                <span class="work-tag">Random Forest</span>
+                                <span class="work-tag">Data Analysis</span>
+                            </div>
+                            <div class="work-metrics-badge">
+                                Metric: <span>Random Forest AUC 0.93</span>
+                            </div>
+                            <p>
+                                Machine learning system leveraging Random Forest to analyze student datasets and predict academic risks early.
+                            </p>
+                            <div class="work-actions">
+                                <a href="#about" class="btn btn-secondary" aria-label="Read more about data analytics">Academic background</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="./image/chillguy.png" alt="Algorithmic optimization illustration" width="614" height="1000" loading="lazy" decoding="async">
+                        </div>
+                        <div class="work-content">
+                            <h3>Algorithmic Optimization</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">Algorithms</span>
+                                <span class="work-tag">Optimization</span>
+                                <span class="work-tag">Performance</span>
+                            </div>
+                            <div class="work-metrics-badge">
+                                Optimization: <span>O(2^N) to O(N log N)</span>
+                            </div>
+                            <p>
+                                Refining algorithmic bottlenecks to achieve higher throughput and reduced computational complexity across workloads.
+                            </p>
+                            <div class="work-actions">
+                                <a href="#contact" class="btn btn-secondary" aria-label="Contact Luong Quang Tung">Inquire</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="portfolio-footer">
+                    <a href="https://github.com/tquang39" class="btn btn-primary" target="_blank" rel="noopener">See GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Let’s make hard things simpler.</h2>
+                    <p class="section-label">Contact</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-left">
+                        <p class="about-copy">
+                            Available for backend development inquiries, academic math &amp; programming tutoring, or project collaboration in Hanoi and remotely.
+                        </p>
+
+                        <div class="contact-channels">
+                            <div class="channel-row">
+                                <div class="channel-main">
+                                    <span class="channel-name">Email</span>
+                                    <a href="mailto:tungquang2573@gmail.com" class="channel-val">tungquang2573@gmail.com</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="tungquang2573@gmail.com" aria-label="Copy email address">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <div class="channel-row">
+                                <div class="channel-main">
+                                    <span class="channel-name">Phone</span>
+                                    <a href="tel:0372498550" class="channel-val">0372498550</a>
+                                </div>
+                                <button type="button" class="copy-btn" data-copy="0372498550" aria-label="Copy phone number">
+                                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/tungquang2612" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.threads.net/@tquang_mitsdiu?hl=vi" class="social-btn" aria-label="Threads" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a>
+                            <a href="https://www.instagram.com/tquang_mitsdiu/" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="https://github.com/tquang39" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-panel">
+                        <form name="submit-to-google-sheet" novalidate>
+                            <div class="form-group">
+                                <div class="form-label-row">
+                                    <label for="formName">Your name</label>
+                                </div>
+                                <input type="text" id="formName" name="Name" class="form-control" placeholder="Your Name" required aria-describedby="nameError">
+                                <span class="field-error" id="nameError">Please provide your name.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-label-row">
+                                    <label for="formEmail">Your email</label>
+                                </div>
+                                <input type="email" id="formEmail" name="Email" class="form-control" placeholder="Your Email" required aria-describedby="emailError">
+                                <span class="field-error" id="emailError">Please provide a valid email address.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-label-row">
+                                    <label for="formMessage">Your message</label>
+                                    <span class="char-counter" id="charCounter">0 / 500</span>
+                                </div>
+                                <textarea id="formMessage" name="Message" class="form-control" rows="6" maxlength="500" placeholder="Your Message" required aria-describedby="msgError"></textarea>
+                                <span class="field-error" id="msgError">Please write at least 10 characters.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="formSubmitBtn">
+                                <span>Submit</span>
+                            </button>
+                            <span id="msg" role="status" aria-live="polite"></span>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung · Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
         </div>
+    </footer>
 
-        <div class="copyright">
-            <p>Copyright © Quang Tung <i class="fa-solid fa-heart"></i></p>
-        </div>
-    </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
-    <script>
-        const tablinks = document.getElementsByClassName('tab-links');
-        const tabcontents = document.getElementsByClassName('tab-contents');
-        const sidemenu = document.getElementById('sidemenu');
-        const themeToggle = document.querySelector('.theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        const openMenuButton = document.querySelector('.open-icon');
-        const closeMenuButton = document.querySelector('.close-icon');
-
-        function opentab(tabButton, tabname) {
-            for (const tablink of tablinks) {
-                tablink.classList.remove('active-link');
-            }
-
-            for (const tabcontent of tabcontents) {
-                tabcontent.classList.remove('active-tab');
-            }
-
-            tabButton.classList.add('active-link');
-            document.getElementById(tabname).classList.add('active-tab');
-        }
-
-        for (const tablink of tablinks) {
-            tablink.addEventListener('click', () => {
-                opentab(tablink, tablink.dataset.tab);
-            });
-        }
-
-        function setTheme(theme) {
-            document.documentElement.classList.toggle('light-mode', theme === 'light');
-            themeIcon.className = theme === 'light' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-            localStorage.setItem('theme', theme);
-        }
-
-        setTheme(document.documentElement.classList.contains('light-mode') ? 'light' : 'dark');
-
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = document.documentElement.classList.contains('light-mode') ? 'dark' : 'light';
-            setTheme(nextTheme);
-        });
-
-        openMenuButton.addEventListener('click', () => {
-            sidemenu.classList.add('is-open');
-        });
-
-        closeMenuButton.addEventListener('click', () => {
-            sidemenu.classList.remove('is-open');
-        });
-    </script>
-
-    <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzhyYf5xhpSUc0N7jxexPf83PXnyixGeGVJtzq5eXjNBJPqFgGr7i73MEMuNoh4LQXtSg/exec';
-        const form = document.forms['submit-to-google-sheet'];
-        const msg = document.getElementById('msg');
-
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-                .then(response => {
-                    msg.innerHTML = "Thanks for submitting your message. I'll get back to you soon.";
-                    setTimeout(function(){
-                        msg.innerHTML = '';
-                    }, 5000);
-                    form.reset();
-                    console.log('Success!', response);
-                })
-                .catch(error => console.error('Error!', error.message));
-        });
-    </script>
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

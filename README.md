@@ -1,61 +1,68 @@
-# Personal Portfolio Website 🚀
+# Personal Portfolio & Engineering Showcase 🚀
 
-A responsive, clean, and modern personal portfolio website built from scratch to showcase my academic background, technical skills, and local services. 
+A high-performance, modern personal portfolio website built for **Luong Quang Tung**, highlighting expertise in Java backend engineering, relational database architecture, and applied mathematical optimization.
 
 🎯 **Live Demo:** [https://tquang39.github.io/Personal-Porfolio/](https://tquang39.github.io/Personal-Porfolio/)
 
 ---
 
-## 📱 Features
+## 💎 Design & UX Architecture
 
-- **Responsive Design:** Optimized for all devices (Desktop, Tablets, and Mobile phones) using custom CSS media queries.
-- **Interactive Tabs:** Smooth dynamic tab switching for *Skills*, *Experience*, and *Education* sections handled via JavaScript.
-- **Functional Contact Form:** Integrated with **Google Apps Script** to log dynamic customer messages directly into a Google Sheet in real-time.
-- **Smooth Scrolling:** Enhanced user experience with native CSS smooth navigation behavior.
+Engineered following industry design principles adapted from **Impeccable**, **Hallmark**, **Taste-Skill**, and **GSAP**:
+- **Anti-AI-Slop & High Craft (Impeccable & Hallmark):** Distinct typography hierarchy (Plus Jakarta Sans + JetBrains Mono), intentional contrast, elimination of generic decorative clutter, and job-first layout designed for recruiters and engineering peers.
+- **Modern Developer Aesthetic (Taste-Skill):** Refined dark/light surface tokens, fine 1px translucent borders, engineering status beacons, and clean bento cards.
+- **Fluid Micro-interactions (GSAP & ScrollTrigger):** Staggered hero entrance, scroll-linked section reveals, interactive tab switches, and smooth back-to-top transition. Strict respect for `prefers-reduced-motion`.
+- **Resilient Contact Form:** Integrated with **Google Apps Script** with real-time submit feedback (loading spinner, disabled states to prevent double submission, and toast status notifications).
+- **SEO & Social Sharing:** Rich Open Graph meta tags, Twitter cards, `robots.txt`, and `sitemap.xml`.
 
 ---
 
-## 🧰 Tech Stack & Libraries
+## 🧰 Tech Stack
 
-- **Frontend:** HTML5, CSS3 (Custom Grid and Flexbox layout)
-- **Scripting:** Vanilla JavaScript (DOM manipulation & Fetch API)
-- **Icons & Fonts:** [FontAwesome v6](https://fontawesome.com/) & Google Fonts (Poppins)
-- **Backend Service:** Google Apps Script (Form submission processing)
+- **Frontend:** HTML5, Semantic CSS3 (CSS Variables, Flexbox, CSS Grid)
+- **Scripting & Animation:** Vanilla JavaScript (ES6+), [GSAP 3.12](https://greensock.com/gsap/) & ScrollTrigger
+- **Typography & Icons:** Plus Jakarta Sans, JetBrains Mono, [FontAwesome 6](https://fontawesome.com/)
+- **Backend / Integration:** Google Apps Script (Serverless form handling)
 
 ---
 
 ## 📂 Project Structure
 
-* **image/**: Asset folder for logos, icons, and background images
-* **index.html**: Core HTML structure and layout
-* **styles.css**: Custom CSS styling & responsive media breakpoints
-* **README.md**: Project documentation
+```text
+├── .gitignore              # Ignores OS, IDE, and temporary cache artifacts
+├── index.html              # Semantic HTML5 core with SEO & Open Graph meta
+├── 404.html                # Branded 404 error page for GitHub Pages
+├── robots.txt              # Search engine crawler instructions
+├── sitemap.xml             # XML sitemap for SEO discovery
+├── styles.css              # Custom design system (dark/light themes, Bento grids)
+├── assets/
+│   └── cv/                 # Curriculum Vitae (PDF download)
+├── js/
+│   └── main.js             # GSAP timeline animations, theme toggle, form & tabs, REST API console
+├── image/                  # Optimized media assets & previews
+└── README.md               # Technical project documentation
+```
 
 ---
 
-## 🛠️ Local Setup & Installation
+## 🛠️ Local Development
 
-If you want to view or modify this project locally on your machine, follow these simple steps:
+To run or modify this project locally:
 
 1. **Clone the repository:**
+   ```bash
    git clone https://github.com/tquang39/Personal-Porfolio.git
-
-2. **Navigate into the project directory:**
    cd Personal-Porfolio
+   ```
 
-3. **Open the project:**
-   Simply double-click the `index.html` file to run it in any modern web browser (Chrome, Edge, Brave, Safari).
-
----
-
-## 📌 Services & Works Showcased
-
-- **Math Tutor:** Professional math guidance leveraging a solid foundation from Hanoi University of Science.
-- **Swimming Instructor:** Certified and award-winning provincial swimming expertise.
-- **Chill Counseling Space:** A friendly and open-minded listening service built around effective personal communication.
+2. **Run locally:**
+   Double-click `index.html` or open it with any local server (e.g., Live Server in VS Code):
+   ```bash
+   npx serve .
+   ```
 
 ---
 
 ## 📄 License
 
-Developed with ❤️ by **Luong Quang Tung**. Feel free to use this project as a reference for building your own portfolio!
+Developed with ❤️ by **Luong Quang Tung**. Feel free to use this architecture as an inspiration for your own developer portfolio.

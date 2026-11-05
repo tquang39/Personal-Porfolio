@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tquang39.github.io/Personal-Porfolio/sitemap.xml

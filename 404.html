@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Luong Quang Tung</title>
+    <link rel="icon" href="./image/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .error-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .error-code {
+            font-family: var(--font-mono);
+            font-size: clamp(80px, 15vw, 160px);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        .error-title {
+            font-family: var(--font-display);
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .error-desc {
+            color: var(--text-muted);
+            max-width: 480px;
+            font-size: 16px;
+            line-height: 1.65;
+            margin-bottom: 32px;
+        }
+    </style>
+</head>
+<body>
+    <main class="error-container">
+        <h1 class="error-title">Page Not Found</h1>
+        <p class="error-code">404</p>
+        <p class="error-desc">The page or resource you are looking for does not exist or has been moved.</p>
+        <a href="index.html" class="btn btn-primary">Return Home</a>
+    </main>
+</body>
+</html>
