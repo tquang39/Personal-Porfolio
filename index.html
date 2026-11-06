@@ -10,7 +10,9 @@
     <meta name="keywords" content="Luong Quang Tung, Java Backend Developer, Spring Boot, Mathematics and Informatics, VNU-HUS, R Studio, MySQL, PostgreSQL">
     <meta name="author" content="Luong Quang Tung">
     <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/">
-    <link rel="icon" href="./image/logo.png" type="image/png">
+    <link rel="icon" href="./image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="./image/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./image/apple-touch-icon.png">
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:site_name" content="Luong Quang Tung Portfolio">
@@ -62,7 +64,7 @@
     }
     </script>
 
-    <!-- Theme Detection -->
+    <!-- Theme & Palette Detection -->
     <script>
         (function () {
             const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
@@ -70,13 +72,17 @@
             if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
                 document.documentElement.classList.add('light-mode');
             }
+            const storedPalette = localStorage.getItem('portfolio-palette') || 'sapphire';
+            if (storedPalette && storedPalette !== 'sapphire') {
+                document.documentElement.dataset.palette = storedPalette;
+            }
         })();
     </script>
 
-    <!-- Typography: Bricolage Grotesque + DM Sans + JetBrains Mono -->
+    <!-- Typography: Albert Sans (Display) + Figtree (Body) + JetBrains Mono (Code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
     <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
@@ -104,7 +110,21 @@
         <div class="container nav-container">
             <div class="nav-dock">
                 <a href="#header" class="brand" aria-label="Luong Quang Tung home">
-                    <img src="./image/SnapBG.ai_1743695056322.png" class="logo" alt="Luong Quang Tung logo" width="1280" height="346">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
                 </a>
 
                 <nav aria-label="Primary" class="nav-pill-wrap">

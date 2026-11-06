@@ -1,43 +1,44 @@
-/* Hallmark · v2.0.0 · genre: modern-minimal · theme: Dusk (custom brand tokens) · shape: Workbench · hero: Stage · signature: interactive multi-endpoint backend API console, live SVG architecture diagrams & command palette · redesign: full · copy: verbatim */
-/* critique: elevated plain static layout into an interactive engineering workbench with a floating command dock, left telemetry spine, live SVG system topology pipelines, 3-card interactive capability diagrams, multi-endpoint API console, and Ctrl+K command palette. */
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: Sapphire (custom brand tokens) · shape: Workbench · hero: Stage · signature: bespoke algorithmic SVG monogram & brandmark, interactive multi-endpoint backend API console, live SVG architecture diagrams & command palette · redesign: full · copy: verbatim */
+/* critique: deep sapphire & electric cyan engineering palette, bespoke algorithmic monogram QT, Albert Sans display typography, and Figtree body reading face; precision enterprise grade developer aesthetic. */
 /* waive: 58 (portfolio preserves the owner's full project descriptions, live API mocks, and academic timeline) */
 
 :root {
-    --bg: #0a0b0e;
-    --bg-subtle: #101218;
-    --surface: #151821;
-    --surface-raised: #1c202b;
-    --surface-glass: rgba(21, 24, 33, 0.82);
-    --surface-pill: rgba(243, 239, 230, 0.05);
-    --text: #f3efe6;
-    --text-muted: #bdb8ae;
-    --text-dim: #aea89e;
-    --accent: #ff8c42;
-    --accent-hover: #ffa263;
-    --accent-ink: #180d04;
-    --accent-tint: rgba(255, 140, 66, 0.12);
-    --accent-glow: rgba(255, 140, 66, 0.22);
-    --spot-color: rgba(255, 140, 66, 0.09);
-    --grid-line: rgba(243, 239, 230, 0.035);
-    --line: rgba(243, 239, 230, 0.1);
-    --line-strong: rgba(243, 239, 230, 0.22);
-    --code-bg: #0c0e13;
-    --code-border: rgba(243, 239, 230, 0.14);
-    --syntax-kw: #ff8c42;
-    --syntax-str: #86efac;
-    --syntax-num: #93c5fd;
-    --syntax-fn: #fde047;
-    --success-bg: #11281b;
-    --success-border: #2e6f46;
-    --success-text: #86efac;
-    --error-bg: #2c1416;
-    --error-border: #8c2d35;
-    --error-text: #fca5a5;
-    --backdrop-scrim: rgba(6, 7, 10, 0.78);
-    --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.48);
-    --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.4);
-    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --bg: #070c16;
+    --bg-subtle: #0d1526;
+    --surface: #121c33;
+    --surface-raised: #182645;
+    --surface-glass: rgba(18, 28, 51, 0.85);
+    --surface-pill: rgba(237, 243, 248, 0.06);
+    --text: #edf3f8;
+    --text-muted: #95a9be;
+    --text-dim: #859db5;
+    --accent: #32b5f0;
+    --accent-hover: #58c5f5;
+    --accent-ink: #04121d;
+    --accent-tint: rgba(50, 181, 240, 0.12);
+    --accent-glow: rgba(50, 181, 240, 0.24);
+    --spot-color: rgba(50, 181, 240, 0.08);
+    --grid-line: rgba(237, 243, 248, 0.035);
+    --line: rgba(237, 243, 248, 0.1);
+    --line-strong: rgba(237, 243, 248, 0.22);
+    --code-bg: #09101d;
+    --code-border: rgba(237, 243, 248, 0.14);
+    --syntax-kw: #32b5f0;
+    --syntax-str: #7ee0fc;
+    --syntax-num: #96c8fb;
+    --syntax-fn: #fbd34d;
+    --success-bg: #0a241b;
+    --success-border: #14543b;
+    --success-text: #6ee7b7;
+    --error-bg: #2a1116;
+    --error-border: #7f1d24;
+    --error-text: #fca5ad;
+    --backdrop-scrim: rgba(4, 8, 15, 0.78);
+    --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.52);
+    --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --brand-core: #ffffff;
+    --font-display: 'Albert Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     --radius-sm: 4px;
     --radius-md: 8px;
@@ -46,39 +47,39 @@
     --radius-pill: 999px;
 
     /* Light palette tokens declared in :root */
-    --light-bg: #f6f3ec;
-    --light-bg-subtle: #ede8dd;
+    --light-bg: #f4f7fb;
+    --light-bg-subtle: #e8eef5;
     --light-surface: #ffffff;
-    --light-surface-raised: #f9f6f0;
+    --light-surface-raised: #eef3f8;
     --light-surface-glass: rgba(255, 255, 255, 0.94);
-    --light-surface-pill: rgba(28, 25, 22, 0.05);
-    --light-text: #1c1916;
-    --light-text-muted: #4f4a43;
-    --light-text-dim: #57524a;
-    --light-accent: #e06318;
-    --light-accent-hover: #c5520e;
-    --light-accent-ink: #140902;
-    --light-accent-tint: rgba(224, 99, 24, 0.1);
-    --light-accent-glow: rgba(224, 99, 24, 0.2);
-    --light-spot-color: rgba(224, 99, 24, 0.07);
-    --light-grid-line: rgba(28, 25, 22, 0.045);
-    --light-line: rgba(28, 25, 22, 0.12);
-    --light-line-strong: rgba(28, 25, 22, 0.24);
-    --light-code-bg: #f1ebd8;
-    --light-code-border: rgba(28, 25, 22, 0.16);
-    --light-syntax-kw: #c2410c;
-    --light-syntax-str: #15803d;
+    --light-surface-pill: rgba(11, 20, 36, 0.05);
+    --light-text: #0b1424;
+    --light-text-muted: #3d5066;
+    --light-text-dim: #556c84;
+    --light-accent: #0277bd;
+    --light-accent-hover: #015f98;
+    --light-accent-ink: #ffffff;
+    --light-accent-tint: rgba(2, 119, 189, 0.1);
+    --light-accent-glow: rgba(2, 119, 189, 0.18);
+    --light-spot-color: rgba(2, 119, 189, 0.06);
+    --light-grid-line: rgba(11, 20, 36, 0.045);
+    --light-line: rgba(11, 20, 36, 0.12);
+    --light-line-strong: rgba(11, 20, 36, 0.24);
+    --light-code-bg: #edf2f7;
+    --light-code-border: rgba(11, 20, 36, 0.12);
+    --light-syntax-kw: #0277bd;
+    --light-syntax-str: #0f766e;
     --light-syntax-num: #1d4ed8;
     --light-syntax-fn: #b45309;
-    --light-success-bg: #ecfdf3;
+    --light-success-bg: #ecfdf5;
     --light-success-border: #16a34a;
     --light-success-text: #14532d;
     --light-error-bg: #fef2f2;
     --light-error-border: #dc2626;
     --light-error-text: #7f1d1d;
-    --light-backdrop-scrim: rgba(28, 25, 22, 0.45);
-    --light-shadow-elevated: 0 20px 48px rgba(28, 25, 22, 0.12);
-    --light-shadow-dock: 0 12px 32px rgba(28, 25, 22, 0.08);
+    --light-backdrop-scrim: rgba(11, 20, 36, 0.45);
+    --light-shadow-elevated: 0 20px 48px rgba(11, 20, 36, 0.12);
+    --light-shadow-dock: 0 12px 32px rgba(11, 20, 36, 0.08);
 }
 
 html.light-mode {
@@ -316,12 +317,87 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    text-decoration: none;
+    padding: 4px 12px 4px 4px;
+    background-color: var(--surface-glass);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.logo {
-    width: auto;
+.brand:hover {
+    border-color: var(--accent);
+    background-color: var(--surface-raised);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px var(--accent-tint);
+}
+
+.brand-monogram {
+    width: 36px;
     height: 36px;
-    object-fit: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-glyph {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.brand-glyph-bg {
+    fill: var(--surface-raised);
+}
+
+.brand-glyph-border {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.6;
+}
+
+.brand-glyph-primary {
+    fill: var(--accent);
+}
+
+.brand-glyph-stroke {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 8.5;
+}
+
+.brand-glyph-core {
+    fill: var(--brand-core);
+}
+
+html.light-mode .brand-glyph-core {
+    fill: var(--brand-core);
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: left;
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+}
+
+.brand-tag {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
 }
 
 .nav-pill-wrap {
@@ -694,7 +770,7 @@ textarea {
 .stage-coord {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--text-dim);
+    color: var(--text-muted);
     background-color: var(--surface-raised);
     padding: 4px 12px;
     border-radius: var(--radius-sm);
@@ -1988,7 +2064,7 @@ textarea.form-control {
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--text-dim);
+    color: var(--text-muted);
     cursor: pointer;
 }
 
@@ -2223,6 +2299,10 @@ textarea.form-control {
     .work-item-featured,
     .work-item {
         padding: 20px;
+    }
+
+    .brand-tag {
+        display: none;
     }
 }
 
