@@ -10,8 +10,12 @@ A high-performance, modern personal portfolio website built for **Luong Quang Tu
 
 Engineered following industry design principles adapted from **Impeccable**, **Hallmark**, **Taste-Skill**, and **GSAP**:
 - **Anti-AI-Slop & High Craft (Impeccable & Hallmark):** Distinct typography hierarchy (Plus Jakarta Sans + JetBrains Mono), intentional contrast, elimination of generic decorative clutter, and job-first layout designed for recruiters and engineering peers.
-- **Modern Developer Aesthetic (Taste-Skill):** Refined dark/light surface tokens, fine 1px translucent borders, engineering status beacons, and clean bento cards.
-- **Fluid Micro-interactions (GSAP & ScrollTrigger):** Staggered hero entrance, scroll-linked section reveals, interactive tab switches, and smooth back-to-top transition. Strict respect for `prefers-reduced-motion`.
+- **Modern Developer Aesthetic (Taste-Skill):** Floating command dock navigation, left telemetry scroll spine, radial cursor-tracked spotlight cards, and interactive system architecture diagrams.
+- **Interactive Engineering Workbench:**
+  - **Multi-Endpoint REST API Console:** Test 3 live backend endpoints (`01 Quiz API`, `02 Warning ML`, `03 Optimizer`) with simulated latency, SQL schema inspection, and snapshot previews.
+  - **Command Palette (`Ctrl+K` / `⌘K`):** Keyboard-driven quick actions to run API tests, copy contact info, switch themes, or download the CV.
+  - **Live SVG System Topology & Stack Inspector:** Interactive pipeline diagrams in the Hero and Services sections with GSAP-animated data packet pulses.
+- **Fluid Micro-interactions (GSAP & ScrollTrigger):** Magnetic CTAs (`gsap.quickTo`), multi-layer 3D portrait parallax, staggered card reveals, and strict respect for `prefers-reduced-motion`.
 - **Resilient Contact Form:** Integrated with **Google Apps Script** with real-time submit feedback (loading spinner, disabled states to prevent double submission, and toast status notifications).
 - **SEO & Social Sharing:** Rich Open Graph meta tags, Twitter cards, `robots.txt`, and `sitemap.xml`.
 
