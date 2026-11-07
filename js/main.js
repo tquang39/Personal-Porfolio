@@ -280,6 +280,53 @@
     // ----------------------------------------------------
     // 7. Multi-Endpoint Interactive REST API Console
     // ----------------------------------------------------
+    function escapeHtmlValue(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function getSortedPosts() {
+        const registry = window.POSTS_REGISTRY || [];
+        return registry.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+    }
+
+    function getSiteRootPrefix() {
+        return window.location.pathname.includes('/posts/') ? '../' : './';
+    }
+
+    function buildPostsPayload(ms) {
+        const posts = getSortedPosts();
+        const limit = 3;
+        const totalPages = Math.max(1, Math.ceil(posts.length / limit));
+        const pageRows = posts.slice(0, limit).map((post) => {
+            const tags = post.tags.map(escapeHtmlValue).join('", "');
+            return `    { <span class="json-k">"entry"</span>: <span class="json-s">"${post.entryNo}"</span>, <span class="json-k">"title"</span>: <span class="json-s">"${escapeHtmlValue(post.title)}"</span>, <span class="json-k">"readingTime"</span>: <span class="json-n">${post.readingTime}</span>, <span class="json-k">"tags"</span>: [<span class="json-s">"${tags}"</span>] }`;
+        }).join(',\n');
+        return `{
+  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
+  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
+  <span class="json-k">"endpoint"</span>: <span class="json-s">"DevLogController.findAll(Pageable)"</span>,
+  <span class="json-k">"page"</span>: <span class="json-n">1</span>,
+  <span class="json-k">"totalPages"</span>: <span class="json-n">${totalPages}</span>,
+  <span class="json-k">"totalElements"</span>: <span class="json-n">${posts.length}</span>,
+  <span class="json-k">"data"</span>: [
+${pageRows}
+  ]
+}`;
+    }
+
+    function buildPostsPreviewDom() {
+        return getSortedPosts().slice(0, 3).map((post) => `
+        <div class="console-entry-mini">
+            <span class="console-entry-mini-no">${post.entryNo}</span>
+            <span class="console-entry-mini-title">${escapeHtmlValue(post.title)}</span>
+            <span class="console-entry-mini-meta">${post.readingTime} min</span>
+        </div>`).join('');
+    }
+
     const consolePresetsData = {
         quiz: {
             method: 'GET',
@@ -351,6 +398,21 @@
 )
 <span class="json-k">SELECT</span> COUNT(*) <span class="json-k">FROM</span> sorted_nodes;
 <span class="json-s">-- Execution Time: 0.62ms (O(N log N) merge-index)</span>`
+        },
+        posts: {
+            method: 'GET',
+            url: '/api/v1/posts?page=1&limit=3',
+            engine: 'Spring Boot 3.x · Dev Log Service',
+            status: '200 OK · 4 entries',
+            baseLatency: 11,
+            previewHtml: true,
+            json: (ms) => buildPostsPayload(ms),
+            sql: `<span class="json-k">SELECT</span> entry_no, title, reading_time, published_at
+<span class="json-k">FROM</span> dev_log_entries
+<span class="json-k">WHERE</span> is_published = <span class="json-k">TRUE</span>
+<span class="json-k">ORDER BY</span> published_at <span class="json-k">DESC</span>
+<span class="json-k">LIMIT</span> <span class="json-n">3</span> <span class="json-k">OFFSET</span> <span class="json-n">0</span>;
+<span class="json-s">-- Page 1/2 · 4 rows total · idx_devlog_published</span>`
         }
     };
 
@@ -370,6 +432,7 @@
     const consoleEngineLabel = document.getElementById('consoleEngineLabel');
     const consoleStatusBadge = document.getElementById('consoleStatusBadge');
     const consolePreviewImg = document.getElementById('consolePreviewImg');
+    const consolePreviewDom = document.getElementById('consolePreviewDom');
     const consoleReqProgress = document.getElementById('consoleReqProgress');
     const runEndpointBtn = document.getElementById('runEndpointBtn');
 
@@ -404,7 +467,19 @@
         if (consoleEngineLabel) consoleEngineLabel.textContent = data.engine;
         if (consoleStatusBadge) consoleStatusBadge.textContent = data.status;
         if (consoleSqlCode) consoleSqlCode.innerHTML = data.sql;
-        if (consolePreviewImg) consolePreviewImg.src = data.previewImg;
+        if (consolePreviewImg) {
+            if (data.previewImg) {
+                consolePreviewImg.src = data.previewImg;
+                consolePreviewImg.hidden = false;
+            } else {
+                consolePreviewImg.hidden = true;
+            }
+        }
+        if (consolePreviewDom) {
+            const useDomPreview = Boolean(data.previewHtml);
+            consolePreviewDom.hidden = !useDomPreview;
+            if (useDomPreview) consolePreviewDom.innerHTML = buildPostsPreviewDom();
+        }
 
         if (isQueryRunning) return;
         isQueryRunning = true;
@@ -486,6 +561,24 @@
     });
 
     // ----------------------------------------------------
+    // 7b. Command Palette — inject Dev Log entries from registry
+    // (must run here so module 8 binds click handlers to them)
+    // ----------------------------------------------------
+    (function injectPostCommands() {
+        const cmdList = document.getElementById('cmdList');
+        if (!cmdList || !window.POSTS_REGISTRY) return;
+        getSortedPosts().forEach((post) => {
+            const li = document.createElement('li');
+            li.className = 'cmd-item';
+            li.setAttribute('role', 'option');
+            li.setAttribute('tabindex', '0');
+            li.setAttribute('data-cmd-action', `open-post:${post.slug}`);
+            li.innerHTML = `<span class="cmd-item-left"><i class="fa-solid fa-feather"></i> Read: ${escapeHtmlValue(post.title)} (ENTRY ${post.entryNo})</span><span class="cmd-item-tag">Dev Log</span>`;
+            cmdList.appendChild(li);
+        });
+    })();
+
+    // ----------------------------------------------------
     // 8. Command Palette Modal (Ctrl+K / Cmd+K)
     // ----------------------------------------------------
     const cmdDialog = document.getElementById('cmdDialog');
@@ -543,6 +636,11 @@
 
     function runCommandAction(action) {
         closeCommandPalette();
+        if (action && action.startsWith('open-post:')) {
+            const slug = action.slice('open-post:'.length);
+            window.location.href = getSiteRootPrefix() + 'posts/' + slug + '.html';
+            return;
+        }
         switch (action) {
             case 'preset-quiz':
                 smoothScrollToSelector('#quizApiConsole');
@@ -571,6 +669,9 @@
                 break;
             case 'goto-contact':
                 smoothScrollToSelector('#contact');
+                break;
+            case 'open-blog':
+                window.location.href = getSiteRootPrefix() + 'blog.html';
                 break;
         }
     }
@@ -738,7 +839,187 @@
     }
 
     // ----------------------------------------------------
-    // 10. GSAP Core, ScrollTrigger, SVG Pulses & Magnetic Controls
+    // 10. Dev Log & Blog System (registry-driven renderers)
+    // ----------------------------------------------------
+    function formatDateDisplay(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-');
+        return parts.length === 3 ? `${parts[0]}.${parts[1]}.${parts[2]}` : iso;
+    }
+
+    function createEntryRow(post) {
+        const link = document.createElement('a');
+        link.className = 'devlog-entry';
+        link.href = getSiteRootPrefix() + post.file;
+        link.innerHTML = `
+            <span class="devlog-entry-no">ENTRY ${post.entryNo}</span>
+            <span class="devlog-entry-main">
+                <span class="devlog-entry-title">${escapeHtmlValue(post.title)}</span>
+                <span class="devlog-entry-excerpt">${escapeHtmlValue(post.excerpt)}</span>
+                <span class="devlog-entry-meta">
+                    <span>${formatDateDisplay(post.date)}</span>
+                    <span>·</span>
+                    <span>${post.readingTime} min read</span>
+                    <span>·</span>
+                    <span>${escapeHtmlValue(post.tags.join(' / '))}</span>
+                </span>
+            </span>
+            <span class="devlog-entry-arrow" aria-hidden="true">→</span>`;
+        return link;
+    }
+
+    function renderDevlogLatest() {
+        const container = document.getElementById('devlogLatest');
+        if (!container) return;
+        container.innerHTML = '';
+        getSortedPosts().slice(0, 3).forEach((post) => {
+            container.appendChild(createEntryRow(post));
+        });
+    }
+
+    function renderBlogArchive(pageOverride) {
+        const listEl = document.getElementById('blogList');
+        const pagerEl = document.getElementById('blogPager');
+        const kickerEl = document.getElementById('blogKicker');
+        if (!listEl || !pagerEl) return;
+
+        const posts = getSortedPosts();
+        const perPage = window.POSTS_PER_PAGE || 3;
+        const totalPages = Math.max(1, Math.ceil(posts.length / perPage));
+
+        let page = typeof pageOverride === 'number'
+            ? pageOverride
+            : parseInt(new URLSearchParams(window.location.search).get('page'), 10);
+        if (!Number.isFinite(page) || page < 1 || page > totalPages) page = 1;
+
+        const start = (page - 1) * perPage;
+        const pagePosts = posts.slice(start, start + perPage);
+
+        listEl.innerHTML = '';
+        if (!pagePosts.length) {
+            listEl.innerHTML = '<p class="blog-empty">// no entries yet — dev log is warming up</p>';
+        } else {
+            pagePosts.forEach((post) => listEl.appendChild(createEntryRow(post)));
+        }
+
+        if (kickerEl) {
+            kickerEl.textContent = `GET /api/v1/posts?page=${page}&limit=${perPage}`;
+        }
+
+        pagerEl.innerHTML = '';
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'pager-btn';
+        prevBtn.innerHTML = '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Prev';
+        prevBtn.disabled = page <= 1;
+        prevBtn.addEventListener('click', () => goToBlogPage(page - 1));
+
+        const center = document.createElement('div');
+        center.className = 'pager-center';
+        const status = document.createElement('span');
+        status.className = 'pager-status';
+        status.textContent = `${posts.length} entries · page ${page} of ${totalPages}`;
+        const pages = document.createElement('div');
+        pages.className = 'pager-pages';
+        for (let p = 1; p <= totalPages; p++) {
+            const pageBtn = document.createElement('button');
+            pageBtn.type = 'button';
+            pageBtn.className = 'pager-page' + (p === page ? ' is-active' : '');
+            pageBtn.textContent = String(p);
+            pageBtn.setAttribute('aria-label', `Page ${p}`);
+            pageBtn.addEventListener('click', () => goToBlogPage(p));
+            pages.appendChild(pageBtn);
+        }
+        center.appendChild(status);
+        center.appendChild(pages);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'pager-btn';
+        nextBtn.innerHTML = 'Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+        nextBtn.disabled = page >= totalPages;
+        nextBtn.addEventListener('click', () => goToBlogPage(page + 1));
+
+        pagerEl.appendChild(prevBtn);
+        pagerEl.appendChild(center);
+        pagerEl.appendChild(nextBtn);
+
+        const url = new URL(window.location.href);
+        if (page === 1) {
+            url.searchParams.delete('page');
+        } else {
+            url.searchParams.set('page', String(page));
+        }
+        window.history.replaceState({}, '', url);
+    }
+
+    function goToBlogPage(page) {
+        renderBlogArchive(page);
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        const rows = document.querySelectorAll('#blogList .devlog-entry');
+        if (window.gsap && rows.length && !prefersReducedMotion()) {
+            window.gsap.fromTo(
+                rows,
+                { y: 10, autoAlpha: 0.4 },
+                { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+            );
+        }
+    }
+
+    function buildPostPagerLink(post, dirLabel, isNext) {
+        const link = document.createElement('a');
+        link.className = 'post-pager-link' + (isNext ? ' is-next' : '');
+        link.href = getSiteRootPrefix() + post.file;
+        link.innerHTML = `
+            <span class="post-pager-dir">${dirLabel}</span>
+            <span class="post-pager-title">${escapeHtmlValue(post.title)}</span>`;
+        return link;
+    }
+
+    function renderPostPager() {
+        const pagerEl = document.getElementById('postPager');
+        const slug = document.body.getAttribute('data-post-slug');
+        if (!pagerEl || !slug) return;
+
+        const posts = getSortedPosts();
+        const index = posts.findIndex((p) => p.slug === slug);
+        if (index === -1) return;
+
+        // posts are sorted newest-first: index-1 is newer, index+1 is older
+        const older = posts[index + 1];
+        const newer = posts[index - 1];
+
+        const olderSlot = document.createElement('div');
+        olderSlot.appendChild(older ? buildPostPagerLink(older, '← Older entry', false) : Object.assign(document.createElement('div'), { className: 'post-pager-link post-pager-empty' }));
+
+        const newerSlot = document.createElement('div');
+        newerSlot.appendChild(newer ? buildPostPagerLink(newer, 'Newer entry →', true) : Object.assign(document.createElement('div'), { className: 'post-pager-link post-pager-empty' }));
+
+        pagerEl.appendChild(olderSlot);
+        pagerEl.appendChild(newerSlot);
+    }
+
+    function initReadingProgress() {
+        const bar = document.getElementById('readingProgress');
+        if (!bar) return;
+        const update = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+            bar.style.transform = `scaleX(${ratio})`;
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update, { passive: true });
+        update();
+    }
+
+    renderDevlogLatest();
+    renderBlogArchive();
+    renderPostPager();
+    initReadingProgress();
+
+    // ----------------------------------------------------
+    // 11. GSAP Core, ScrollTrigger, SVG Pulses & Magnetic Controls
     // ----------------------------------------------------
     if (window.gsap) {
         if (window.ScrollTrigger) {
@@ -782,7 +1063,7 @@
                     });
 
                     // 2) Active Navigation & Telemetry Spine Nodes on Scroll
-                    const sections = ['header', 'about', 'services', 'portfolio', 'contact'];
+                    const sections = ['header', 'about', 'services', 'portfolio', 'devlog', 'contact'];
                     sections.forEach((secId) => {
                         const sec = document.getElementById(secId);
                         const navLink = document.querySelector(`#sidemenu a[href="#${secId}"]`);

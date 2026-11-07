@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Log — Blog kỹ thuật | Luong Quang Tung</title>
+
+    <meta name="description" content="Nhật ký kỹ thuật của Luong Quang Tung: Java, Spring Boot, database, thuật toán và machine learning — ghi lại những gì đang học, bằng số liệu thật.">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/blog.html">
+    <link rel="icon" href="./image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="./image/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="./image/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dev Log — Blog kỹ thuật | Luong Quang Tung">
+    <meta property="og:description" content="Notes from the workbench — nhật ký những gì đang học và đang làm.">
+
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+    <!-- Floating Engineering Dock Navigation -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <div class="nav-dock">
+                <a href="./index.html" class="brand" aria-label="Luong Quang Tung home">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
+                </a>
+
+                <nav aria-label="Primary" class="nav-pill-wrap">
+                    <ul id="sidemenu">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./index.html#about">About</a></li>
+                        <li><a href="./index.html#services">Services</a></li>
+                        <li><a href="./index.html#portfolio">Portfolio</a></li>
+                        <li><a href="./blog.html" class="active-nav">Blog</a></li>
+                        <li><a href="./index.html#contact">Contact</a></li>
+                        <li class="menu-control">
+                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="blog-main">
+        <div class="container">
+            <header class="blog-hero">
+                <span class="blog-kicker" id="blogKicker">GET /api/v1/posts?page=1&amp;limit=3</span>
+                <h1 class="blog-title">Dev Log.</h1>
+                <p class="blog-intro">
+                    Ghi lại những gì mình đang học và đang làm — bằng số liệu thật, kể cả phần chưa biết.
+                    Không phải tutorial, chỉ là nhật ký của một người đang đi học nghề.
+                </p>
+            </header>
+
+            <div class="blog-list" id="blogList" aria-live="polite">
+                <noscript><p class="blog-noscript">Vui lòng bật JavaScript để xem danh sách bài viết.</p></noscript>
+            </div>
+
+            <nav class="pager" id="blogPager" aria-label="Phân trang bài viết"></nav>
+        </div>
+    </main>
+
+    <!-- Footer with Site Changelog -->
+    <footer class="site-footer">
+        <div class="container changelog-strip" aria-label="Site changelog">
+            <span class="changelog-title">SITE CHANGELOG</span>
+            <ul class="changelog-list">
+                <li>
+                    <span class="changelog-ver">v3.0</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Dev Log shipped — blog archive, Blog API preset, Ctrl+K post search, Now status</span>
+                </li>
+                <li>
+                    <span class="changelog-ver">v2.1</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Interactive backend workbench — multi-endpoint API console, SVG topology, command palette</span>
+                </li>
+                <li>
+                    <span class="changelog-ver">v2.0</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Sapphire workbench identity overhaul — Hallmark design system, GSAP motion</span>
+                </li>
+            </ul>
+        </div>
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="js/posts-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

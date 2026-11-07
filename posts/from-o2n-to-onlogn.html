@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ O(2^N) xuống O(N log N): nhật ký một lần tối ưu | Luong Quang Tung</title>
+
+    <meta name="description" content="Nhật ký tối ưu một function sinh đề quiz: đo trước khi tối ưu, nhận ra bài toán greedy, và bài học 1,420ms → 8ms.">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/posts/from-o2n-to-onlogn.html">
+    <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="../image/favicon.png" type="image/png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Từ O(2^N) xuống O(N log N): nhật ký một lần tối ưu">
+    <meta property="og:description" content="Một function sinh đề chạy 1,420ms và mình đã gần tối ưu nhầm chỗ.">
+
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
+</head>
+<body data-post-slug="from-o2n-to-onlogn">
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- Navigation Dock -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <div class="nav-dock">
+                <a href="../index.html" class="brand" aria-label="Luong Quang Tung home">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
+                </a>
+
+                <nav aria-label="Primary" class="nav-pill-wrap">
+                    <ul id="sidemenu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#services">Services</a></li>
+                        <li><a href="../index.html#portfolio">Portfolio</a></li>
+                        <li><a href="../blog.html" class="active-nav">Blog</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                        <li class="menu-control">
+                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <article class="post-article">
+            <header class="post-header">
+                <a href="../blog.html" class="post-backlink"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dev Log</a>
+                <div class="post-header-row">
+                    <span class="post-entry-no">ENTRY 001</span>
+                    <span class="post-entry-date">2026.09.06</span>
+                </div>
+                <h1 class="post-title">Từ O(2^N) xuống O(N log N): nhật ký một lần tối ưu</h1>
+                <div class="post-meta">
+                    <span>7 min read</span>
+                    <span class="post-meta-dot">·</span>
+                    <span>Algorithms / Optimization</span>
+                </div>
+            </header>
+
+            <div class="post-body">
+                <p>
+                    Có một function trong backend sinh đề quiz của mình chạy mất <strong>1,420ms</strong>. Với một endpoint nội bộ thì con số đó chưa phải thảm họa, nhưng nó khiến mình khó chịu — và điều đáng nói hơn là mình đã <em>gần tối ưu nhầm chỗ</em>. Entry này ghi lại lần đầu mình cảm nhận được, bằng số liệu chứ không bằng slide giảng dạy, sự khác biệt giữa O(2^N) và O(N log N).
+                </p>
+
+                <h2>Vấn đề bắt đầu từ một yêu cầu ngỡ đơn giản</h2>
+                <p>
+                    Yêu cầu nghe rất vô hại: <em>sinh một bộ đề từ ngân hàng câu hỏi, phủ đều các mức độ khó, tổng điểm không vượt quá định mức</em>. Mình viết ngay một lời giải "honest" kiểu backtracking: sinh tất cả các tổ hợp câu hỏi thỏa ràng buộc điểm, rồi chấm điểm từng tổ hợp theo tiêu chí phủ độ khó, lấy phương án tốt nhất. Với 15 câu trong ngân hàng, nó chạy trong khoảng 12ms. Mình cũng khá hài lòng.
+                </p>
+                <p>
+                    Rồi một ngày mình import một bộ dữ liệu thật: ngân hàng 40 câu. Function chạy… rất lâu. Không phải lỗi, chỉ là chờ. Khi bạn phải chờ một request quá 1 giây, bạn bắt đầu nghi ngờ mọi thứ mình từng tin — kể cả dòng code do chính mình viết.
+                </p>
+
+                <h2>Đo trước khi tối ưu</h2>
+                <p>
+                    Phản xạ đầu tiên của mình là nhìn vào vòng lặp trong và tối ưu nó. May mà trước đó mình có đọc được một câu mà giờ nhớ mãi: <em>"đo trước khi tối ưu, nếu không bạn chỉ đang tối ưu chỗ sai một cách tự tin"</em>. Nên mình bọc timer quanh từng tầng logic và chạy thử với kích thước ngân hàng tăng dần:
+                </p>
+                <pre class="json-output post-code"><code>N = 15  →   12ms
+N = 20  →   68ms
+N = 25  →  340ms
+N = 30  → 1420ms</code></pre>
+                <p>
+                    Nhìn chuỗi số này, pattern hiện ra rõ hơn bất kỳ profiling tool nào: mỗi lần tăng N thêm 5, thời gian xấp xỉ <strong>nhân 4</strong>. Nhân đôi N — thời gian x4. Đó là chữ ký của O(2^N). Backtracking của mình đang sinh 2^N tổ hợp, và mọi micro-optimization bên trong vòng lặp đều vô nghĩa khi số vòng lặp đang tăng theo hàm mũ.
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">// Trước: sinh mọi tổ hợp rồi chấm điểm (backtracking)</span>
+<span class="json-k">void</span> generate(<span class="json-k">int</span> i, List&lt;Question&gt; current) {
+    <span class="json-k">if</span> (i == questions.size()) {
+        evaluate(current);  <span class="json-s">// 2^N lần gọi</span>
+        <span class="json-k">return</span>;
+    }
+    current.add(questions.get(i));
+    generate(i + <span class="json-n">1</span>, current);
+    current.remove(current.size() - <span class="json-n">1</span>);
+    generate(i + <span class="json-n">1</span>, current);
+}</code></pre>
+
+                <h2>Đọc lại đề, nhận ra bài toán là greedy</h2>
+                <p>
+                    Khi ngồi viết lại yêu cầu trên giấy, mình nhận ra một điều hơi lố bịch: đề bài <strong>không cần</strong> "tổ hợp tốt nhất trong mọi tổ hợp". Nó chỉ cần <em>một</em> bộ đề tốt. Mình đã giải bài toán lớn hơn rất nhiều so với bài toán thật.
+                </p>
+                <p>
+                    Nếu chỉ cần một bộ đề phủ đều độ khó, thì sắp xếp câu hỏi theo tiêu chí (độ khó, điểm chất lượng) rồi chọn tuần tự — kiểm tra ràng buộc điểm trên đường đi — là đủ. Sắp xếp mất O(N log N), phần chọn là O(N). Toàn bộ bài toán từ O(2^N) rơi xuống O(N log N):
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">// Sau: sort + chọn tuần tự (greedy có ràng buộc)</span>
+List&lt;Question&gt; buildQuiz(List&lt;Question&gt; pool, <span class="json-k">int</span> cap) {
+    <span class="json-k">return</span> pool.stream()
+        .sorted(Comparator.comparing(Question::difficulty)
+            .thenComparing(Question::quality).reversed())
+        .collect(ArrayList::<span class="json-k">new</span>, (quiz, q) -&gt; {
+            <span class="json-k">if</span> (quiz.score() + q.score() &lt;= cap) quiz.add(q);
+        }, ArrayList::addAll);
+}</code></pre>
+
+                <div class="post-callout">
+                    <span class="post-callout-title">Kết quả đo được</span>
+                    <p>
+                        Cùng bộ dữ liệu 40 câu: <strong>1,420ms → 8ms</strong>, khoảng 177 lần nhanh hơn. Và bất ngờ phụ: bộ đề sinh ra còn <em>đều độ khó hơn</em> phương án backtracking, vì việc sort trước khiến việc phủ các mức độ khó trở thành mặc định thay vì ngẫu nhiên.
+                    </p>
+                </div>
+
+                <h2>Ba điều mình rút ra</h2>
+                <ul>
+                    <li><strong>Đo bằng số liệu, đừng đo bằng cảm giác.</strong> Nếu không có bảng 12ms → 1,420ms kia, mình đã mất buổi tối tối ưu một vòng lặp không phải nút cổ chai.</li>
+                    <li><strong>Đọc lại yêu cầu trước khi viết lời giải nhanh hơn.</strong> Nửa phần lỗi nằm ở chỗ mình giải bài toán "tìm tối ưu toàn cục" trong khi đề chỉ hỏi "một phương án tốt".</li>
+                    <li><strong>Bảng độ phức tạp không phải lý thuyết cho thi cuối kỳ.</strong> Nhân đôi input và xem thời gian phản ứng thế nào — cách này phát hiện O(2^N) nhanh hơn mọi công cụ profiling mình từng cài.</li>
+                </ul>
+
+                <p>
+                    Còn điều mình chưa biết: cách viết benchmark nghiêm túc kiểu JMH với warm-up và phân bố thống kê, thay vì <code>System.nanoTime()</code> thủ công. Đã ghi vào danh sách đọc — hẹn một entry khác khi mình nắm được.
+                </p>
+            </div>
+
+            <footer class="post-pager" id="postPager" aria-label="Entry navigation"></footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="../js/posts-data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

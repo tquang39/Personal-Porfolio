@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-Tree index cứu một endpoint: 142ms → 0.84ms | Luong Quang Tung</title>
+
+    <meta name="description" content="Nhật ký tối ưu một truy vấn MySQL: đọc EXPLAIN ANALYZE, hiểu B-Tree, và vì sao thứ tự cột trong composite index quan trọng.">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/posts/btree-index-142ms-to-084ms.html">
+    <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="../image/favicon.png" type="image/png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="B-Tree index cứu một endpoint: 142ms → 0.84ms">
+    <meta property="og:description" content="EXPLAIN ANALYZE chỉ tay vào full table scan, và một composite index duy nhất đổi hết câu chuyện.">
+
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
+</head>
+<body data-post-slug="btree-index-142ms-to-084ms">
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- Navigation Dock -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <div class="nav-dock">
+                <a href="../index.html" class="brand" aria-label="Luong Quang Tung home">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
+                </a>
+
+                <nav aria-label="Primary" class="nav-pill-wrap">
+                    <ul id="sidemenu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#services">Services</a></li>
+                        <li><a href="../index.html#portfolio">Portfolio</a></li>
+                        <li><a href="../blog.html" class="active-nav">Blog</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                        <li class="menu-control">
+                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <article class="post-article">
+            <header class="post-header">
+                <a href="../blog.html" class="post-backlink"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dev Log</a>
+                <div class="post-header-row">
+                    <span class="post-entry-no">ENTRY 002</span>
+                    <span class="post-entry-date">2026.09.27</span>
+                </div>
+                <h1 class="post-title">B-Tree index cứu một endpoint: 142ms → 0.84ms</h1>
+                <div class="post-meta">
+                    <span>6 min read</span>
+                    <span class="post-meta-dot">·</span>
+                    <span>MySQL / Database</span>
+                </div>
+            </header>
+
+            <div class="post-body">
+                <p>
+                    Endpoint <code>GET /api/v1/questions?category=algorithms</code> của mình lúc demo với 50 câu hỏi thì mượt. Rồi mình import một bộ dữ liệu thật vào — cỡ 10,000 dòng — và endpoint ấy trả về sau <strong>142ms</strong>. Không tệ đến mức phải sửa ngay, nhưng đủ để mình tò mò: 142ms đi đâu về đâu?
+                </p>
+
+                <h2>EXPLAIN ANALYZE nói gì</h2>
+                <p>
+                    Trước giờ mình chỉ biết index là "cái làm truy vấn nhanh hơn" một cách khá mờ ảo. Lần đầu tiên mình chạy <code>EXPLAIN ANALYZE</code> — và nó trỏ thẳng vào mặt mình:
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">EXPLAIN ANALYZE</span> <span class="json-k">SELECT</span> id, title, difficulty
+<span class="json-k">FROM</span> questions <span class="json-k">WHERE</span> cat_id = <span class="json-n">3</span>;
+<span class="json-s">-- → type: ALL, rows: 10,014 · actual time: 142ms</span></code></pre>
+                <p>
+                    <code>type: ALL</code> nghĩa là <strong>full table scan</strong>: database đọc <em>từng dòng một</em> trong 10,014 dòng, so <code>cat_id</code> rồi quyết định giữ hay bỏ. Nghĩa là để tìm 80 dòng thuộc một category, nó đã lãng phí thời gian đọc 9,934 dòng không liên quan. Database không có lỗi gì — nó chỉ làm đúng cái mình bảo nó làm.
+                </p>
+
+                <h2>B-Tree hoạt động thế nào (theo cách mình hiểu lại)</h2>
+                <p>
+                    Mình học B-Tree trên lớp qua slide, và như thường lệ, slide không dạy được gì nhiều cho đến khi bạn gặp vấn đề thật. Cách mình hình dung bây giờ: B-Tree index giống <strong>mục lục nhiều tầng</strong> của một cuốn giáo trình. Bạn không lật từng trang tìm "định lý 4.2" — bạn mở mục lục chương, rồi mở mục lục mục, rồi đến trang. Mỗi tầng thu hẹp không gian tìm kiếm, và số tầng chỉ tăng theo <em>logarit</em> khi sách dày lên.
+                </p>
+                <p>
+                    Với một cột được đánh index, các khóa được tổ chức thành cây cân: mỗi node là một trang dữ liệu chứa khóa và con trỏ, và việc đi từ gốc xuống lá chỉ mất O(log N) bước. 10,000 dòng hay 10 triệu dòng — chênh nhau vài cấp cây, không phải vài nghìn lần đọc đĩa.
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">CREATE INDEX</span> idx_questions_cat_diff
+    <span class="json-k">ON</span> questions (cat_id, difficulty);
+
+<span class="json-k">EXPLAIN ANALYZE</span> <span class="json-k">SELECT</span> id, title, difficulty
+<span class="json-k">FROM</span> questions
+<span class="json-k">WHERE</span> cat_id = <span class="json-n">3</span>
+<span class="json-k">ORDER BY</span> difficulty;
+<span class="json-s">-- → type: ref, rows: 80 · actual time: 0.84ms</span></code></pre>
+
+                <h2>Thứ tự cột trong composite index có màu</h2>
+                <p>
+                    Điều làm mình ngạc nhiên nhất: index <em>không phải</em> là "đánh cho mọi cột ta dùng". Composite index <code>(cat_id, difficulty)</code> sắp xếp dữ liệu theo <code>cat_id</code> trước, <code>difficulty</code> sau — giống danh bạ sắp theo họ rồi tên. Vì vậy nó phục vụ truy vấn lọc theo <code>cat_id</code>, hoặc theo <code>cat_id</code> + <code>difficulty</code>, hoặc sắp xếp theo <code>difficulty</code> <em>sau khi đã cố định</em> <code>cat_id</code>. Nhưng truy vấn chỉ lọc riêng theo <code>difficulty</code> thì index này gần như vô dụng — quy tắc <em>leftmost prefix</em>.
+                </p>
+                <p>
+                    Mình từng định tạo index cho từng cột một cho "an toàn". Hóa ra cách đó vừa tốn bộ nhớ vừa không giúp được câu <code>WHERE cat_id = ? ORDER BY difficulty</code> của mình — vì hai index riêng lẻ không ghép được thành một thứ tự chung.
+                </p>
+
+                <div class="post-callout">
+                    <span class="post-callout-title">Ghi chú cho bản thân</span>
+                    <p>
+                        Index không free: mỗi <code>INSERT</code>/<code>UPDATE</code> phải duy trì thêm một cấu trúc cây, và index chiếm storage. Với bảng ghi nhiều đọc ít, cần cân nhắc — index phù hợp nhất là index sinh ra <em>từ truy vấn thật</em>, không phải từ cảm giác "thêm cho chắc".
+                    </p>
+                </div>
+
+                <p>
+                    Kết quả cuối: <strong>142ms → 0.84ms</strong>, khoảng 169 lần, chỉ bằng một dòng <code>CREATE INDEX</code> đúng chỗ. Còn những gì mình chưa đụng đến: covering index để truy vấn không cần quay lại bảng chính, và partitioning cho bảng chữ triệu dòng. Đã ghi lại — chưa đọc đến đâu thì chưa viết bừa ở đây.
+                </p>
+            </div>
+
+            <footer class="post-pager" id="postPager" aria-label="Entry navigation"></footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="../js/posts-data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

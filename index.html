@@ -101,7 +101,8 @@
             <a href="#about" class="spine-node" data-spine="about" title="Profile &amp; Stack">01</a>
             <a href="#services" class="spine-node" data-spine="services" title="System Architecture">02</a>
             <a href="#portfolio" class="spine-node" data-spine="portfolio" title="API Workbench">03</a>
-            <a href="#contact" class="spine-node" data-spine="contact" title="Dispatch">04</a>
+            <a href="#devlog" class="spine-node" data-spine="devlog" title="Dev Log &amp; Now">04</a>
+            <a href="#contact" class="spine-node" data-spine="contact" title="Dispatch">05</a>
         </div>
     </aside>
 
@@ -133,6 +134,7 @@
                         <li><a href="#about">About</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="./blog.html">Blog</a></li>
                         <li><a href="#contact">Contact</a></li>
                         <li class="menu-control">
                             <button class="menu-button close-icon" type="button" aria-label="Close menu">
@@ -512,6 +514,7 @@
                                     <button type="button" class="preset-chip is-active" data-preset="quiz">01 Quiz API</button>
                                     <button type="button" class="preset-chip" data-preset="warning">02 Warning ML</button>
                                     <button type="button" class="preset-chip" data-preset="optimize">03 Optimizer</button>
+                                    <button type="button" class="preset-chip" data-preset="posts">04 Blog API</button>
                                 </div>
 
                                 <div class="console-tabs" role="tablist" aria-hidden="true">
@@ -560,6 +563,7 @@
                                     <div class="work-preview console-img-preview">
                                         <img src="./image/IMG_0101.PNG" id="consolePreviewImg" alt="Dynamic quiz platform snapshot" width="1242" height="2182" loading="lazy" decoding="async">
                                     </div>
+                                    <div class="console-preview-dom" id="consolePreviewDom" hidden></div>
                                 </div>
                             </div>
                         </div>
@@ -677,7 +681,66 @@
             </div>
         </section>
 
-        <!-- 04. Contact Section -->
+        <!-- 04. Dev Log Section (Latest Entries + Now Status) -->
+        <section id="devlog">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Notes from the workbench.</h2>
+                    <p class="section-label">Dev log</p>
+                </div>
+
+                <div class="devlog-grid">
+                    <div class="devlog-list">
+                        <span class="devlog-kicker" aria-hidden="true">GET /api/v1/posts?limit=3</span>
+                        <div id="devlogLatest">
+                            <noscript><p class="blog-noscript">Vui lòng bật JavaScript để xem các entry mới nhất.</p></noscript>
+                        </div>
+                    </div>
+
+                    <aside class="devlog-side">
+                        <div class="now-card" data-spotlight>
+                            <div class="now-card-head">
+                                <span class="now-prompt">$ now --status</span>
+                                <span class="now-live-dot" aria-hidden="true"></span>
+                            </div>
+                            <ul class="now-list">
+                                <li class="now-item">
+                                    <span class="now-state now-state-running">running</span>
+                                    <span class="now-body">
+                                        <span class="now-k">Learning</span>
+                                        <span class="now-v">Spring Boot validation &amp; testing — JUnit, MockMvc</span>
+                                    </span>
+                                </li>
+                                <li class="now-item">
+                                    <span class="now-state now-state-building">building</span>
+                                    <span class="now-body">
+                                        <span class="now-k">Building</span>
+                                        <span class="now-v">Quiz platform backend v2 — cohort endpoints</span>
+                                    </span>
+                                </li>
+                                <li class="now-item">
+                                    <span class="now-state now-state-done">done</span>
+                                    <span class="now-body">
+                                        <span class="now-k">Finished</span>
+                                        <span class="now-v">Samsung Innovation Campus — Java track</span>
+                                    </span>
+                                </li>
+                            </ul>
+                            <div class="now-foot">
+                                <span># last updated</span>
+                                <span>2026.11.07</span>
+                            </div>
+                        </div>
+
+                        <a href="./blog.html" class="devlog-viewall">
+                            View all entries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Contact Section -->
         <section id="contact">
             <div class="container">
                 <div class="section-header">
@@ -771,6 +834,26 @@
 
     <!-- Footer -->
     <footer class="site-footer">
+        <div class="container changelog-strip" aria-label="Site changelog">
+            <span class="changelog-title">SITE CHANGELOG</span>
+            <ul class="changelog-list">
+                <li>
+                    <span class="changelog-ver">v3.0</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Dev Log shipped — blog archive, Blog API preset, Ctrl+K post search, Now status</span>
+                </li>
+                <li>
+                    <span class="changelog-ver">v2.1</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Interactive backend workbench — multi-endpoint API console, SVG topology, command palette</span>
+                </li>
+                <li>
+                    <span class="changelog-ver">v2.0</span>
+                    <span class="changelog-date">2026-11</span>
+                    <span class="changelog-note">Sapphire workbench identity overhaul — Hallmark design system, GSAP motion</span>
+                </li>
+            </ul>
+        </div>
         <div class="container footer-inner">
             <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
             <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
@@ -794,7 +877,7 @@
                     <span class="cmd-item-tag">API Test</span>
                 </li>
                 <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-warning">
-                    <span class="cmd-item-left"><i class="fa-solid fa-chart-Simple"></i> Run Academic Warning Random Forest (POST /predict)</span>
+                    <span class="cmd-item-left"><i class="fa-solid fa-chart-line"></i> Run Academic Warning Random Forest (POST /predict)</span>
                     <span class="cmd-item-tag">AUC 0.93</span>
                 </li>
                 <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-optimize">
@@ -817,6 +900,11 @@
                     <span class="cmd-item-left"><i class="fa-regular fa-paper-plane"></i> Jump to Contact &amp; Inquiry Form</span>
                     <span class="cmd-item-tag">Navigate</span>
                 </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="open-blog">
+                    <span class="cmd-item-left"><i class="fa-solid fa-newspaper"></i> Open Dev Log archive — all blog entries</span>
+                    <span class="cmd-item-tag">Navigate</span>
+                </li>
+                <!-- Dev Log post items are injected here from POSTS_REGISTRY at runtime (js/main.js) -->
             </ul>
         </div>
     </dialog>
@@ -824,7 +912,8 @@
     <!-- Toast Notification -->
     <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
-    <!-- GSAP & ScrollTrigger -->
+    <!-- Dev Log Registry + GSAP & ScrollTrigger -->
+    <script src="js/posts-data.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="js/main.js"></script>

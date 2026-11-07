@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUC 0.93 nghĩa là gì? Random Forest cho cảnh báo học tập | Luong Quang Tung</title>
+
+    <meta name="description" content="Nhật ký huấn luyện Random Forest cho hệ cảnh báo học tập: AUC là gì, vì sao accuracy vô dụng với dữ liệu lệch, và những gì con số 0.93 không nói.">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/posts/random-forest-auc-093.html">
+    <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="../image/favicon.png" type="image/png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AUC 0.93 nghĩa là gì? Random Forest cho cảnh báo học tập">
+    <meta property="og:description" content="Con số 0.93 nghe rất đắt, nhưng nếu không giải thích được nó nghĩa là gì thì không nên đưa lên portfolio.">
+
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
+</head>
+<body data-post-slug="random-forest-auc-093">
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- Navigation Dock -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <div class="nav-dock">
+                <a href="../index.html" class="brand" aria-label="Luong Quang Tung home">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
+                </a>
+
+                <nav aria-label="Primary" class="nav-pill-wrap">
+                    <ul id="sidemenu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#services">Services</a></li>
+                        <li><a href="../index.html#portfolio">Portfolio</a></li>
+                        <li><a href="../blog.html" class="active-nav">Blog</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                        <li class="menu-control">
+                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <article class="post-article">
+            <header class="post-header">
+                <a href="../blog.html" class="post-backlink"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dev Log</a>
+                <div class="post-header-row">
+                    <span class="post-entry-no">ENTRY 003</span>
+                    <span class="post-entry-date">2026.10.18</span>
+                </div>
+                <h1 class="post-title">AUC 0.93 nghĩa là gì? Random Forest cho cảnh báo học tập</h1>
+                <div class="post-meta">
+                    <span>7 min read</span>
+                    <span class="post-meta-dot">·</span>
+                    <span>R Studio / Machine Learning</span>
+                </div>
+            </header>
+
+            <div class="post-body">
+                <p>
+                    Con số <strong>AUC 0.93</strong> xuất hiện ở một góc portfolio của mình. Nghe rất đắt. Nhưng có lần ai đó hỏi "0.93 đơn vị gì?" — và mình nhận ra mình mất vài giây để soạn câu trả lời, trong khi đáng lẽ câu trả lời phải buột ra khỏi miệng. Nếu bạn đưa một con số lên trang chính của mình mà không giải thích được nó, bạn chưa thực sự hiểu nó. Entry này là cách mình hiểu lại, viết ra để lần sau không phải soạn nữa.
+                </p>
+
+                <h2>Bài toán: báo động trước khi trễ nửa học kỳ</h2>
+                <p>
+                    Ý tưởng của hệ cảnh báo học thuật rất đời: dùng dữ liệu học kỳ hiện tại — xu hướng GPA, tỷ lệ chuyên cần, tiến độ tín chỉ — để dự báo sinh viên nào có nguy cơ trượt học kỳ <em>tiếp theo</em>, kịp can thiệp khi còn kịp. Về mặt mô hình, đây là bài toán phân loại nhị phân: rủi ro hay không rủi ro.
+                </p>
+                <p>
+                    Rắc rối đầu tiên mình gặp không nằm ở thuật toán mà ở dữ liệu: <strong>phần lớn sinh viên không nằm trong diện rủi ro</strong>. Trong dataset của mình, tỷ lệ hai lớp chừng 90/10. Với dữ liệu lệch thế này, <em>accuracy vô dụng một cách trớ trêu</em>: một model lười biếng đoán mò tất cả sinh viên "bình thường" vẫn đạt 90% accuracy — cao hơn model của mình ở giai đoạn đó — nhưng đúng 0% giá trị. Model "hoàn hảo" này không cứu được một ai.
+                </p>
+
+                <h2>AUC, giải thích bằng đúng một câu</h2>
+                <p>
+                    Định nghĩa mình thích nhất, không cần vẽ đường ROC: <strong>AUC là xác suất model xếp một sinh viên rủi ro ngẫu nhiên cao hơn một sinh viên bình thường ngẫu nhiên</strong>. AUC 0.93 nghĩa là lấy 100 cặp như vậy, model xếp đúng thứ tự nguy cơ khoảng 93 lần. Câu này dễ nói với người không làm ML, và chính vì dễ nói mà nó đáng tin hơn "accuracy 94%" — con số phụ thuộc vào ngưỡng cắt bạn chọn.
+                </p>
+                <pre class="json-output post-code"><code><span class="json-s"># R Studio — huấn luyện và đánh giá</span>
+model &lt;- randomForest(risk ~ gpa_trend + attendance + credits,
+                      data = train, ntree = <span class="json-n">500</span>,
+                      classwt = c(<span class="json-n">1</span>, <span class="json-n">9</span>))
+pred &lt;- predict(model, test, type = <span class="json-s">"prob"</span>)[, <span class="json-n">2</span>]
+auc &lt;- roc(test$risk, pred)$auc   <span class="json-s"># 0.93</span></code></pre>
+
+                <h2>Những gì con số không nói</h2>
+                <p>
+                    <strong>Một, 0.93 không tự động nghĩa là "không overfit".</strong> Random Forest với 500 cây rất dễ học thuộc dữ liệu train. Con số mình tin là AUC đo trên tập test tách riêng (và kiểm tra chéo), không phải AUC trên chính dữ liệu đã học — hai con số này ở giai đoạn đầu của mình chênh nhau 0.12, một tín hiệu đủ rõ để mình phải lấy lại mẫu lớp thiểu số và bớt sâu cây.
+                </p>
+                <p>
+                    <strong>Hai, ngưỡng cắt mới là quyết định thực dụng.</strong> Model xuất xác suất, hệ thống cần một quyết định: gắn cờ hay không. Chọn ngưỡng 0.5 thì bỏ sót nhiều ca rủi ro thật; hạ xuống 0.35 thì bắt được nhiều hơn nhưng số ca "báo động giả" tăng lên — chấp nhận được với một hệ <em>cảnh báo sớm</em>, vì cái giá của bỏ sót cao hơn nhiều cái giá của một cú điện thoại kiểm tra.
+                </p>
+                <p>
+                    <strong>Ba, và quan trọng nhất: model dự báo, không giải thích nguyên nhân.</strong> Nó nói "sinh viên A có nguy cơ", không nói "vì sinh viên A nghỉ học vì lý do gia đình". Dùng nó để ưu tiên ai cần quan tâm — được. Dùng nó để kết luận về một con người — không.
+                </p>
+
+                <div class="post-callout">
+                    <span class="post-callout-title">Tóm lại, nếu chỉ nhớ một điều</span>
+                    <p>
+                        Với dữ liệu lệch lớp, hãy chọn metric trả lời được câu hỏi nghiệp vụ của bạn. Với cảnh báo học tập, câu hỏi là "model có xếp đúng những ai cần chú ý lên trên không?" — và đó chính là điều AUC đo.
+                    </p>
+                </div>
+
+                <p>
+                    Việc tiếp theo trên máy mình: thử SHAP values để giải thích được từng sinh viên bị gắn cờ vì đặc trưng nào. Khi có kết quả ổn định, sẽ có một entry khác ở đây.
+                </p>
+            </div>
+
+            <footer class="post-pager" id="postPager" aria-label="Entry navigation"></footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="../js/posts-data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

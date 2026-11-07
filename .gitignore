@@ -52,3 +52,6 @@ coverage/
 **/.impeccable/live/
 **/.hallmark/cache/
 **/.hallmark/runs/
+
+# ZCode session state
+.zcode/

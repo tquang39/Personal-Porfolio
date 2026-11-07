@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Những gì API đầu tiên dạy tôi | Luong Quang Tung</title>
+
+    <meta name="description" content="Nhật ký sau endpoint Spring Boot đầu tiên: vì sao không trả entity ra ngoài, @Valid cứu cả buổi debug, và status codes không phải để trang trí.">
+    <meta name="author" content="Luong Quang Tung">
+    <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/posts/spring-boot-first-api.html">
+    <link rel="icon" href="../image/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="../image/favicon.png" type="image/png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Những gì API đầu tiên dạy tôi">
+    <meta property="og:description" content="DTO tách khỏi entity, @Valid cứu cả buổi debug, và hóa ra 201 Created với 400 Bad Request không phải để cho có.">
+
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+            const prefersLightTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
+</head>
+<body data-post-slug="spring-boot-first-api">
+    <!-- Reading Progress -->
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- Navigation Dock -->
+    <header class="site-nav">
+        <div class="container nav-container">
+            <div class="nav-dock">
+                <a href="../index.html" class="brand" aria-label="Luong Quang Tung home">
+                    <span class="brand-monogram" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
+                            <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-border" />
+                            <rect x="22" y="26" width="56" height="9" rx="4.5" class="brand-glyph-primary" />
+                            <rect x="45.5" y="26" width="9" height="48" rx="4.5" class="brand-glyph-primary" />
+                            <circle cx="50" cy="55" r="24" class="brand-glyph-stroke" />
+                            <path d="M 64 68 L 79 83" class="brand-glyph-stroke" stroke-linecap="round" />
+                            <circle cx="50" cy="55" r="3.5" class="brand-glyph-core" />
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <span class="brand-name">QUANG TÙNG</span>
+                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                    </span>
+                </a>
+
+                <nav aria-label="Primary" class="nav-pill-wrap">
+                    <ul id="sidemenu">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#services">Services</a></li>
+                        <li><a href="../index.html#portfolio">Portfolio</a></li>
+                        <li><a href="../blog.html" class="active-nav">Blog</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                        <li class="menu-control">
+                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="nav-controls">
+                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="post-main">
+        <article class="post-article">
+            <header class="post-header">
+                <a href="../blog.html" class="post-backlink"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dev Log</a>
+                <div class="post-header-row">
+                    <span class="post-entry-no">ENTRY 004</span>
+                    <span class="post-entry-date">2026.11.05</span>
+                </div>
+                <h1 class="post-title">Những gì API đầu tiên dạy tôi</h1>
+                <div class="post-meta">
+                    <span>6 min read</span>
+                    <span class="post-meta-dot">·</span>
+                    <span>Spring Boot / REST API</span>
+                </div>
+            </header>
+
+            <div class="post-body">
+                <p>
+                    Endpoint Spring Boot đầu tiên của mình — sinh bộ đề quiz theo category — chạy được sau khoảng 20 phút. Tutorial hướng dẫn rất tử tế. Nhưng "chạy được" và "đúng" cách nhau nguyên một tuần, và mọi thứ dạy mình trong tuần ấy đều không nằm trong phần getting started. Ghi lại đây, theo đúng thứ tự mình vấp phải.
+                </p>
+
+                <h2>Sai lầm đầu tiên: trả entity ra ngoài</h2>
+                <p>
+                    Phiên bản đầu tiên của controller trả thẳng list entity <code>Question</code> — lớp gắn với bảng database — ra JSON. Chạy được, trả về đúng dữ liệu, mình còn tự hào vì ít code. Hai ngày sau nó nổ theo cách đẹp nhất: một trường quan hệ lazy trong entity khiến Jackson ném <code>LazyInitializationException</code> ngay lúc serialize, và trước đó vài phút mình mới nhận ra response còn đang lộ đúng cấu trúc bảng trong database — những gì client không cần biết và không nên biết.
+                </p>
+                <p>
+                    Bài học rút ra thành một nguyên tắc đã theo đến giờ: <strong>entity là của tầng persistence, DTO là của hợp đồng API</strong>. Hai lớp này giống nhau hôm nay không có nghĩa là giống nhau ngày mai:
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">public record</span> QuestionResponse(
+    Long id,
+    String title,
+    String difficulty,
+    <span class="json-k">int</span> score
+) {}
+
+<span class="json-s">// Mapper giữ ở một chỗ, không rải map trong controller</span>
+<span class="json-k">static</span> QuestionResponse from(Question q) {
+    <span class="json-k">return new</span> QuestionResponse(
+        q.getId(), q.getTitle(), q.getDifficulty(), q.getScore());
+}</code></pre>
+
+                <h2>@Valid — viết validation một lần, đúng chỗ</h2>
+                <p>
+                    Ban đầu mình check dữ liệu đầu vào bằng những <code>if</code> rải rác trong service: tên category có tồn tại không, limit có dương không… Code chạy đúng, nhưng mỗi endpoint lại tự viết một bộ, và bỏ sót chỗ này chỗ kia là chuyện sớm muộn. Chuyển sang <code>jakarta.validation</code>, phần lớn quy tắc nằm ngay trên DTO và controller chỉ cần một annotation:
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">@GetMapping</span>(<span class="json-s">"/api/v1/quiz/generate"</span>)
+<span class="json-k">public</span> ResponseEntity&lt;QuizResponse&gt; generate(
+    <span class="json-k">@Valid</span> QuizRequest request) { <span class="json-s">/* ... */</span> }
+
+<span class="json-s">// QuizRequest: @NotBlank category, @Min(1) @Max(50) limit</span></code></pre>
+                <p>
+                    Đầu vào sai giờ tự động thành <code>400 Bad Request</code> trước khi chạm vào business logic. Buổi debug mình từng dành cho "tại sao limit = 0 lại nổ ở tầng repository" biến mất luôn.
+                </p>
+
+                <h2>Status codes không phải để trang trí</h2>
+                <p>
+                    Cả tuần đó mình hiểu lại hai cặp số mà trước giờ cứ coi như hình thức:
+                </p>
+                <ul>
+                    <li><strong>200 với 201 Created:</strong> endpoint tạo tài nguyên mới trả về 201 kèm <code>Location</code> của tài nguyên — không phải vì sổ tay nói thế, mà vì client phía sau mình (và cả monitor) đọc tín hiệu đó để phân biệt "truy vấn ok" với "đã sinh ra cái gì đó mới".</li>
+                    <li><strong>400 với 500:</strong> 400 là client gửi sai, 500 là <em>mình</em> viết sai. Ranh giới này quyết định cái gì vào log lỗi của mình: 500 thì phải kêu um sụp, còn 400 log ở mức info là đủ — client gửi limit = -5 không phải incident của server.</li>
+                </ul>
+                <p>
+                    Để giữ ranh giới ấy nhất quán, exception handling được gom về một chỗ thay vì try-catch trong từng controller:
+                </p>
+                <pre class="json-output post-code"><code><span class="json-k">@RestControllerAdvice</span>
+<span class="json-k">public class</span> ApiExceptionHandler {
+    <span class="json-k">@ExceptionHandler</span>(MethodArgumentNotValidException.<span class="json-k">class</span>)
+    ResponseEntity&lt;ErrorResponse&gt; badRequest(MethodArgumentNotValidException e) {
+        <span class="json-k">return</span> ResponseEntity.badRequest()
+            .body(ErrorResponse.of(<span class="json-s">"VALIDATION_FAILED"</span>, e));
+    }
+}</code></pre>
+
+                <div class="post-callout">
+                    <span class="post-callout-title">Checklist trước khi merge một API mới</span>
+                    <p>
+                        (1) Có DTO riêng cho request và response chưa? (2) Validation nằm trên DTO với @Valid? (3) Status code đúng ngữ nghĩa — 201 cho tạo mới, 400/500 phân định đúng chủ? (4) Exception nào đã có handler chung? Bốn câu hỏi này giờ nằm ngay đầu PR của mình.
+                    </p>
+                </div>
+
+                <p>
+                    Còn hai thứ mình chưa làm được và biết rõ là thiếu: API versioning và rate limiting. Cả hai đều đã nằm trong danh sách chờ — entry sau sẽ kể tiếp nếu có gì thú vị.
+                </p>
+            </div>
+
+            <footer class="post-pager" id="postPager" aria-label="Entry navigation"></footer>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <script src="../js/posts-data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
