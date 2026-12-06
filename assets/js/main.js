@@ -456,7 +456,7 @@
             engine: 'Workers & Hono (D1)',
             status: '200 OK · Nightly Digest',
             baseLatency: 11,
-            previewImg: './image/proj-ngankeo.jpg',
+            previewImg: './assets/images/proj-ngankeo.jpg',
             json: (ms) => `{
   <span class="json-k">"status"</span>: <span class="json-n">200</span>,
   <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
@@ -478,7 +478,7 @@
             engine: 'TypeScript, React & Vitest',
             status: '200 OK · 100% MC/DC Covered',
             baseLatency: 7,
-            previewImg: './image/proj-mcdc-aeb.png',
+            previewImg: './assets/images/proj-mcdc-aeb.png',
             json: (ms) => `{
   <span class="json-k">"status"</span>: <span class="json-n">200</span>,
   <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
@@ -498,7 +498,7 @@
             engine: 'TypeScript, React & Vite',
             status: '200 OK · 8 Historical Chapters',
             baseLatency: 9,
-            previewImg: './image/proj-album-70th.png',
+            previewImg: './assets/images/proj-album-70th.png',
             json: (ms) => `{
   <span class="json-k">"status"</span>: <span class="json-n">200</span>,
   <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
