@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luong Quang Tung | Java Backend Developer &amp; Portfolio</title>
+    <title>Luong Quang Tung | Math &amp; Informatics Student @ VNU-HUS</title>
 
     <!-- SEO & Metadata -->
-    <meta name="description" content="Portfolio of Luong Quang Tung, a Mathematics and Informatics student at VNU-HUS focused on Java backend development, data analysis, and algorithmic optimization.">
-    <meta name="keywords" content="Luong Quang Tung, Java Backend Developer, Spring Boot, Mathematics and Informatics, VNU-HUS, R Studio, MySQL, PostgreSQL">
+    <meta name="description" content="Personal portfolio of Luong Quang Tung (tquang39), Mathematics and Informatics student at VNU-HUS sharing coursework labs, Web/Java projects, and applied math experiments.">
+    <meta name="keywords" content="Luong Quang Tung, tquang39, Mathematics and Informatics Student, VNU-HUS, Java, Spring Boot, TypeScript, Cloudflare Workers, Hono, React, R Studio">
     <meta name="author" content="Luong Quang Tung">
     <link rel="canonical" href="https://tquang39.github.io/Personal-Porfolio/">
     <link rel="icon" href="./image/favicon.svg" type="image/svg+xml">
@@ -19,8 +19,8 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://tquang39.github.io/Personal-Porfolio/">
-    <meta property="og:title" content="Luong Quang Tung | Java Backend Developer">
-    <meta property="og:description" content="Architecting scalable backend solutions with Java, Spring Boot, and mathematical optimization.">
+    <meta property="og:title" content="Luong Quang Tung | Math &amp; Informatics Student @ VNU-HUS">
+    <meta property="og:description" content="A personal corner documenting what I learn, coursework labs, and Web/Backend side projects at VNU-HUS.">
     <meta property="og:image" content="https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG">
     <meta property="og:image:width" content="1536">
     <meta property="og:image:height" content="2048">
@@ -28,11 +28,11 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Luong Quang Tung | Java Backend Developer">
-    <meta name="twitter:description" content="Architecting scalable backend solutions with Java, Spring Boot, and mathematical optimization.">
+    <meta name="twitter:title" content="Luong Quang Tung | Math &amp; Informatics Student @ VNU-HUS">
+    <meta name="twitter:description" content="A personal corner documenting what I learn, coursework labs, and Web/Backend side projects at VNU-HUS.">
     <meta name="twitter:image" content="https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG">
 
-    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -40,17 +40,25 @@
       "name": "Luong Quang Tung",
       "url": "https://tquang39.github.io/Personal-Porfolio/",
       "image": "https://tquang39.github.io/Personal-Porfolio/image/DSCF0888.JPG",
-      "jobTitle": "Java Backend Developer",
+      "jobTitle": "Mathematics and Informatics Student",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
-        "name": "Hanoi University of Science, Vietnam National University"
+        "name": "VNU University of Science (VNU-HUS)"
       },
       "knowsAbout": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Vite",
+        "Cloudflare Workers",
+        "Hono",
+        "D1 SQLite",
+        "Firebase",
         "Java",
         "Spring Boot",
         "MySQL",
         "PostgreSQL",
-        "RESTful APIs",
+        "Vitest",
         "R Studio",
         "Algorithmic Optimization"
       ],
@@ -58,13 +66,13 @@
         "https://github.com/tquang39",
         "https://www.linkedin.com/in/quangt%C3%B9ng2612/",
         "https://www.facebook.com/tungquang2612",
-        "https://www.instagram.com/tquang_mitsdiu/",
+        "https://instagram.com/by.tungquang",
         "https://www.threads.net/@tquang_mitsdiu?hl=vi"
       ]
     }
     </script>
 
-    <!-- Theme & Palette Detection -->
+    <!-- Theme & Language Pre-Paint Detection -->
     <script>
         (function () {
             const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
@@ -72,9 +80,9 @@
             if ((storedTheme || (prefersLightTheme ? 'light' : 'dark')) === 'light') {
                 document.documentElement.classList.add('light-mode');
             }
-            const storedPalette = localStorage.getItem('portfolio-palette') || 'sapphire';
-            if (storedPalette && storedPalette !== 'sapphire') {
-                document.documentElement.dataset.palette = storedPalette;
+            const storedLang = localStorage.getItem('portfolio-lang');
+            if (storedLang === 'vi' || storedLang === 'en') {
+                document.documentElement.lang = storedLang;
             }
         })();
     </script>
@@ -88,29 +96,11 @@
     <script src="https://kit.fontawesome.com/8e97d843f6.js" crossorigin="anonymous" defer></script>
 </head>
 <body>
-    <!-- Top Scroll Progress Bar -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- Fixed Left Architectural Telemetry Spine -->
-    <aside class="telemetry-spine" aria-hidden="true">
-        <div class="spine-track">
-            <div class="spine-fill" id="spineFill"></div>
-        </div>
-        <div class="spine-nodes">
-            <a href="#header" class="spine-node is-active" data-spine="header" title="Hero Stage">00</a>
-            <a href="#about" class="spine-node" data-spine="about" title="Profile &amp; Stack">01</a>
-            <a href="#services" class="spine-node" data-spine="services" title="System Architecture">02</a>
-            <a href="#portfolio" class="spine-node" data-spine="portfolio" title="API Workbench">03</a>
-            <a href="#devlog" class="spine-node" data-spine="devlog" title="Dev Log &amp; Now">04</a>
-            <a href="#contact" class="spine-node" data-spine="contact" title="Dispatch">05</a>
-        </div>
-    </aside>
-
     <!-- Floating Engineering Dock Navigation -->
     <header class="site-nav">
         <div class="container nav-container">
             <div class="nav-dock">
-                <a href="#header" class="brand" aria-label="Luong Quang Tung home">
+                <a href="#home" class="brand" data-page-link="home" aria-label="Luong Quang Tung home">
                     <span class="brand-monogram" aria-hidden="true">
                         <svg viewBox="0 0 100 100" class="brand-glyph" fill="none">
                             <rect x="4" y="4" width="92" height="92" rx="24" class="brand-glyph-bg" />
@@ -124,20 +114,19 @@
                     </span>
                     <span class="brand-copy">
                         <span class="brand-name">QUANG TÙNG</span>
-                        <span class="brand-tag">SYSTEMS ARCHITECT</span>
+                        <span class="brand-tag" data-i18n="brand.tag">VNU-HUS · Math &amp; Info</span>
                     </span>
                 </a>
 
                 <nav aria-label="Primary" class="nav-pill-wrap">
                     <ul id="sidemenu">
-                        <li><a href="#header" class="active-nav">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
-                        <li><a href="./blog.html">Blog</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#home" data-page-link="home" class="active-nav" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#about" data-page-link="about" data-i18n="nav.about">About</a></li>
+                        <li><a href="#focus" data-page-link="focus" data-i18n="nav.focus">Focus</a></li>
+                        <li><a href="#projects" data-page-link="projects" data-i18n="nav.projects">Projects</a></li>
+                        <li><a href="#contact" data-page-link="contact" data-i18n="nav.contact">Contact</a></li>
                         <li class="menu-control">
-                            <button class="menu-button close-icon" type="button" aria-label="Close menu">
+                            <button class="menu-button close-icon" type="button" data-i18n-aria="nav.aria.menuClose" aria-label="Close navigation menu">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </li>
@@ -145,15 +134,20 @@
                 </nav>
 
                 <div class="nav-controls">
-                    <button class="cmd-trigger" id="cmdPaletteBtn" type="button" aria-label="Open command palette">
+                    <button class="lang-toggle" id="langToggle" type="button" data-i18n-aria="nav.aria.lang" aria-label="Switch language between English and Vietnamese">
+                        <span class="lang-opt is-active" data-lang-code="en">EN</span>
+                        <span class="lang-sep" aria-hidden="true">/</span>
+                        <span class="lang-opt" data-lang-code="vi">VI</span>
+                    </button>
+                    <button class="cmd-trigger" id="cmdPaletteBtn" type="button" data-i18n-aria="nav.aria.cmd" aria-label="Open command palette">
                         <i class="fa-solid fa-terminal" aria-hidden="true"></i>
-                        <span class="cmd-trigger-text">Command</span>
+                        <span class="cmd-trigger-text" data-i18n="nav.cmd">Command</span>
                         <kbd aria-hidden="true">Ctrl K</kbd>
                     </button>
-                    <button class="theme-toggle" type="button" aria-label="Switch theme">
+                    <button class="theme-toggle" type="button" data-i18n-aria="nav.aria.theme" aria-label="Switch dark or light theme">
                         <i class="fa-solid fa-moon"></i>
                     </button>
-                    <button class="menu-button open-icon" type="button" aria-label="Open menu">
+                    <button class="menu-button open-icon" type="button" data-i18n-aria="nav.aria.menuOpen" aria-label="Open navigation menu">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
@@ -161,80 +155,77 @@
         </div>
     </header>
 
-    <main>
-        <!-- 00. Hero Stage -->
-        <section id="header">
+    <main class="pages-shell">
+        <!-- PAGE 01: HOME STAGE -->
+        <section id="home" class="page-view is-active" data-page="home">
             <div class="container">
                 <div class="hero-stage">
                     <div class="header-text">
-                        <h1 class="hero-title">Luong Quang Tung. Scalable backend systems.</h1>
+                        <h1 class="hero-title" data-i18n="hero.title">Hi, I’m Luong Quang Tung.</h1>
                         <div class="hero-meta">
-                            <span class="hero-role-pill">Mathematics &amp; Informatics Student</span>
-                            <span class="hero-role-pill">Java Backend Developer</span>
+                            <span class="hero-role-pill" data-i18n="hero.role1">Math &amp; Informatics Student · VNU-HUS</span>
+                            <span class="hero-role-pill" data-i18n="hero.role2">Learning Web, Java &amp; Applied Math</span>
                         </div>
-                        <p class="hero-copy">Engineering fault-tolerant Java and Spring Boot server-side services with mathematical precision.</p>
+                        <p class="hero-copy" data-i18n="hero.copy">A small corner for what I learn, coursework labs, and side projects.</p>
 
                         <div class="hero-actions">
-                            <a href="#portfolio" class="btn btn-primary" data-magnetic>View my work</a>
-                            <a href="./assets/cv/Luong-Quang-Tung-CV.pdf" download="Luong-Quang-Tung-CV.pdf" class="btn btn-secondary" id="cvDownloadBtn" data-magnetic aria-label="Download Luong Quang Tung curriculum vitae">
-                                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV
+                            <a href="#projects" data-page-link="projects" class="btn btn-primary" data-magnetic data-i18n="hero.cta.work">View projects</a>
+                            <a href="./assets/cv/Luong-Quang-Tung-CV.pdf" download="Luong-Quang-Tung-CV.pdf" class="btn btn-secondary" id="cvDownloadBtn" data-magnetic>
+                                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                                <span data-i18n="hero.cta.cv">Download CV</span>
                             </a>
                             <button type="button" class="btn btn-secondary" id="heroTestApiBtn" data-magnetic>
-                                <i class="fa-solid fa-bolt" aria-hidden="true"></i> Test live API
+                                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                                <span data-i18n="hero.cta.api">Test live API</span>
                             </button>
                         </div>
 
                         <!-- Interactive System Topology & Live Pipeline -->
                         <div class="hero-topology" data-spotlight aria-hidden="true">
                             <div class="hero-ledger" role="tablist" aria-label="System architecture layers">
-                                <button type="button" class="ledger-item is-active" data-node="backend" role="tab" aria-selected="true">
-                                    <span class="ledger-key">Backend core</span>
-                                    <span class="ledger-val">Java, Spring Boot</span>
+                                <button type="button" class="ledger-item is-active" data-node="web" role="tab" aria-selected="true">
+                                    <span class="ledger-key" data-i18n="hero.node.web.k">Web &amp; Serverless</span>
+                                    <span class="ledger-val" data-i18n="hero.node.web.v">TS, React, Workers</span>
                                 </button>
-                                <button type="button" class="ledger-item" data-node="storage" role="tab" aria-selected="false">
-                                    <span class="ledger-key">Data &amp; storage</span>
-                                    <span class="ledger-val">MySQL, PostgreSQL</span>
+                                <button type="button" class="ledger-item" data-node="backend" role="tab" aria-selected="false">
+                                    <span class="ledger-key" data-i18n="hero.node.backend.k">Backend &amp; SQL</span>
+                                    <span class="ledger-val" data-i18n="hero.node.backend.v">Java, Spring, D1/PG</span>
                                 </button>
-                                <button type="button" class="ledger-item" data-node="analytics" role="tab" aria-selected="false">
-                                    <span class="ledger-key">Analytics &amp; math</span>
-                                    <span class="ledger-val">R Studio, Models</span>
+                                <button type="button" class="ledger-item" data-node="math" role="tab" aria-selected="false">
+                                    <span class="ledger-key" data-i18n="hero.node.math.k">Math &amp; Data</span>
+                                    <span class="ledger-val" data-i18n="hero.node.math.v">R Studio, MC/DC</span>
                                 </button>
                             </div>
 
                             <!-- Live SVG Architecture Pipeline -->
                             <div class="topology-visualizer">
                                 <svg class="topology-svg" viewBox="0 0 600 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Connection Tracks -->
                                     <path d="M110 44 H235" class="topo-line" />
                                     <path d="M355 44 H470" class="topo-line" />
-                                    <!-- Animated Data Pulses -->
                                     <circle r="4" cy="44" cx="110" class="topo-pulse topo-pulse-1" />
                                     <circle r="4" cy="44" cx="355" class="topo-pulse topo-pulse-2" />
 
-                                    <!-- Node 1: Spring Boot Core -->
-                                    <g class="topo-node is-active" id="topoNodeBackend">
+                                    <g class="topo-node is-active" id="topoNodeWeb">
                                         <rect x="8" y="16" width="112" height="56" rx="8" class="topo-box" />
-                                        <text x="64" y="40" text-anchor="middle" class="topo-title">Spring Boot 3</text>
-                                        <text x="64" y="58" text-anchor="middle" class="topo-sub">REST Controller</text>
+                                        <text x="64" y="40" text-anchor="middle" class="topo-title">Workers / TS</text>
+                                        <text x="64" y="58" text-anchor="middle" class="topo-sub">React · Hono Edge</text>
                                     </g>
 
-                                    <!-- Node 2: Relational DB -->
-                                    <g class="topo-node" id="topoNodeStorage">
+                                    <g class="topo-node" id="topoNodeBackend">
                                         <rect x="235" y="16" width="124" height="56" rx="8" class="topo-box" />
-                                        <text x="297" y="40" text-anchor="middle" class="topo-title">MySQL / PG</text>
-                                        <text x="297" y="58" text-anchor="middle" class="topo-sub">B-Tree Indexed</text>
+                                        <text x="297" y="40" text-anchor="middle" class="topo-title">Spring / SQL</text>
+                                        <text x="297" y="58" text-anchor="middle" class="topo-sub">D1 · MySQL · PG</text>
                                     </g>
 
-                                    <!-- Node 3: Math & ML Engine -->
-                                    <g class="topo-node" id="topoNodeAnalytics">
+                                    <g class="topo-node" id="topoNodeMath">
                                         <rect x="470" y="16" width="122" height="56" rx="8" class="topo-box" />
-                                        <text x="531" y="40" text-anchor="middle" class="topo-title">R Studio ML</text>
-                                        <text x="531" y="58" text-anchor="middle" class="topo-sub">AUC 0.93, O(N log N)</text>
+                                        <text x="531" y="40" text-anchor="middle" class="topo-title">Math &amp; Logic</text>
+                                        <text x="531" y="58" text-anchor="middle" class="topo-sub">MC/DC · O(N log N)</text>
                                     </g>
                                 </svg>
                                 <div class="topology-status" id="topologyStatusText">
-                                    <span>Active layer: <b>Spring Boot 3.x RESTful API &amp; JPA Hibernate</b></span>
-                                    <span class="status-pill">Latency: 12ms</span>
+                                    <span><span data-i18n="topo.activePrefix">Active layer:</span> <b id="topoDescText">TypeScript, React, Vite, Cloudflare Workers &amp; Hono</b></span>
+                                    <span class="status-pill"><span data-i18n="topo.latencyLabel">Latency:</span> <span id="topoLatencyVal">11ms</span></span>
                                 </div>
                             </div>
                         </div>
@@ -242,37 +233,37 @@
 
                     <div class="hero-portrait-stage" data-spotlight>
                         <div class="stage-topbar" aria-hidden="true">
-                            <span class="stage-coord">Node: vnu-hus-hanoi</span>
-                            <span class="stage-live-badge">Available for work</span>
+                            <span class="stage-coord" data-i18n="hero.stage.node">Hanoi · VNU-HUS</span>
+                            <span class="stage-live-badge" data-i18n="hero.stage.available">Open to internships</span>
                         </div>
 
                         <div class="floating-chip chip-top-left" aria-hidden="true">
                             <i class="fa-solid fa-server"></i>
-                            <span>Spring Boot · REST</span>
+                            <span data-i18n="hero.chip.left">TypeScript · Java</span>
                         </div>
 
                         <div class="floating-chip chip-mid-right" aria-hidden="true">
                             <i class="fa-solid fa-chart-line"></i>
-                            <span>AUC 0.93 · O(N log N)</span>
+                            <span data-i18n="hero.chip.right">Logic Lab · VNU-HUS</span>
                         </div>
 
                         <img src="./image/bg1.png" class="hero-portrait-img" alt="Luong Quang Tung portrait" width="800" height="1000" fetchpriority="high">
 
                         <div class="hero-portrait-caption">
-                            <span class="caption-name">Luong Quang Tung</span>
-                            <span class="caption-school">VNU-HUS · Hanoi</span>
+                            <span class="caption-name" data-i18n="hero.caption.name">Luong Quang Tung</span>
+                            <span class="caption-school" data-i18n="hero.caption.school">VNU-HUS · Hanoi</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 01. About Section -->
-        <section id="about">
+        <!-- PAGE 02: ABOUT & BEYOND CODE -->
+        <section id="about" class="page-view" data-page="about">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">Calm mindset. Logical moves.</h2>
-                    <p class="section-label">About me</p>
+                    <h2 class="section-title" data-i18n="about.title">Learning step by step.</h2>
+                    <p class="section-label" data-i18n="about.label">About me</p>
                 </div>
 
                 <div class="about-grid">
@@ -281,70 +272,68 @@
                             <img src="./image/DSCF0888.JPG" alt="Portrait of Luong Quang Tung" width="1536" height="2048" loading="lazy" decoding="async">
                             <div class="about-dossier-bar" aria-hidden="true">
                                 <div class="dossier-cell">
-                                    <span class="dossier-k">University</span>
-                                    <span class="dossier-v">VNU-HUS Hanoi</span>
+                                    <span class="dossier-k" data-i18n="about.univ.k">University</span>
+                                    <span class="dossier-v" data-i18n="about.univ.v">VNU-HUS Hanoi</span>
                                 </div>
                                 <div class="dossier-cell">
-                                    <span class="dossier-k">Discipline</span>
-                                    <span class="dossier-v">Math &amp; Info</span>
+                                    <span class="dossier-k" data-i18n="about.disc.k">Faculty</span>
+                                    <span class="dossier-v" data-i18n="about.disc.v">MIM · Math &amp; Info</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="about-col-2">
-                        <p class="about-copy">
-                            I am a Mathematics and Informatics student at Hanoi University of Science (VNU-HUS).
-                            My academic background focuses on statistical analysis and algorithmic optimization,
-                            which directly shapes how I approach software design.
+                        <p class="about-copy" data-i18n="about.copy">
+                            I am a Mathematics and Informatics student at the Faculty of Mathematics, Mechanics and Informatics (MIM), VNU University of Science (VNU-HUS). Not everything I build is perfect yet, but each coursework lab and side project helps me sharpen my thinking across Web/Backend development, algorithms, and data analysis.
                         </p>
 
                         <div class="tab-titles" role="tablist" aria-label="Profile details">
-                            <button class="tab-links active-link" type="button" data-tab="skills" role="tab" aria-selected="true">Skills</button>
-                            <button class="tab-links" type="button" data-tab="experience" role="tab" aria-selected="false">Experience</button>
-                            <button class="tab-links" type="button" data-tab="education" role="tab" aria-selected="false">Education</button>
+                            <button class="tab-links active-link" type="button" data-tab="skills" role="tab" aria-selected="true" data-i18n="about.tab.skills">Skills</button>
+                            <button class="tab-links" type="button" data-tab="experience" role="tab" aria-selected="false" data-i18n="about.tab.experience">Journey</button>
+                            <button class="tab-links" type="button" data-tab="education" role="tab" aria-selected="false" data-i18n="about.tab.education">Education</button>
+                            <button class="tab-links" type="button" data-tab="beyond" role="tab" aria-selected="false" data-i18n="about.tab.beyond">Interests</button>
                         </div>
 
                         <!-- Tab 1: Skills Workbench + Interactive Stack Matrix -->
                         <div class="tab-contents active-tab" id="skills" role="tabpanel">
                             <ul class="spec-table">
-                                <li class="spec-row is-selected" data-skill-spec="Spring Boot 3.x controllers, DTO validation, JPA/Hibernate ORM, and Maven multi-module builds.">
-                                    <span class="spec-term">Backend</span>
-                                    <span class="spec-detail">Java Core, Spring Boot Framework, Maven</span>
+                                <li class="spec-row is-selected" data-skill-key="about.skill.web.spec">
+                                    <span class="spec-term" data-i18n="about.skill.web.k">Web &amp; Serverless</span>
+                                    <span class="spec-detail" data-i18n="about.skill.web.v">TypeScript, JavaScript, React, Vite, Cloudflare Workers, Hono, Firebase</span>
                                 </li>
-                                <li class="spec-row" data-skill-spec="Statistical hypothesis testing, Random Forest classification (AUC 0.93), and O(N log N) complexity reduction.">
-                                    <span class="spec-term">Data &amp; Math</span>
-                                    <span class="spec-detail">R Studio, Multivariate Analysis, Optimization Models</span>
+                                <li class="spec-row" data-skill-key="about.skill.backend.spec">
+                                    <span class="spec-term" data-i18n="about.skill.backend.k">Backend &amp; SQL</span>
+                                    <span class="spec-detail" data-i18n="about.skill.backend.v">Java Core, Spring Boot, D1 (SQLite), MySQL, PostgreSQL</span>
                                 </li>
-                                <li class="spec-row" data-skill-spec="Relational schema normalization (3NF), B-Tree composite indexing, Git branching workflows, and Postman API suites.">
-                                    <span class="spec-term">Tools</span>
-                                    <span class="spec-detail">MySQL, Git/GitHub, Postman, PostgreSQL</span>
+                                <li class="spec-row" data-skill-key="about.skill.math.spec">
+                                    <span class="spec-term" data-i18n="about.skill.math.k">Tools &amp; Math</span>
+                                    <span class="spec-detail" data-i18n="about.skill.math.v">Git &amp; GitHub, Vitest, Vercel, R &amp; RStudio, Optimization Models</span>
                                 </li>
                             </ul>
 
-                            <!-- Interactive Stack Inspector & Capability Matrix -->
                             <div class="stack-workbench" aria-hidden="true">
                                 <div class="stack-chips-grid">
-                                    <button type="button" class="stack-chip is-active" data-chip-spec="Java 17+ &amp; Spring Boot 3: Building stateless REST controllers, service layers, and transactional repositories.">
+                                    <button type="button" class="stack-chip is-active" data-chip-key="about.chip.ts.spec">
+                                        <i class="fa-brands fa-react"></i>
+                                        <span data-i18n="about.chip.ts">TypeScript &amp; React</span>
+                                    </button>
+                                    <button type="button" class="stack-chip" data-chip-key="about.chip.edge.spec">
+                                        <i class="fa-solid fa-cloud-bolt"></i>
+                                        <span data-i18n="about.chip.edge">Workers &amp; Hono</span>
+                                    </button>
+                                    <button type="button" class="stack-chip" data-chip-key="about.chip.java.spec">
                                         <i class="fa-brands fa-java"></i>
-                                        <span>Java &amp; Spring Boot</span>
+                                        <span data-i18n="about.chip.java">Java &amp; Spring Boot</span>
                                     </button>
-                                    <button type="button" class="stack-chip" data-chip-spec="MySQL &amp; PostgreSQL: Designing normalized schemas, foreign-key constraints, and sub-millisecond B-Tree indexes.">
-                                        <i class="fa-solid fa-database"></i>
-                                        <span>MySQL &amp; PostgreSQL</span>
-                                    </button>
-                                    <button type="button" class="stack-chip" data-chip-spec="R Studio &amp; Multivariate Models: Processing academic datasets and training Random Forest classifiers (AUC 0.93).">
-                                        <i class="fa-solid fa-chart-pie"></i>
-                                        <span>R Studio &amp; ML</span>
-                                    </button>
-                                    <button type="button" class="stack-chip" data-chip-spec="Algorithmic Optimization: Refactoring exponential O(2^N) bottlenecks into O(N log N) dynamic &amp; graph solutions.">
+                                    <button type="button" class="stack-chip" data-chip-key="about.chip.r.spec">
                                         <i class="fa-solid fa-microchip"></i>
-                                        <span>Algorithmic Math</span>
+                                        <span data-i18n="about.chip.r">R Studio &amp; Math</span>
                                     </button>
                                 </div>
                                 <div class="stack-inspector-box" id="stackInspectorOutput">
-                                    <span class="inspector-tag">Stack inspector</span>
-                                    <p id="stackInspectorText">Java 17+ &amp; Spring Boot 3: Building stateless REST controllers, service layers, and transactional repositories.</p>
+                                    <span class="inspector-tag" data-i18n="about.inspector.tag">Stack inspector</span>
+                                    <p id="stackInspectorText" data-i18n="about.chip.ts.spec">TypeScript, React &amp; Vite: Type-safe SPAs, interactive MC/DC logic labs, and responsive celebratory web albums.</p>
                                 </div>
                             </div>
                         </div>
@@ -353,16 +342,16 @@
                         <div class="tab-contents" id="experience" role="tabpanel">
                             <ul class="spec-table timeline-table">
                                 <li class="spec-row">
-                                    <span class="spec-term">2025 - Current</span>
-                                    <span class="spec-detail">Backend development with Spring Boot framework, RESTful APIs, and Statistical Data Analysis (R Studio)</span>
+                                    <span class="spec-term" data-i18n="about.exp.1.k">2025 - Current</span>
+                                    <span class="spec-detail" data-i18n="about.exp.1.v">Shipping TypeScript/Cloudflare Workers &amp; React projects (MC/DC AEB Lab, Ngan Keo, 70th MIM Album) while mastering Java, Spring Boot &amp; R Studio</span>
                                 </li>
                                 <li class="spec-row">
-                                    <span class="spec-term">2024 - 2025</span>
-                                    <span class="spec-detail">Java Core, OOP fundamentals, Big Data &amp; AI training (Samsung Innovation Campus)</span>
+                                    <span class="spec-term" data-i18n="about.exp.2.k">2024 - 2025</span>
+                                    <span class="spec-detail" data-i18n="about.exp.2.v">Java Core, OOP fundamentals, Big Data &amp; AI training (Samsung Innovation Campus)</span>
                                 </li>
                                 <li class="spec-row">
-                                    <span class="spec-term">2023 - 2024</span>
-                                    <span class="spec-detail">HTML5, CSS, responsive static websites</span>
+                                    <span class="spec-term" data-i18n="about.exp.3.k">2023 - 2024</span>
+                                    <span class="spec-detail" data-i18n="about.exp.3.v">HTML5, CSS3, JavaScript fundamentals &amp; responsive web layout engineering</span>
                                 </li>
                             </ul>
                         </div>
@@ -371,30 +360,63 @@
                         <div class="tab-contents" id="education" role="tabpanel">
                             <ul class="spec-table timeline-table">
                                 <li class="spec-row">
-                                    <span class="spec-term">2023 - Current</span>
-                                    <span class="spec-detail">Hanoi University of Science - VNU</span>
+                                    <span class="spec-term" data-i18n="about.edu.1.k">2023 - Current</span>
+                                    <span class="spec-detail" data-i18n="about.edu.1.v">VNU University of Science (VNU-HUS), Faculty of Mathematics, Mechanics and Informatics (MIM)</span>
                                 </li>
                                 <li class="spec-row">
-                                    <span class="spec-term">2020 - 2023</span>
-                                    <span class="spec-detail">Thai Hoa High School</span>
+                                    <span class="spec-term" data-i18n="about.edu.2.k">2020 - 2023</span>
+                                    <span class="spec-detail" data-i18n="about.edu.2.v">Thai Hoa High School</span>
                                 </li>
                             </ul>
+                        </div>
+
+                        <!-- Tab 4: Beyond The Code (from tquang39 README) -->
+                        <div class="tab-contents" id="beyond" role="tabpanel">
+                            <div class="beyond-grid">
+                                <article class="beyond-card" data-spotlight>
+                                    <div class="beyond-head">
+                                        <i class="fa-regular fa-futbol" aria-hidden="true"></i>
+                                        <h3 data-i18n="about.beyond.1.t">Football &amp; Manchester City</h3>
+                                    </div>
+                                    <p data-i18n="about.beyond.1.d">Proud Cityzen following Pep Guardiola’s tactical blueprint, valuing positional discipline, De Bruyne’s vision, and clinical execution.</p>
+                                </article>
+                                <article class="beyond-card" data-spotlight>
+                                    <div class="beyond-head">
+                                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                                        <h3 data-i18n="about.beyond.2.t">Tactical Gaming · FC Online</h3>
+                                    </div>
+                                    <p data-i18n="about.beyond.2.d">Managing a Manchester City squad in FC Online, treating squad chemistry and match-up analysis like system architecture.</p>
+                                </article>
+                                <article class="beyond-card" data-spotlight>
+                                    <div class="beyond-head">
+                                        <i class="fa-solid fa-film" aria-hidden="true"></i>
+                                        <h3 data-i18n="about.beyond.3.t">Cinema &amp; Cultural Symbolism</h3>
+                                    </div>
+                                    <p data-i18n="about.beyond.3.d">Fascinated by East Asian psychological horror cinema and folkloric spiritual symbolism.</p>
+                                </article>
+                                <article class="beyond-card" data-spotlight>
+                                    <div class="beyond-head">
+                                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                                        <h3 data-i18n="about.beyond.4.t">Downtime &amp; Balance</h3>
+                                    </div>
+                                    <p data-i18n="about.beyond.4.d">Reading books, playing pitch sessions with friends, and unwinding to music under the open sky.</p>
+                                </article>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 02. Services Section (Interactive Architecture Blueprints) -->
-        <section id="services">
+        <!-- PAGE 03: STUDY FOCUS SECTION -->
+        <section id="focus" class="page-view" data-page="focus">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">Useful help, no overcomplication.</h2>
-                    <p class="section-label">What I do</p>
+                    <h2 class="section-title" data-i18n="focus.title">What I’m studying &amp; practicing.</h2>
+                    <p class="section-label" data-i18n="focus.label">Study focus</p>
                 </div>
 
                 <div class="services-bento">
-                    <!-- Service 1: Backend Engineering -->
                     <article class="service-card" data-spotlight>
                         <div class="service-visual-panel" aria-hidden="true">
                             <svg class="service-diagram-svg" viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -405,35 +427,34 @@
 
                                 <rect x="12" y="51" width="56" height="48" rx="6" class="diag-node" />
                                 <text x="40" y="73" text-anchor="middle" class="diag-label">Client</text>
-                                <text x="40" y="87" text-anchor="middle" class="diag-meta">JSON</text>
+                                <text x="40" y="87" text-anchor="middle" class="diag-meta">TS / JSON</text>
 
                                 <rect x="122" y="43" width="76" height="64" rx="8" class="diag-node diag-node-accent" />
-                                <text x="160" y="71" text-anchor="middle" class="diag-label">Spring API</text>
-                                <text x="160" y="87" text-anchor="middle" class="diag-meta">Auth + JPA</text>
+                                <text x="160" y="71" text-anchor="middle" class="diag-label">API Core</text>
+                                <text x="160" y="87" text-anchor="middle" class="diag-meta">Hono / Spring</text>
 
                                 <rect x="252" y="51" width="56" height="48" rx="6" class="diag-node" />
                                 <text x="280" y="73" text-anchor="middle" class="diag-label">200 OK</text>
-                                <text x="280" y="87" text-anchor="middle" class="diag-meta">14ms</text>
+                                <text x="280" y="87" text-anchor="middle" class="diag-meta">11ms</text>
                             </svg>
                         </div>
                         <div class="service-card-body">
-                            <h3>Backend Engineering</h3>
-                            <p>Building secure and high-performance APIs using Java/Spring Boot.</p>
+                            <h3 data-i18n="focus.1.title">Web &amp; Serverless</h3>
+                            <p data-i18n="focus.1.desc">Practicing TypeScript, React, Vite, Cloudflare Workers, and Hono through personal bots and web apps.</p>
                             <div class="service-card-footer">
-                                <a href="#contact" class="service-link">Ask for tutoring</a>
-                                <button type="button" class="service-try-btn" data-console-preset="quiz">Test API</button>
+                                <a href="#contact" data-page-link="contact" class="service-link" data-i18n="focus.1.link">Chat with me</a>
+                                <button type="button" class="service-try-btn" data-console-preset="ngankeo" data-i18n="focus.1.btn">Try Bot API</button>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Service 2: Database Design -->
                     <article class="service-card" data-spotlight>
                         <div class="service-visual-panel" aria-hidden="true">
                             <div class="db-benchmark-ui">
                                 <div class="db-schema-mini">
-                                    <span class="db-table-pill">categories <b>1</b></span>
+                                    <span class="db-table-pill">bookmarks <b>1</b></span>
                                     <span class="db-rel-line"></span>
-                                    <span class="db-table-pill">questions <b>N</b></span>
+                                    <span class="db-table-pill">topics <b>N</b></span>
                                 </div>
                                 <div class="db-bars">
                                     <div class="db-bar-row">
@@ -454,36 +475,32 @@
                             </div>
                         </div>
                         <div class="service-card-body">
-                            <h3>Database Design</h3>
-                            <p>Designing and optimizing relational database schemas (MySQL) and managing data integrity.</p>
+                            <h3 data-i18n="focus.2.title">Java, Spring Boot &amp; SQL</h3>
+                            <p data-i18n="focus.2.desc">Learning REST API design, OOP, and relational database modeling across MySQL, PostgreSQL, and D1 SQLite.</p>
                             <div class="service-card-footer">
-                                <a href="#portfolio" class="service-link">See examples</a>
-                                <button type="button" class="service-try-btn" data-console-tab-jump="sql">View SQL</button>
+                                <a href="#projects" data-page-link="projects" class="service-link" data-i18n="focus.2.link">View projects</a>
+                                <button type="button" class="service-try-btn" data-console-tab-jump="sql" data-i18n="focus.2.btn">View SQL</button>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Service 3: Data & Optimization -->
                     <article class="service-card" data-spotlight>
                         <div class="service-visual-panel" aria-hidden="true">
                             <svg class="service-diagram-svg" viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Axes -->
                                 <path d="M36 22 V124 H288" class="diag-axis" />
-                                <!-- O(2^N) Exponential Curve -->
                                 <path d="M36 122 Q110 118 145 24" class="diag-curve-slow" />
                                 <text x="152" y="34" class="diag-meta">O(2^N)</text>
-                                <!-- O(N log N) Optimized Curve -->
                                 <path d="M36 122 Q140 106 280 72" class="diag-curve-fast" />
                                 <text x="230" y="64" class="diag-label">O(N log N)</text>
                                 <circle cx="280" cy="72" r="4" class="diag-point-accent" />
                             </svg>
                         </div>
                         <div class="service-card-body">
-                            <h3>Data &amp; Optimization</h3>
-                            <p>Applying computer science mathematics and R Studio to analyze data structures and optimize system logic.</p>
+                            <h3 data-i18n="focus.3.title">Applied Math &amp; Data</h3>
+                            <p data-i18n="focus.3.desc">Coursework and labs in MC/DC logic coverage, R Studio statistical modeling (Random Forest), and algorithm optimization.</p>
                             <div class="service-card-footer">
-                                <a href="#contact" class="service-link">Start a chat</a>
-                                <button type="button" class="service-try-btn" data-console-preset="optimize">Benchmark</button>
+                                <a href="#contact" data-page-link="contact" class="service-link" data-i18n="focus.3.link">Discuss</a>
+                                <button type="button" class="service-try-btn" data-console-preset="mcdc" data-i18n="focus.3.btn">Open Lab</button>
                             </div>
                         </div>
                     </article>
@@ -491,44 +508,39 @@
             </div>
         </section>
 
-        <!-- 03. Portfolio Section -->
-        <section id="portfolio">
+        <!-- PAGE 04: PROJECTS & LIVE API LAB -->
+        <section id="projects" class="page-view" data-page="projects">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">Small things I can do well.</h2>
-                    <p class="section-label">Selected work</p>
+                    <h2 class="section-title" data-i18n="projects.title">Coursework &amp; side projects.</h2>
+                    <p class="section-label" data-i18n="projects.label">Projects &amp; API Lab</p>
                 </div>
 
                 <div class="work-showcase">
-                    <!-- Featured Project: Multi-Endpoint Live Interactive Architecture Console -->
+                    <!-- Preserved Interactive Multi-Endpoint API Console -->
                     <article class="work-item-featured" data-spotlight>
                         <div class="api-console-frame" id="quizApiConsole">
                             <div class="console-request-progress" id="consoleReqProgress" aria-hidden="true"></div>
                             <div class="console-header">
-                                <div class="console-dots" aria-hidden="true">
-                                    <span></span><span></span><span></span>
+                                <div class="console-presets">
+                                    <button type="button" class="preset-chip is-active" data-preset="ngankeo" data-i18n="projects.console.p1">01 Ngan Keo Bot</button>
+                                    <button type="button" class="preset-chip" data-preset="mcdc" data-i18n="projects.console.p2">02 Safety Lab</button>
+                                    <button type="button" class="preset-chip" data-preset="album" data-i18n="projects.console.p3">03 70th Album</button>
                                 </div>
 
-                                <!-- Endpoint Preset Selector -->
-                                <div class="console-presets" aria-hidden="true">
-                                    <button type="button" class="preset-chip is-active" data-preset="quiz">01 Quiz API</button>
-                                    <button type="button" class="preset-chip" data-preset="warning">02 Warning ML</button>
-                                    <button type="button" class="preset-chip" data-preset="optimize">03 Optimizer</button>
-                                    <button type="button" class="preset-chip" data-preset="posts">04 Blog API</button>
-                                </div>
-
-                                <div class="console-tabs" role="tablist" aria-hidden="true">
-                                    <button type="button" class="console-tab-btn is-active" data-console-tab="response">Api response</button>
-                                    <button type="button" class="console-tab-btn" data-console-tab="sql">Sql schema</button>
-                                    <button type="button" class="console-tab-btn" data-console-tab="preview">Snapshot</button>
+                                <div class="console-tabs" role="tablist">
+                                    <button type="button" class="console-tab-btn is-active" data-console-tab="response" data-i18n="projects.console.tabRes">API response</button>
+                                    <button type="button" class="console-tab-btn" data-console-tab="sql" data-i18n="projects.console.tabSql">SQL / Logic</button>
+                                    <button type="button" class="console-tab-btn" data-console-tab="preview" data-i18n="projects.console.tabPre">Snapshot</button>
                                 </div>
                             </div>
 
-                            <div class="console-endpoint-bar" aria-hidden="true">
+                            <div class="console-endpoint-bar">
                                 <span class="http-method" id="consoleHttpMethod">GET</span>
-                                <span class="endpoint-url" id="consoleEndpointUrl">/api/v1/quiz/generate?category=algorithms</span>
+                                <span class="endpoint-url" id="consoleEndpointUrl">/api/v1/ngankeo/digest?schedule=21:00</span>
                                 <button type="button" class="run-query-btn" id="runEndpointBtn" title="Simulate real HTTP API call">
-                                    <i class="fa-solid fa-play" aria-hidden="true"></i> <span>Send</span>
+                                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                    <span data-i18n="projects.console.send">Send</span>
                                 </button>
                             </div>
 
@@ -536,32 +548,30 @@
                                 <div class="console-view is-active" id="consoleViewResponse">
                                     <pre class="json-output" id="consoleJsonPre"><code id="consoleJsonCode">{
   <span class="json-k">"status"</span>: <span class="json-n">200</span>,
-  <span class="json-k">"latency"</span>: <span class="json-s" id="jsonLatency">"14ms"</span>,
-  <span class="json-k">"quizId"</span>: <span class="json-s">"qz-8421b"</span>,
-  <span class="json-k">"questions"</span>: [
-    { <span class="json-k">"id"</span>: <span class="json-n">101</span>, <span class="json-k">"type"</span>: <span class="json-s">"BINARY_TREE"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"MEDIUM"</span> },
-    { <span class="json-k">"id"</span>: <span class="json-n">102</span>, <span class="json-k">"type"</span>: <span class="json-s">"GRAPH_BFS"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"HARD"</span> }
-  ]
+  <span class="json-k">"latency"</span>: <span class="json-s" id="jsonLatency">"11ms"</span>,
+  <span class="json-k">"bot"</span>: <span class="json-s">"Ngan Keo Telegram Bot"</span>,
+  <span class="json-k">"digestWindow"</span>: <span class="json-s">"21:00 ICT"</span>,
+  <span class="json-k">"bookmarksCount"</span>: <span class="json-n">7</span>,
+  <span class="json-k">"aiTopics"</span>: [<span class="json-s">"Backend"</span>, <span class="json-s">"Applied Math"</span>, <span class="json-s">"Cloudflare Edge"</span>]
 }</code></pre>
                                     <div class="console-status-strip">
-                                        <span>Engine: <b id="consoleEngineLabel">Spring Boot 3.x</b></span>
-                                        <span>Status: <b id="consoleStatusBadge">200 OK · Verified</b></span>
+                                        <span><span data-i18n="projects.console.engine">Stack:</span> <b id="consoleEngineLabel">Workers &amp; Hono (D1)</b></span>
+                                        <span><span data-i18n="projects.console.status">Status:</span> <b id="consoleStatusBadge">200 OK · Nightly Digest</b></span>
                                     </div>
                                 </div>
 
                                 <div class="console-view" id="consoleViewSql">
-                                    <pre class="json-output"><code id="consoleSqlCode"><span class="json-k">SELECT</span> q.id, q.title, q.difficulty
-<span class="json-k">FROM</span> questions q
-<span class="json-k">JOIN</span> quiz_categories c <span class="json-k">ON</span> q.cat_id = c.id
-<span class="json-k">WHERE</span> c.code = <span class="json-s">'ALGO'</span>
-<span class="json-k">ORDER BY</span> RAND()
-<span class="json-k">LIMIT</span> <span class="json-n">10</span>;
-<span class="json-s">-- Index: idx_quiz_cat (0.84ms)</span></code></pre>
+                                    <pre class="json-output"><code id="consoleSqlCode"><span class="json-k">SELECT</span> b.id, b.url, b.ai_topic, b.created_at
+<span class="json-k">FROM</span> bookmarks b
+<span class="json-k">WHERE</span> b.digested = <span class="json-n">0</span>
+  <span class="json-k">AND</span> b.chat_id = <span class="json-s">'tquang39'</span>
+<span class="json-k">ORDER BY</span> b.created_at <span class="json-k">DESC</span>;
+<span class="json-s">-- Cloudflare D1 SQLite Edge Query (1.1ms)</span></code></pre>
                                 </div>
 
                                 <div class="console-view" id="consoleViewPreview">
-                                    <div class="work-preview console-img-preview">
-                                        <img src="./image/IMG_0101.PNG" id="consolePreviewImg" alt="Dynamic quiz platform snapshot" width="1242" height="2182" loading="lazy" decoding="async">
+                                    <div class="work-preview console-img-preview" id="consoleImgWrap">
+                                        <img src="./image/proj-ngankeo.jpg" id="consolePreviewImg" alt="Project preview snapshot" width="1024" height="1024" loading="lazy" decoding="async">
                                     </div>
                                     <div class="console-preview-dom" id="consolePreviewDom" hidden></div>
                                 </div>
@@ -569,260 +579,188 @@
                         </div>
 
                         <div class="work-content">
-                            <h3>Dynamic Quiz Platform Backend</h3>
+                            <h3 data-i18n="projects.featured.title">Interactive API Practice Lab</h3>
                             <div class="work-tags">
-                                <span class="work-tag">Java</span>
-                                <span class="work-tag">Spring Boot</span>
-                                <span class="work-tag">MySQL &amp; PostgreSQL</span>
-                                <span class="work-tag">RESTful APIs</span>
+                                <span class="work-tag">Java &amp; Spring Boot</span>
+                                <span class="work-tag">Cloudflare Workers &amp; Hono</span>
+                                <span class="work-tag">TypeScript &amp; Vitest</span>
+                                <span class="work-tag">D1 / MySQL / R Studio</span>
                             </div>
-                            <p>
-                                Production backend architecture with RESTful APIs, rigorous validation, and optimized schemas on MySQL and PostgreSQL.
+                            <p data-i18n="projects.featured.desc">
+                                A small sandbox to test simulated endpoints, SQL queries, and MC/DC logic from my coursework and GitHub side projects.
                             </p>
                             <div class="work-actions">
-                                <a href="#contact" class="btn btn-primary" aria-label="Contact for backend development">Discuss architecture</a>
-                                <a href="https://github.com/tquang39" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+                                <a href="#contact" data-page-link="contact" class="btn btn-primary" data-i18n="projects.featured.cta1">Connect with me</a>
+                                <a href="https://github.com/tquang39" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="projects.featured.cta2">GitHub Profile</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 2 -->
-                    <article class="work-item" data-spotlight>
-                        <div class="work-preview-split">
-                            <div class="split-img-frame">
-                                <img src="./image/pj2.png" alt="Early academic warning system preview" width="287" height="437" loading="lazy" decoding="async">
-                            </div>
-                            <div class="split-telemetry" aria-hidden="true">
-                                <div class="telemetry-head">Model evaluation</div>
-                                <div class="telemetry-big-stat">0.93 <span>AUC</span></div>
-                                <div class="telemetry-bars">
-                                    <div class="t-bar-item">
-                                        <span>GPA trend weight</span>
-                                        <div class="t-bar-track"><div class="t-bar-fill" style="transform: scaleX(0.92);"></div></div>
-                                    </div>
-                                    <div class="t-bar-item">
-                                        <span>Attendance factor</span>
-                                        <div class="t-bar-track"><div class="t-bar-fill" style="transform: scaleX(0.78);"></div></div>
-                                    </div>
-                                    <div class="t-bar-item">
-                                        <span>Credit completion</span>
-                                        <div class="t-bar-track"><div class="t-bar-fill" style="transform: scaleX(0.85);"></div></div>
-                                    </div>
-                                </div>
-                                <div class="telemetry-foot">Engine: R Studio · 500 trees</div>
-                            </div>
-                        </div>
-                        <div class="work-content">
-                            <h3>Early Academic Warning System</h3>
-                            <div class="work-tags">
-                                <span class="work-tag">R Studio</span>
-                                <span class="work-tag">Random Forest</span>
-                                <span class="work-tag">Data Analysis</span>
-                            </div>
-                            <div class="work-metrics-badge">
-                                Metric: <span>Random Forest AUC 0.93</span>
-                            </div>
-                            <p>
-                                Machine learning system leveraging Random Forest to analyze student datasets and predict academic risks early.
-                            </p>
-                            <div class="work-actions">
-                                <button type="button" class="btn btn-primary" data-console-preset="warning">Test in API console</button>
-                                <a href="#about" class="btn btn-secondary" aria-label="Read more about data analytics">Academic background</a>
-                            </div>
-                        </div>
-                    </article>
+                    <!-- Paginated GitHub & Academic Projects Sub-Grid -->
+                    <div class="projects-subhead">
+                        <h3 class="projects-grid-title" data-i18n="projects.grid.heading">Selected Repositories &amp; Academic Builds</h3>
+                        <div class="projects-subpager" id="projectsSubPager" aria-label="Projects list pagination"></div>
+                    </div>
 
-                    <!-- Project 3 -->
-                    <article class="work-item" data-spotlight>
-                        <div class="work-preview-split">
-                            <div class="split-img-frame">
-                                <img src="./image/chillguy.png" alt="Algorithmic optimization illustration" width="614" height="1000" loading="lazy" decoding="async">
+                    <div class="projects-grid" id="projectsGrid">
+                        <!-- Project 1: MC/DC AEB Lab -->
+                        <article class="project-card" data-spotlight data-project-index="0">
+                            <div class="project-thumb">
+                                <img src="./image/proj-mcdc-aeb.png" alt="MC/DC AEB Safety Lab web interface" width="1280" height="800" loading="lazy" decoding="async">
                             </div>
-                            <div class="split-telemetry" aria-hidden="true">
-                                <div class="telemetry-head">Complexity reduction</div>
-                                <div class="telemetry-big-stat">O(N log N) <span>target</span></div>
-                                <div class="telemetry-bars">
-                                    <div class="t-bar-item">
-                                        <span>Naive O(2^N) · 1,420ms</span>
-                                        <div class="t-bar-track"><div class="t-bar-fill t-bar-warn" style="transform: scaleX(1);"></div></div>
-                                    </div>
-                                    <div class="t-bar-item">
-                                        <span>DP + Sort O(N log N) · 8ms</span>
-                                        <div class="t-bar-track"><div class="t-bar-fill" style="transform: scaleX(0.12);"></div></div>
-                                    </div>
+                            <div class="work-content">
+                                <h3 data-i18n="proj.mcdc.title">MC/DC AEB Safety Lab</h3>
+                                <div class="work-tags">
+                                    <span class="work-tag">TypeScript</span>
+                                    <span class="work-tag">React</span>
+                                    <span class="work-tag">Vite</span>
+                                    <span class="work-tag">Vitest</span>
                                 </div>
-                                <div class="telemetry-foot">Memory overhead: -64%</div>
+                                <div class="work-metrics-badge" data-i18n="proj.mcdc.badge">Topic 04 · Applied Logic HUS</div>
+                                <p data-i18n="proj.mcdc.desc">Interactive web laboratory illustrating Modified Condition/Decision Coverage (MC/DC) test vectors for an Autonomous Emergency Braking (AEB) system.</p>
+                                <div class="work-actions">
+                                    <a href="https://mcdc-aeb-lab.vercel.app" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="projects.btn.demo">Live Demo</a>
+                                    <a href="https://github.com/tquang39/mcdc-aeb-lab" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="projects.btn.repo">GitHub Repo</a>
+                                    <button type="button" class="btn btn-secondary" data-console-preset="mcdc" data-i18n="projects.btn.testApi">Test in API Lab</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="work-content">
-                            <h3>Algorithmic Optimization</h3>
-                            <div class="work-tags">
-                                <span class="work-tag">Algorithms</span>
-                                <span class="work-tag">Optimization</span>
-                                <span class="work-tag">Performance</span>
+                        </article>
+
+                        <!-- Project 2: Ngan Keo Bot -->
+                        <article class="project-card" data-spotlight data-project-index="1">
+                            <div class="project-thumb">
+                                <img src="./image/proj-ngankeo.jpg" alt="Ngan Keo Telegram Bot visual identity" loading="lazy" decoding="async">
                             </div>
-                            <div class="work-metrics-badge">
-                                Optimization: <span>O(2^N) to O(N log N)</span>
+                            <div class="work-content">
+                                <h3 data-i18n="proj.ngankeo.title">Ngan Keo Bookmark Bot</h3>
+                                <div class="work-tags">
+                                    <span class="work-tag">TypeScript</span>
+                                    <span class="work-tag">Cloudflare Workers</span>
+                                    <span class="work-tag">Hono</span>
+                                    <span class="work-tag">D1 SQLite</span>
+                                </div>
+                                <div class="work-metrics-badge" data-i18n="proj.ngankeo.badge">Telegram Bot · 21:00 Digest</div>
+                                <p data-i18n="proj.ngankeo.desc">Serverless Telegram bookmarking assistant on Cloudflare Workers &amp; Hono with AI automatic topic tagging, D1 SQLite persistence, and nightly 21:00 summaries.</p>
+                                <div class="work-actions">
+                                    <button type="button" class="btn btn-primary" data-console-preset="ngankeo" data-i18n="projects.btn.testApi">Test in API Lab</button>
+                                    <a href="https://github.com/tquang39/ngankeo" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="projects.btn.repo">GitHub Repo</a>
+                                </div>
                             </div>
-                            <p>
-                                Refining algorithmic bottlenecks to achieve higher throughput and reduced computational complexity across workloads.
-                            </p>
-                            <div class="work-actions">
-                                <button type="button" class="btn btn-primary" data-console-preset="optimize">Test in API console</button>
-                                <a href="#contact" class="btn btn-secondary" aria-label="Contact Luong Quang Tung">Inquire</a>
+                        </article>
+
+                        <!-- Project 3: 70th Anniversary Album -->
+                        <article class="project-card" data-spotlight data-project-index="2">
+                            <div class="project-thumb">
+                                <img src="./image/proj-album-70th.png" alt="70th Anniversary Photo Album of MIM VNU-HUS" width="1774" height="998" loading="lazy" decoding="async">
                             </div>
-                        </div>
-                    </article>
+                            <div class="work-content">
+                                <h3 data-i18n="proj.album.title">70th Anniversary Photo Album</h3>
+                                <div class="work-tags">
+                                    <span class="work-tag">TypeScript</span>
+                                    <span class="work-tag">React</span>
+                                    <span class="work-tag">Vite</span>
+                                </div>
+                                <div class="work-metrics-badge" data-i18n="proj.album.badge">Faculty archive, 1956 to 2026</div>
+                                <p data-i18n="proj.album.desc">Interactive digital photo archive celebrating 70 years of the Faculty of Mathematics, Mechanics and Informatics (VNU-HUS).</p>
+                                <div class="work-actions">
+                                    <a href="https://tquang39.github.io/70th-anniversary-album/" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="projects.btn.demo">Live Demo</a>
+                                    <a href="https://github.com/tquang39/70th-anniversary-album" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="projects.btn.repo">GitHub Repo</a>
+                                    <button type="button" class="btn btn-secondary" data-console-preset="album" data-i18n="projects.btn.testApi">Test in API Lab</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
 
                 <div class="portfolio-footer">
-                    <a href="https://github.com/tquang39" class="btn btn-secondary" target="_blank" rel="noopener">See GitHub</a>
+                    <a href="https://github.com/tquang39" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="projects.footer.github">See GitHub</a>
                 </div>
             </div>
         </section>
 
-        <!-- 04. Dev Log Section (Latest Entries + Now Status) -->
-        <section id="devlog">
+        <!-- PAGE 05: CONTACT SECTION -->
+        <section id="contact" class="page-view" data-page="contact">
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">Notes from the workbench.</h2>
-                    <p class="section-label">Dev log</p>
-                </div>
-
-                <div class="devlog-grid">
-                    <div class="devlog-list">
-                        <span class="devlog-kicker" aria-hidden="true">GET /api/v1/posts?limit=3</span>
-                        <div id="devlogLatest">
-                            <noscript><p class="blog-noscript">Vui lòng bật JavaScript để xem các entry mới nhất.</p></noscript>
-                        </div>
-                    </div>
-
-                    <aside class="devlog-side">
-                        <div class="now-card" data-spotlight>
-                            <div class="now-card-head">
-                                <span class="now-prompt">$ now --status</span>
-                                <span class="now-live-dot" aria-hidden="true"></span>
-                            </div>
-                            <ul class="now-list">
-                                <li class="now-item">
-                                    <span class="now-state now-state-running">running</span>
-                                    <span class="now-body">
-                                        <span class="now-k">Learning</span>
-                                        <span class="now-v">Spring Boot validation &amp; testing — JUnit, MockMvc</span>
-                                    </span>
-                                </li>
-                                <li class="now-item">
-                                    <span class="now-state now-state-building">building</span>
-                                    <span class="now-body">
-                                        <span class="now-k">Building</span>
-                                        <span class="now-v">Quiz platform backend v2 — cohort endpoints</span>
-                                    </span>
-                                </li>
-                                <li class="now-item">
-                                    <span class="now-state now-state-done">done</span>
-                                    <span class="now-body">
-                                        <span class="now-k">Finished</span>
-                                        <span class="now-v">Samsung Innovation Campus — Java track</span>
-                                    </span>
-                                </li>
-                            </ul>
-                            <div class="now-foot">
-                                <span># last updated</span>
-                                <span>2026.11.07</span>
-                            </div>
-                        </div>
-
-                        <a href="./blog.html" class="devlog-viewall">
-                            View all entries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- 05. Contact Section -->
-        <section id="contact">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Let’s make hard things simpler.</h2>
-                    <p class="section-label">Contact</p>
+                    <h2 class="section-title" data-i18n="contact.title">Let’s connect &amp; learn together.</h2>
+                    <p class="section-label" data-i18n="contact.label">Contact</p>
                 </div>
 
                 <div class="contact-grid">
                     <div class="contact-left">
-                        <p class="about-copy">
-                            Available for backend development inquiries, academic math &amp; programming tutoring, or project collaboration in Hanoi and remotely.
+                        <p class="about-copy" data-i18n="contact.intro">
+                            Always happy to connect with fellow students, mentors, and teams for study exchange, side project collaboration, tutoring, or internship opportunities in Hanoi.
                         </p>
 
                         <div class="contact-channels">
                             <div class="channel-row">
                                 <div class="channel-main">
-                                    <span class="channel-name">Email</span>
+                                    <span class="channel-name" data-i18n="contact.email.label">Email</span>
                                     <a href="mailto:tungquang2573@gmail.com" class="channel-val">tungquang2573@gmail.com</a>
                                 </div>
                                 <button type="button" class="copy-btn" data-copy="tungquang2573@gmail.com" aria-label="Copy email address">
                                     <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                    <span>Copy</span>
+                                    <span data-i18n="contact.copy">Copy</span>
                                 </button>
                             </div>
                             <div class="channel-row">
                                 <div class="channel-main">
-                                    <span class="channel-name">Phone</span>
+                                    <span class="channel-name" data-i18n="contact.phone.label">Phone</span>
                                     <a href="tel:0372498550" class="channel-val">0372498550</a>
                                 </div>
                                 <button type="button" class="copy-btn" data-copy="0372498550" aria-label="Copy phone number">
                                     <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                                    <span>Copy</span>
+                                    <span data-i18n="contact.copy">Copy</span>
                                 </button>
                             </div>
                         </div>
 
                         <div class="social-links">
+                            <a href="https://github.com/tquang39" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="https://instagram.com/by.tungquang" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
                             <a href="https://www.facebook.com/tungquang2612" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
                             <a href="https://www.threads.net/@tquang_mitsdiu?hl=vi" class="social-btn" aria-label="Threads" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a>
-                            <a href="https://www.instagram.com/tquang_mitsdiu/" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://www.linkedin.com/in/quangt%C3%B9ng2612/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>
-                            <a href="https://github.com/tquang39" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
 
                     <div class="contact-form-panel" data-spotlight>
                         <div class="inquiry-topics" aria-hidden="true">
-                            <span class="topic-prompt">Quick topic:</span>
-                            <button type="button" class="topic-chip" data-topic="Backend Architecture">Backend API</button>
-                            <button type="button" class="topic-chip" data-topic="Database Optimization">Database SQL</button>
-                            <button type="button" class="topic-chip" data-topic="Math &amp; Coding Tutoring">Tutoring</button>
-                            <button type="button" class="topic-chip" data-topic="Project Collaboration">Collaboration</button>
+                            <span class="topic-prompt" data-i18n="contact.topic.prompt">Quick topic:</span>
+                            <button type="button" class="topic-chip" data-topic="Internship" data-i18n="contact.topic.1">Internship</button>
+                            <button type="button" class="topic-chip" data-topic="Study &amp; Tech" data-i18n="contact.topic.2">Study &amp; Tech</button>
+                            <button type="button" class="topic-chip" data-topic="Side Project" data-i18n="contact.topic.3">Side Project</button>
+                            <button type="button" class="topic-chip" data-topic="Tutoring" data-i18n="contact.topic.4">Tutoring</button>
                         </div>
 
                         <form name="submit-to-google-sheet" novalidate>
                             <div class="form-group">
                                 <div class="form-label-row">
-                                    <label for="formName">Your name</label>
+                                    <label for="formName" data-i18n="contact.form.name">Your name</label>
                                 </div>
-                                <input type="text" id="formName" name="Name" class="form-control" placeholder="Your Name" required aria-describedby="nameError">
-                                <span class="field-error" id="nameError">Please provide your name.</span>
+                                <input type="text" id="formName" name="Name" class="form-control" data-i18n-placeholder="contact.form.namePh" placeholder="Your Name" required aria-describedby="nameError">
+                                <span class="field-error" id="nameError" data-i18n="contact.form.nameErr">Please provide your name.</span>
                             </div>
 
                             <div class="form-group">
                                 <div class="form-label-row">
-                                    <label for="formEmail">Your email</label>
+                                    <label for="formEmail" data-i18n="contact.form.email">Your email</label>
                                 </div>
-                                <input type="email" id="formEmail" name="Email" class="form-control" placeholder="Your Email" required aria-describedby="emailError">
-                                <span class="field-error" id="emailError">Please provide a valid email address.</span>
+                                <input type="email" id="formEmail" name="Email" class="form-control" data-i18n-placeholder="contact.form.emailPh" placeholder="Your Email" required aria-describedby="emailError">
+                                <span class="field-error" id="emailError" data-i18n="contact.form.emailErr">Please provide a valid email address.</span>
                             </div>
 
                             <div class="form-group">
                                 <div class="form-label-row">
-                                    <label for="formMessage">Your message</label>
+                                    <label for="formMessage" data-i18n="contact.form.msg">Your message</label>
                                     <span class="char-counter" id="charCounter">0 / 500</span>
                                 </div>
-                                <textarea id="formMessage" name="Message" class="form-control" rows="5" maxlength="500" placeholder="Your Message" required aria-describedby="msgError"></textarea>
-                                <span class="field-error" id="msgError">Please write at least 10 characters.</span>
+                                <textarea id="formMessage" name="Message" class="form-control" rows="5" maxlength="500" data-i18n-placeholder="contact.form.msgPh" placeholder="Your Message" required aria-describedby="msgError"></textarea>
+                                <span class="field-error" id="msgError" data-i18n="contact.form.msgErr">Please write at least 10 characters.</span>
                             </div>
 
                             <button type="submit" class="btn btn-primary" id="formSubmitBtn" data-magnetic>
-                                <span>Submit</span>
+                                <span data-i18n="contact.form.submit">Submit</span>
                             </button>
                             <span id="msg" role="status" aria-live="polite"></span>
                         </form>
@@ -830,34 +768,40 @@
                 </div>
             </div>
         </section>
+
+        <!-- Global Site Pagination Bar -->
+        <div class="container">
+            <nav class="site-pager" id="sitePager" aria-label="Site page pagination">
+                <button type="button" class="pager-btn" id="pagerPrevBtn">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-i18n="pager.prev">Previous</span>
+                </button>
+
+                <div class="pager-center">
+                    <div class="pager-numbers" id="pagerNumbers" role="group" aria-label="Page numbers">
+                        <button type="button" class="pager-page is-active" data-page-target="home">01</button>
+                        <button type="button" class="pager-page" data-page-target="about">02</button>
+                        <button type="button" class="pager-page" data-page-target="focus">03</button>
+                        <button type="button" class="pager-page" data-page-target="projects">04</button>
+                        <button type="button" class="pager-page" data-page-target="contact">05</button>
+                    </div>
+                    <span class="pager-status" id="pagerStatusText">Page 1 of 5 · Home</span>
+                </div>
+
+                <button type="button" class="pager-btn" id="pagerNextBtn">
+                    <span data-i18n="pager.next">Next</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </nav>
+        </div>
     </main>
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="container changelog-strip" aria-label="Site changelog">
-            <span class="changelog-title">SITE CHANGELOG</span>
-            <ul class="changelog-list">
-                <li>
-                    <span class="changelog-ver">v3.0</span>
-                    <span class="changelog-date">2026-11</span>
-                    <span class="changelog-note">Dev Log shipped — blog archive, Blog API preset, Ctrl+K post search, Now status</span>
-                </li>
-                <li>
-                    <span class="changelog-ver">v2.1</span>
-                    <span class="changelog-date">2026-11</span>
-                    <span class="changelog-note">Interactive backend workbench — multi-endpoint API console, SVG topology, command palette</span>
-                </li>
-                <li>
-                    <span class="changelog-ver">v2.0</span>
-                    <span class="changelog-date">2026-11</span>
-                    <span class="changelog-note">Sapphire workbench identity overhaul — Hallmark design system, GSAP motion</span>
-                </li>
-            </ul>
-        </div>
         <div class="container footer-inner">
-            <p>Copyright © Quang Tung - Hanoi University of Science (VNU-HUS)</p>
+            <p data-i18n="footer.copy">Copyright © Luong Quang Tung · VNU University of Science (VNU-HUS)</p>
             <button class="back-to-top" id="backToTop" type="button" aria-label="Scroll back to top">
-                <span>Back to top</span>
+                <span data-i18n="footer.top">Top of page</span>
                 <i class="fa-solid fa-arrow-up"></i>
             </button>
         </div>
@@ -868,43 +812,58 @@
         <div class="cmd-modal-box">
             <div class="cmd-search-bar">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="text" id="cmdSearchInput" class="cmd-input" placeholder="Type a command or search endpoints..." autocomplete="off">
+                <input type="text" id="cmdSearchInput" class="cmd-input" data-i18n-placeholder="cmd.placeholder" placeholder="Type a command, page name, or endpoint..." autocomplete="off">
                 <button type="button" class="cmd-esc-btn" id="cmdCloseBtn">Esc</button>
             </div>
             <ul class="cmd-list" id="cmdList" role="listbox">
-                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-quiz">
-                    <span class="cmd-item-left"><i class="fa-solid fa-terminal"></i> Run Quiz Generator API (GET /api/v1/quiz/generate)</span>
-                    <span class="cmd-item-tag">API Test</span>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="page:home">
+                    <span class="cmd-item-left"><i class="fa-solid fa-house"></i> <span data-i18n="cmd.p.home">Go to Page 01: Home Stage</span></span>
+                    <span class="cmd-item-tag">01</span>
                 </li>
-                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-warning">
-                    <span class="cmd-item-left"><i class="fa-solid fa-chart-line"></i> Run Academic Warning Random Forest (POST /predict)</span>
-                    <span class="cmd-item-tag">AUC 0.93</span>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="page:about">
+                    <span class="cmd-item-left"><i class="fa-solid fa-user"></i> <span data-i18n="cmd.p.about">Go to Page 02: About, Journey &amp; Interests</span></span>
+                    <span class="cmd-item-tag">02</span>
                 </li>
-                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-optimize">
-                    <span class="cmd-item-left"><i class="fa-solid fa-bolt"></i> Run O(N log N) Complexity Benchmark</span>
-                    <span class="cmd-item-tag">Benchmark</span>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="page:focus">
+                    <span class="cmd-item-left"><i class="fa-solid fa-layer-group"></i> <span data-i18n="cmd.p.focus">Go to Page 03: Study Focus</span></span>
+                    <span class="cmd-item-tag">03</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="page:projects">
+                    <span class="cmd-item-left"><i class="fa-solid fa-code-branch"></i> <span data-i18n="cmd.p.projects">Go to Page 04: Projects &amp; Live API Lab</span></span>
+                    <span class="cmd-item-tag">04</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="page:contact">
+                    <span class="cmd-item-left"><i class="fa-regular fa-paper-plane"></i> <span data-i18n="cmd.p.contact">Go to Page 05: Contact &amp; Dispatch Form</span></span>
+                    <span class="cmd-item-tag">05</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-ngankeo">
+                    <span class="cmd-item-left"><i class="fa-solid fa-robot"></i> <span data-i18n="cmd.api.ngankeo">Run Ngan Keo Nightly Digest (GET /api/v1/digest)</span></span>
+                    <span class="cmd-item-tag">Workers</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-mcdc">
+                    <span class="cmd-item-left"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="cmd.api.mcdc">Run MC/DC AEB Vector Solver (POST /api/v1/aeb/evaluate)</span></span>
+                    <span class="cmd-item-tag">Logic</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="preset-album">
+                    <span class="cmd-item-left"><i class="fa-solid fa-images"></i> <span data-i18n="cmd.api.album">Fetch 70th MIM Album Chapters (GET /api/v1/album)</span></span>
+                    <span class="cmd-item-tag">React</span>
                 </li>
                 <li class="cmd-item" role="option" tabindex="0" data-cmd-action="download-cv">
-                    <span class="cmd-item-left"><i class="fa-solid fa-file-pdf"></i> Download Curriculum Vitae (PDF)</span>
-                    <span class="cmd-item-tag">Resume</span>
+                    <span class="cmd-item-left"><i class="fa-solid fa-file-pdf"></i> <span data-i18n="cmd.cv">Download Curriculum Vitae (PDF)</span></span>
+                    <span class="cmd-item-tag">CV</span>
                 </li>
                 <li class="cmd-item" role="option" tabindex="0" data-cmd-action="copy-email">
-                    <span class="cmd-item-left"><i class="fa-regular fa-copy"></i> Copy Email (tungquang2573@gmail.com)</span>
-                    <span class="cmd-item-tag">Clipboard</span>
+                    <span class="cmd-item-left"><i class="fa-regular fa-copy"></i> <span data-i18n="cmd.email">Copy Email (tungquang2573@gmail.com)</span></span>
+                    <span class="cmd-item-tag">Email</span>
+                </li>
+                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="toggle-lang">
+                    <span class="cmd-item-left"><i class="fa-solid fa-language"></i> <span data-i18n="cmd.lang">Switch Language (English ↔ Tiếng Việt)</span></span>
+                    <span class="cmd-item-tag">EN/VI</span>
                 </li>
                 <li class="cmd-item" role="option" tabindex="0" data-cmd-action="toggle-theme">
-                    <span class="cmd-item-left"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Dark / Light Surface Theme</span>
-                    <span class="cmd-item-tag">Appearance</span>
+                    <span class="cmd-item-left"><i class="fa-solid fa-circle-half-stroke"></i> <span data-i18n="cmd.theme">Toggle Dark / Light Surface Theme</span></span>
+                    <span class="cmd-item-tag">Theme</span>
                 </li>
-                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="goto-contact">
-                    <span class="cmd-item-left"><i class="fa-regular fa-paper-plane"></i> Jump to Contact &amp; Inquiry Form</span>
-                    <span class="cmd-item-tag">Navigate</span>
-                </li>
-                <li class="cmd-item" role="option" tabindex="0" data-cmd-action="open-blog">
-                    <span class="cmd-item-left"><i class="fa-solid fa-newspaper"></i> Open Dev Log archive — all blog entries</span>
-                    <span class="cmd-item-tag">Navigate</span>
-                </li>
-                <!-- Dev Log post items are injected here from POSTS_REGISTRY at runtime (js/main.js) -->
             </ul>
         </div>
     </dialog>
@@ -912,10 +871,9 @@
     <!-- Toast Notification -->
     <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
-    <!-- Dev Log Registry + GSAP & ScrollTrigger -->
-    <script src="js/posts-data.js"></script>
+    <!-- Bilingual Dictionary + GSAP Core -->
+    <script src="js/i18n.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,13 +1,26 @@
 /**
  * Personal Portfolio - Luong Quang Tung
- * Engineered with GSAP (gsap.matchMedia, ScrollTrigger, quickTo, SVG pulses)
- * Interactive Multi-Endpoint API Console, System Topology Diagrams & Command Palette.
+ * Paginated 5-Page Engineering Workbench + Bilingual (EN/VI) Engine
+ * Multi-Endpoint API Console, System Topology & GSAP Core Motion
  */
 
 (function () {
     'use strict';
 
     const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const I18N = window.PORTFOLIO_I18N || { en: {}, vi: {} };
+    let currentLang = localStorage.getItem('portfolio-lang') === 'vi' ? 'vi' : 'en';
+
+    function t(key, vars) {
+        const dict = I18N[currentLang] || I18N.en || {};
+        let str = dict[key] || (I18N.en && I18N.en[key]) || key;
+        if (vars) {
+            Object.keys(vars).forEach((k) => {
+                str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+            });
+        }
+        return str;
+    }
 
     // ----------------------------------------------------
     // 1. Theme Toggle System (LocalStorage + System Sync)
@@ -45,190 +58,7 @@
     themeToggleBtn?.addEventListener('click', toggleThemeWithAnim);
 
     // ----------------------------------------------------
-    // 2. Cursor-Tracked Radial Spotlight Cards
-    // ----------------------------------------------------
-    const spotlightCards = document.querySelectorAll('[data-spotlight]');
-    spotlightCards.forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--spot-x', `${x}px`);
-            card.style.setProperty('--spot-y', `${y}px`);
-        });
-    });
-
-    // ----------------------------------------------------
-    // 3. Navigation Dock, Mobile Drawer & Smooth Scroll
-    // ----------------------------------------------------
-    const navbar = document.querySelector('.site-nav');
-    const mobileMenu = document.getElementById('sidemenu');
-    const openMenuBtn = document.querySelector('.open-icon');
-    const closeMenuBtn = document.querySelector('.close-icon');
-
-    function openMobileMenu() {
-        mobileMenu?.classList.add('is-open');
-    }
-
-    function closeMobileMenu() {
-        mobileMenu?.classList.remove('is-open');
-    }
-
-    openMenuBtn?.addEventListener('click', openMobileMenu);
-    closeMenuBtn?.addEventListener('click', closeMobileMenu);
-
-    function smoothScrollToSelector(selector) {
-        const targetElement = document.querySelector(selector);
-        if (!targetElement) return;
-        closeMobileMenu();
-
-        const navHeight = navbar ? navbar.offsetHeight + 16 : 80;
-        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-        const offsetPosition = elementPosition - navHeight;
-
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-        });
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (!targetId || targetId === '#') return;
-            if (document.querySelector(targetId)) {
-                e.preventDefault();
-                smoothScrollToSelector(targetId);
-            }
-        });
-    });
-
-    // ----------------------------------------------------
-    // 4. Hero Interactive System Topology Pipeline
-    // ----------------------------------------------------
-    const ledgerItems = document.querySelectorAll('.ledger-item');
-    const topoNodes = {
-        backend: document.getElementById('topoNodeBackend'),
-        storage: document.getElementById('topoNodeStorage'),
-        analytics: document.getElementById('topoNodeAnalytics')
-    };
-    const topologyStatusText = document.getElementById('topologyStatusText');
-
-    const topologySpecs = {
-        backend: {
-            desc: 'Spring Boot 3.x RESTful API & JPA Hibernate',
-            latency: '12ms'
-        },
-        storage: {
-            desc: 'MySQL & PostgreSQL Normalized 3NF with B-Tree Indexes',
-            latency: '0.84ms'
-        },
-        analytics: {
-            desc: 'R Studio Random Forest (AUC 0.93) & O(N log N) Solver',
-            latency: '8ms'
-        }
-    };
-
-    function activateTopologyNode(nodeKey) {
-        const spec = topologySpecs[nodeKey];
-        if (!spec) return;
-
-        ledgerItems.forEach((item) => {
-            const active = item.getAttribute('data-node') === nodeKey;
-            item.classList.toggle('is-active', active);
-            item.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        Object.keys(topoNodes).forEach((key) => {
-            topoNodes[key]?.classList.toggle('is-active', key === nodeKey);
-        });
-
-        if (topologyStatusText) {
-            topologyStatusText.innerHTML = `<span>Active layer: <b>${spec.desc}</b></span><span class="status-pill">Latency: ${spec.latency}</span>`;
-        }
-    }
-
-    ledgerItems.forEach((item) => {
-        const trigger = () => activateTopologyNode(item.getAttribute('data-node'));
-        item.addEventListener('click', trigger);
-        item.addEventListener('mouseenter', trigger);
-    });
-
-    // ----------------------------------------------------
-    // 5. Workbench Tab Switcher & Stack Inspector (#about)
-    // ----------------------------------------------------
-    const tabLinks = document.querySelectorAll('.tab-links');
-    const tabContents = document.querySelectorAll('.tab-contents');
-
-    tabLinks.forEach((button) => {
-        button.addEventListener('click', () => {
-            const targetTab = button.dataset.tab;
-            if (!targetTab) return;
-
-            tabLinks.forEach((btn) => {
-                btn.classList.remove('active-link');
-                btn.setAttribute('aria-selected', 'false');
-            });
-            tabContents.forEach((content) => content.classList.remove('active-tab'));
-
-            button.classList.add('active-link');
-            button.setAttribute('aria-selected', 'true');
-
-            const targetElement = document.getElementById(targetTab);
-            if (targetElement) {
-                targetElement.classList.add('active-tab');
-
-                const rows = targetElement.querySelectorAll('.spec-row');
-                if (window.gsap && rows.length && !prefersReducedMotion()) {
-                    window.gsap.fromTo(
-                        rows,
-                        { y: 8, autoAlpha: 0.4 },
-                        { y: 0, autoAlpha: 1, duration: 0.28, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
-                    );
-                }
-
-                if (window.ScrollTrigger) {
-                    window.ScrollTrigger.refresh();
-                }
-            }
-        });
-    });
-
-    // Interactive Stack Inspector inside Skills tab
-    const stackChips = document.querySelectorAll('.stack-chip');
-    const specRows = document.querySelectorAll('#skills .spec-row');
-    const stackInspectorText = document.getElementById('stackInspectorText');
-
-    function updateInspectorText(text) {
-        if (!stackInspectorText || !text) return;
-        stackInspectorText.textContent = text;
-        if (window.gsap && !prefersReducedMotion()) {
-            window.gsap.fromTo(
-                stackInspectorText,
-                { y: 4, autoAlpha: 0.5 },
-                { y: 0, autoAlpha: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
-            );
-        }
-    }
-
-    stackChips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-            stackChips.forEach((c) => c.classList.remove('is-active'));
-            chip.classList.add('is-active');
-            updateInspectorText(chip.getAttribute('data-chip-spec'));
-        });
-    });
-
-    specRows.forEach((row) => {
-        row.addEventListener('click', () => {
-            specRows.forEach((r) => r.classList.remove('is-selected'));
-            row.classList.add('is-selected');
-            updateInspectorText(row.getAttribute('data-skill-spec'));
-        });
-    });
-
-    // ----------------------------------------------------
-    // 6. Toast Notifications & Clipboard Copy Utility
+    // 2. Toast Notifications & Clipboard Copy
     // ----------------------------------------------------
     const toast = document.getElementById('toast');
     let toastTimeout;
@@ -250,7 +80,7 @@
 
     const cvBtn = document.getElementById('cvDownloadBtn');
     cvBtn?.addEventListener('click', () => {
-        showToast('CV download started.', 'success');
+        showToast(t('toast.cv'), 'success');
     });
 
     document.querySelectorAll('.copy-btn').forEach((btn) => {
@@ -261,162 +91,432 @@
             try {
                 await navigator.clipboard.writeText(textToCopy);
                 const span = btn.querySelector('span');
-                const originalText = span ? span.textContent : 'Copy';
-                if (span) span.textContent = 'Copied!';
+                if (span) span.textContent = t('contact.copied');
                 btn.classList.add('is-copied');
-                showToast(`Copied ${textToCopy} to clipboard!`, 'success');
+                showToast(t('toast.copied', { val: textToCopy }), 'success');
 
                 setTimeout(() => {
-                    if (span) span.textContent = originalText;
+                    if (span) span.textContent = t('contact.copy');
                     btn.classList.remove('is-copied');
                 }, 2000);
             } catch (err) {
                 console.error('Clipboard copy failed:', err);
-                showToast('Unable to copy to clipboard.', 'error');
+                showToast(t('toast.copyFail'), 'error');
             }
         });
     });
 
     // ----------------------------------------------------
-    // 7. Multi-Endpoint Interactive REST API Console
+    // 3. Cursor-Tracked Radial Spotlight Cards
     // ----------------------------------------------------
-    function escapeHtmlValue(value) {
-        return String(value)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+    document.querySelectorAll('[data-spotlight]').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+    });
+
+    // ----------------------------------------------------
+    // 4. 5-Page Paginated SPA Router + Mobile Nav Drawer
+    // ----------------------------------------------------
+    const PAGES = ['home', 'about', 'focus', 'projects', 'contact'];
+    let currentPage = 'home';
+
+    const mobileMenu = document.getElementById('sidemenu');
+    const openMenuBtn = document.querySelector('.open-icon');
+    const closeMenuBtn = document.querySelector('.close-icon');
+    const pagerPrevBtn = document.getElementById('pagerPrevBtn');
+    const pagerNextBtn = document.getElementById('pagerNextBtn');
+    const pagerStatusText = document.getElementById('pagerStatusText');
+    const pagerPageButtons = document.querySelectorAll('.pager-page[data-page-target]');
+
+    function openMobileMenu() {
+        mobileMenu?.classList.add('is-open');
     }
 
-    function getSortedPosts() {
-        const registry = window.POSTS_REGISTRY || [];
-        return registry.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+    function closeMobileMenu() {
+        mobileMenu?.classList.remove('is-open');
     }
 
-    function getSiteRootPrefix() {
-        return window.location.pathname.includes('/posts/') ? '../' : './';
+    openMenuBtn?.addEventListener('click', openMobileMenu);
+    closeMenuBtn?.addEventListener('click', closeMobileMenu);
+
+    function updateSitePagerUI() {
+        const idx = Math.max(0, PAGES.indexOf(currentPage));
+        if (pagerPrevBtn) pagerPrevBtn.disabled = idx <= 0;
+        if (pagerNextBtn) pagerNextBtn.disabled = idx >= PAGES.length - 1;
+
+        pagerPageButtons.forEach((btn) => {
+            const target = btn.getAttribute('data-page-target');
+            const isMatch = target === currentPage;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-current', isMatch ? 'page' : 'false');
+            btn.setAttribute('title', t(`nav.${target}`));
+        });
+
+        if (pagerStatusText) {
+            pagerStatusText.textContent = t('pager.status', {
+                current: idx + 1,
+                total: PAGES.length,
+                section: t(`nav.${currentPage}`)
+            });
+        }
     }
 
-    function buildPostsPayload(ms) {
-        const posts = getSortedPosts();
-        const limit = 3;
-        const totalPages = Math.max(1, Math.ceil(posts.length / limit));
-        const pageRows = posts.slice(0, limit).map((post) => {
-            const tags = post.tags.map(escapeHtmlValue).join('", "');
-            return `    { <span class="json-k">"entry"</span>: <span class="json-s">"${post.entryNo}"</span>, <span class="json-k">"title"</span>: <span class="json-s">"${escapeHtmlValue(post.title)}"</span>, <span class="json-k">"readingTime"</span>: <span class="json-n">${post.readingTime}</span>, <span class="json-k">"tags"</span>: [<span class="json-s">"${tags}"</span>] }`;
-        }).join(',\n');
-        return `{
-  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
-  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
-  <span class="json-k">"endpoint"</span>: <span class="json-s">"DevLogController.findAll(Pageable)"</span>,
-  <span class="json-k">"page"</span>: <span class="json-n">1</span>,
-  <span class="json-k">"totalPages"</span>: <span class="json-n">${totalPages}</span>,
-  <span class="json-k">"totalElements"</span>: <span class="json-n">${posts.length}</span>,
-  <span class="json-k">"data"</span>: [
-${pageRows}
-  ]
-}`;
+    function goToPage(pageId, options = {}) {
+        const targetPage = PAGES.includes(pageId) ? pageId : 'home';
+        const changed = targetPage !== currentPage || options.force;
+        currentPage = targetPage;
+
+        closeMobileMenu();
+
+        document.querySelectorAll('.page-view').forEach((section) => {
+            const match = section.getAttribute('data-page') === targetPage;
+            section.classList.toggle('is-active', match);
+        });
+
+        document.querySelectorAll('#sidemenu a[data-page-link]').forEach((link) => {
+            link.classList.toggle('active-nav', link.getAttribute('data-page-link') === targetPage);
+        });
+
+        updateSitePagerUI();
+
+        if (!options.skipHash && window.location.hash !== `#${targetPage}`) {
+            window.history.replaceState(null, '', `#${targetPage}`);
+        }
+
+        if (!options.skipScroll) {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+
+        if (changed && window.gsap && !prefersReducedMotion()) {
+            const activeEl = document.querySelector(`.page-view[data-page="${targetPage}"]`);
+            if (activeEl) {
+                window.gsap.fromTo(
+                    activeEl,
+                    { y: 12, autoAlpha: 0.35 },
+                    { y: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+                );
+            }
+        }
     }
 
-    function buildPostsPreviewDom() {
-        return getSortedPosts().slice(0, 3).map((post) => `
-        <div class="console-entry-mini">
-            <span class="console-entry-mini-no">${post.entryNo}</span>
-            <span class="console-entry-mini-title">${escapeHtmlValue(post.title)}</span>
-            <span class="console-entry-mini-meta">${post.readingTime} min</span>
-        </div>`).join('');
+    document.querySelectorAll('[data-page-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const target = link.getAttribute('data-page-link');
+            if (target && PAGES.includes(target)) {
+                e.preventDefault();
+                goToPage(target);
+            }
+        });
+    });
+
+    pagerPrevBtn?.addEventListener('click', () => {
+        const idx = PAGES.indexOf(currentPage);
+        if (idx > 0) goToPage(PAGES[idx - 1]);
+    });
+
+    pagerNextBtn?.addEventListener('click', () => {
+        const idx = PAGES.indexOf(currentPage);
+        if (idx < PAGES.length - 1) goToPage(PAGES[idx + 1]);
+    });
+
+    pagerPageButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-page-target');
+            if (target) goToPage(target);
+        });
+    });
+
+    window.addEventListener('hashchange', () => {
+        const hashPage = window.location.hash.replace('#', '').toLowerCase();
+        if (PAGES.includes(hashPage) && hashPage !== currentPage) {
+            goToPage(hashPage, { skipHash: true });
+        }
+    });
+
+    window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.altKey && e.key === 'ArrowRight') {
+            const idx = PAGES.indexOf(currentPage);
+            if (idx < PAGES.length - 1) {
+                e.preventDefault();
+                goToPage(PAGES[idx + 1]);
+            }
+        } else if (e.altKey && e.key === 'ArrowLeft') {
+            const idx = PAGES.indexOf(currentPage);
+            if (idx > 0) {
+                e.preventDefault();
+                goToPage(PAGES[idx - 1]);
+            }
+        }
+    });
+
+    // ----------------------------------------------------
+    // 5. Hero Interactive System Topology Pipeline
+    // ----------------------------------------------------
+    const ledgerItems = document.querySelectorAll('.ledger-item');
+    const topoNodes = {
+        web: document.getElementById('topoNodeWeb'),
+        backend: document.getElementById('topoNodeBackend'),
+        math: document.getElementById('topoNodeMath')
+    };
+    const topoDescText = document.getElementById('topoDescText');
+    const topoLatencyVal = document.getElementById('topoLatencyVal');
+    let activeTopoKey = 'web';
+
+    function activateTopologyNode(nodeKey) {
+        if (!topoNodes[nodeKey]) return;
+        activeTopoKey = nodeKey;
+
+        ledgerItems.forEach((item) => {
+            const active = item.getAttribute('data-node') === nodeKey;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        Object.keys(topoNodes).forEach((key) => {
+            topoNodes[key]?.classList.toggle('is-active', key === nodeKey);
+        });
+
+        if (topoDescText) topoDescText.textContent = t(`topo.${nodeKey}.desc`);
+        if (topoLatencyVal) topoLatencyVal.textContent = t(`topo.${nodeKey}.latency`);
     }
 
+    ledgerItems.forEach((item) => {
+        const trigger = () => activateTopologyNode(item.getAttribute('data-node'));
+        item.addEventListener('click', trigger);
+        item.addEventListener('mouseenter', trigger);
+    });
+
+    // ----------------------------------------------------
+    // 6. About Tabs & Interactive Stack Inspector
+    // ----------------------------------------------------
+    const tabLinks = document.querySelectorAll('.tab-links');
+    const tabContents = document.querySelectorAll('.tab-contents');
+
+    tabLinks.forEach((button) => {
+        button.addEventListener('click', () => {
+            const targetTab = button.dataset.tab;
+            if (!targetTab) return;
+
+            tabLinks.forEach((btn) => {
+                btn.classList.remove('active-link');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            tabContents.forEach((content) => content.classList.remove('active-tab'));
+
+            button.classList.add('active-link');
+            button.setAttribute('aria-selected', 'true');
+
+            const targetElement = document.getElementById(targetTab);
+            if (targetElement) {
+                targetElement.classList.add('active-tab');
+                const items = targetElement.querySelectorAll('.spec-row, .beyond-card');
+                if (window.gsap && items.length && !prefersReducedMotion()) {
+                    window.gsap.fromTo(
+                        items,
+                        { y: 8, autoAlpha: 0.4 },
+                        { y: 0, autoAlpha: 1, duration: 0.28, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+                    );
+                }
+            }
+        });
+    });
+
+    const stackChips = document.querySelectorAll('.stack-chip');
+    const specRows = document.querySelectorAll('#skills .spec-row');
+    const stackInspectorText = document.getElementById('stackInspectorText');
+    let activeInspectorKey = 'about.chip.ts.spec';
+
+    function updateInspectorKey(key) {
+        if (!stackInspectorText || !key) return;
+        activeInspectorKey = key;
+        stackInspectorText.textContent = t(key);
+        if (window.gsap && !prefersReducedMotion()) {
+            window.gsap.fromTo(
+                stackInspectorText,
+                { y: 4, autoAlpha: 0.5 },
+                { y: 0, autoAlpha: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+            );
+        }
+    }
+
+    stackChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+            stackChips.forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            updateInspectorKey(chip.getAttribute('data-chip-key'));
+        });
+    });
+
+    specRows.forEach((row) => {
+        row.addEventListener('click', () => {
+            specRows.forEach((r) => r.classList.remove('is-selected'));
+            row.classList.add('is-selected');
+            updateInspectorKey(row.getAttribute('data-skill-key'));
+        });
+    });
+
+    // ----------------------------------------------------
+    // 7. Projects Sub-Pagination (3 cards per set)
+    // ----------------------------------------------------
+    const projectCards = Array.from(document.querySelectorAll('#projectsGrid .project-card'));
+    const projectsSubPager = document.getElementById('projectsSubPager');
+    const PROJECTS_PER_PAGE = 3;
+    let currentProjectSubPage = 1;
+
+    function renderProjectsSubPage(pageOverride) {
+        if (!projectCards.length || !projectsSubPager) return;
+        const total = projectCards.length;
+        const totalPages = Math.max(1, Math.ceil(total / PROJECTS_PER_PAGE));
+        let page = typeof pageOverride === 'number' ? pageOverride : currentProjectSubPage;
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+        currentProjectSubPage = page;
+
+        const startIdx = (page - 1) * PROJECTS_PER_PAGE;
+        const endIdx = Math.min(startIdx + PROJECTS_PER_PAGE, total);
+
+        projectCards.forEach((card, i) => {
+            card.classList.toggle('is-hidden-page', i < startIdx || i >= endIdx);
+        });
+
+        projectsSubPager.innerHTML = '';
+        projectsSubPager.hidden = totalPages <= 1;
+        if (totalPages <= 1) return;
+
+        const statusSpan = document.createElement('span');
+        statusSpan.className = 'subpager-status';
+        statusSpan.textContent = t('projects.sub.status', {
+            from: startIdx + 1,
+            to: endIdx,
+            total,
+            page,
+            pages: totalPages
+        });
+        projectsSubPager.appendChild(statusSpan);
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'pager-btn';
+        prevBtn.textContent = t('projects.sub.prev');
+        prevBtn.disabled = page <= 1;
+        prevBtn.addEventListener('click', () => {
+            renderProjectsSubPage(page - 1);
+            animateVisibleProjects();
+        });
+        projectsSubPager.appendChild(prevBtn);
+
+        for (let p = 1; p <= totalPages; p++) {
+            const pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = 'pager-page' + (p === page ? ' is-active' : '');
+            pBtn.textContent = String(p);
+            pBtn.setAttribute('aria-label', `${p}`);
+            pBtn.addEventListener('click', () => {
+                renderProjectsSubPage(p);
+                animateVisibleProjects();
+            });
+            projectsSubPager.appendChild(pBtn);
+        }
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'pager-btn';
+        nextBtn.textContent = t('projects.sub.next');
+        nextBtn.disabled = page >= totalPages;
+        nextBtn.addEventListener('click', () => {
+            renderProjectsSubPage(page + 1);
+            animateVisibleProjects();
+        });
+        projectsSubPager.appendChild(nextBtn);
+    }
+
+    function animateVisibleProjects() {
+        const visible = projectCards.filter((c) => !c.classList.contains('is-hidden-page'));
+        if (window.gsap && visible.length && !prefersReducedMotion()) {
+            window.gsap.fromTo(
+                visible,
+                { y: 10, autoAlpha: 0.45 },
+                { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+            );
+        }
+    }
+
+    // ----------------------------------------------------
+    // 8. Multi-Endpoint Interactive REST API Console (Preserved)
+    // ----------------------------------------------------
     const consolePresetsData = {
-        quiz: {
+        ngankeo: {
             method: 'GET',
-            url: '/api/v1/quiz/generate?category=algorithms',
-            engine: 'Spring Boot 3.x',
-            status: '200 OK · ACID Enforced',
-            baseLatency: 14,
-            previewImg: './image/IMG_0101.PNG',
-            json: (ms) => `{
-  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
-  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
-  <span class="json-k">"quizId"</span>: <span class="json-s">"qz-8421b"</span>,
-  <span class="json-k">"questions"</span>: [
-    { <span class="json-k">"id"</span>: <span class="json-n">101</span>, <span class="json-k">"type"</span>: <span class="json-s">"BINARY_TREE"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"MEDIUM"</span> },
-    { <span class="json-k">"id"</span>: <span class="json-n">102</span>, <span class="json-k">"type"</span>: <span class="json-s">"GRAPH_BFS"</span>, <span class="json-k">"difficulty"</span>: <span class="json-s">"HARD"</span> }
-  ]
-}`,
-            sql: `<span class="json-k">SELECT</span> q.id, q.title, q.difficulty
-<span class="json-k">FROM</span> questions q
-<span class="json-k">JOIN</span> quiz_categories c <span class="json-k">ON</span> q.cat_id = c.id
-<span class="json-k">WHERE</span> c.code = <span class="json-s">'ALGO'</span>
-<span class="json-k">ORDER BY</span> RAND()
-<span class="json-k">LIMIT</span> <span class="json-n">10</span>;
-<span class="json-s">-- Index: idx_quiz_cat (0.84ms)</span>`
-        },
-        warning: {
-            method: 'POST',
-            url: '/api/v1/academic/predict-warning',
-            engine: 'R Studio · Random Forest',
-            status: '200 OK · AUC 0.93',
-            baseLatency: 19,
-            previewImg: './image/pj2.png',
-            json: (ms) => `{
-  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
-  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
-  <span class="json-k">"model"</span>: <span class="json-s">"RandomForest_v2 (500 trees)"</span>,
-  <span class="json-k">"aucScore"</span>: <span class="json-n">0.93</span>,
-  <span class="json-k">"prediction"</span>: {
-    <span class="json-k">"studentId"</span>: <span class="json-s">"HUS-230014"</span>,
-    <span class="json-k">"riskLevel"</span>: <span class="json-s">"EARLY_INTERVENTION"</span>,
-    <span class="json-k">"confidence"</span>: <span class="json-n">0.914</span>
-  }
-}`,
-            sql: `<span class="json-k">SELECT</span> s.student_id, s.gpa_delta, s.attendance_rate
-<span class="json-k">FROM</span> academic_records s
-<span class="json-k">WHERE</span> s.semester = <span class="json-s">'2025-1'</span>
-  <span class="json-k">AND</span> s.credits_attempted &gt;= <span class="json-n">15</span>;
-<span class="json-s">-- R Studio Feature Pipeline: 500 trees evaluated</span>`
-        },
-        optimize: {
-            method: 'POST',
-            url: '/api/v1/optimize/complexity-solver',
-            engine: 'Java · Algorithmic Core',
-            status: '200 OK · O(N log N)',
-            baseLatency: 8,
-            previewImg: './image/chillguy.png',
-            json: (ms) => `{
-  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
-  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
-  <span class="json-k">"complexityBefore"</span>: <span class="json-s">"O(2^N) · 1420ms"</span>,
-  <span class="json-k">"complexityAfter"</span>: <span class="json-s">"O(N log N) · ${ms}ms"</span>,
-  <span class="json-k">"speedupFactor"</span>: <span class="json-s">"99.4% reduction"</span>,
-  <span class="json-k">"memorySaved"</span>: <span class="json-s">"64.2%"</span>
-}`,
-            sql: `<span class="json-k">EXPLAIN ANALYZE</span>
-<span class="json-k">WITH</span> sorted_nodes <span class="json-k">AS</span> (
-  <span class="json-k">SELECT</span> node_id, weight <span class="json-k">FROM</span> workload_graph
-  <span class="json-k">ORDER BY</span> weight <span class="json-k">ASC</span>
-)
-<span class="json-k">SELECT</span> COUNT(*) <span class="json-k">FROM</span> sorted_nodes;
-<span class="json-s">-- Execution Time: 0.62ms (O(N log N) merge-index)</span>`
-        },
-        posts: {
-            method: 'GET',
-            url: '/api/v1/posts?page=1&limit=3',
-            engine: 'Spring Boot 3.x · Dev Log Service',
-            status: '200 OK · 4 entries',
+            url: '/api/v1/ngankeo/digest?schedule=21:00',
+            engine: 'Workers & Hono (D1)',
+            status: '200 OK · Nightly Digest',
             baseLatency: 11,
-            previewHtml: true,
-            json: (ms) => buildPostsPayload(ms),
-            sql: `<span class="json-k">SELECT</span> entry_no, title, reading_time, published_at
-<span class="json-k">FROM</span> dev_log_entries
-<span class="json-k">WHERE</span> is_published = <span class="json-k">TRUE</span>
-<span class="json-k">ORDER BY</span> published_at <span class="json-k">DESC</span>
-<span class="json-k">LIMIT</span> <span class="json-n">3</span> <span class="json-k">OFFSET</span> <span class="json-n">0</span>;
-<span class="json-s">-- Page 1/2 · 4 rows total · idx_devlog_published</span>`
+            previewImg: './image/proj-ngankeo.jpg',
+            json: (ms) => `{
+  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
+  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
+  <span class="json-k">"bot"</span>: <span class="json-s">"Ngan Keo Telegram Bot"</span>,
+  <span class="json-k">"digestWindow"</span>: <span class="json-s">"21:00 ICT"</span>,
+  <span class="json-k">"bookmarksCount"</span>: <span class="json-n">7</span>,
+  <span class="json-k">"aiTopics"</span>: [<span class="json-s">"Backend"</span>, <span class="json-s">"Applied Math"</span>, <span class="json-s">"Cloudflare Edge"</span>]
+}`,
+            sql: `<span class="json-k">SELECT</span> b.id, b.url, b.ai_topic, b.created_at
+<span class="json-k">FROM</span> bookmarks b
+<span class="json-k">WHERE</span> b.digested = <span class="json-n">0</span>
+  <span class="json-k">AND</span> b.chat_id = <span class="json-s">'tquang39'</span>
+<span class="json-k">ORDER BY</span> b.created_at <span class="json-k">DESC</span>;
+<span class="json-s">-- Cloudflare D1 SQLite Edge Query (1.1ms)</span>`
+        },
+        mcdc: {
+            method: 'POST',
+            url: '/api/v1/aeb/evaluate-mcdc',
+            engine: 'TypeScript, React & Vitest',
+            status: '200 OK · 100% MC/DC Covered',
+            baseLatency: 7,
+            previewImg: './image/proj-mcdc-aeb.png',
+            json: (ms) => `{
+  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
+  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
+  <span class="json-k">"formula"</span>: <span class="json-s">"AEB_TRIGGER = C1 &amp;&amp; (C2 || !C3)"</span>,
+  <span class="json-k">"mcdcCoverage"</span>: <span class="json-s">"100% (4/4 minimal test pairs)"</span>,
+  <span class="json-k">"course"</span>: <span class="json-s">"Applied Logic · VNU-HUS"</span>
+}`,
+            sql: `<span class="json-s">// MC/DC Independence Pairs (Vitest Verified)</span>
+<span class="json-k">TEST_CASE</span> <span class="json-n">#1</span>: C1=<span class="json-n">T</span>, C2=<span class="json-n">T</span>, C3=<span class="json-n">T</span> -&gt; <span class="json-s">BRAKE_ENGAGED</span>
+<span class="json-k">TEST_CASE</span> <span class="json-n">#2</span>: C1=<span class="json-n">F</span>, C2=<span class="json-n">T</span>, C3=<span class="json-n">T</span> -&gt; <span class="json-s">IDLE (Proves C1)</span>
+<span class="json-k">TEST_CASE</span> <span class="json-n">#3</span>: C1=<span class="json-n">T</span>, C2=<span class="json-n">F</span>, C3=<span class="json-n">T</span> -&gt; <span class="json-s">IDLE (Proves C2)</span>
+<span class="json-k">TEST_CASE</span> <span class="json-n">#4</span>: C1=<span class="json-n">T</span>, C2=<span class="json-n">F</span>, C3=<span class="json-n">F</span> -&gt; <span class="json-s">BRAKE_ENGAGED (Proves C3)</span>`
+        },
+        album: {
+            method: 'GET',
+            url: '/api/v1/album/mim-70th?era=1956-2026',
+            engine: 'TypeScript, React & Vite',
+            status: '200 OK · 8 Historical Chapters',
+            baseLatency: 9,
+            previewImg: './image/proj-album-70th.png',
+            json: (ms) => `{
+  <span class="json-k">"status"</span>: <span class="json-n">200</span>,
+  <span class="json-k">"latency"</span>: <span class="json-s">"${ms}ms"</span>,
+  <span class="json-k">"milestone"</span>: <span class="json-s">"70 Years MIM - VNU-HUS (1956-2026)"</span>,
+  <span class="json-k">"chapters"</span>: <span class="json-n">8</span>,
+  <span class="json-k">"photosIndexed"</span>: <span class="json-n">59</span>,
+  <span class="json-k">"repo"</span>: <span class="json-s">"tquang39/70th-anniversary-album"</span>
+}`,
+            sql: `<span class="json-k">SELECT</span> c.chapter_no, c.title, COUNT(p.id) <span class="json-k">AS</span> photos
+<span class="json-k">FROM</span> album_chapters c
+<span class="json-k">JOIN</span> archive_photos p <span class="json-k">ON</span> p.chapter_id = c.id
+<span class="json-k">WHERE</span> c.year_range <span class="json-k">BETWEEN</span> <span class="json-n">1956</span> <span class="json-k">AND</span> <span class="json-n">2026</span>
+<span class="json-k">GROUP BY</span> c.chapter_no;
+<span class="json-s">-- 59 curated photos across 8 eras</span>`
         }
     };
 
-    let currentPresetKey = 'quiz';
+    let currentPresetKey = 'ngankeo';
     const presetChips = document.querySelectorAll('.preset-chip');
     const consoleTabs = document.querySelectorAll('.console-tab-btn');
     const consoleViews = {
@@ -432,30 +532,31 @@ ${pageRows}
     const consoleEngineLabel = document.getElementById('consoleEngineLabel');
     const consoleStatusBadge = document.getElementById('consoleStatusBadge');
     const consolePreviewImg = document.getElementById('consolePreviewImg');
+    const consoleImgWrap = document.getElementById('consoleImgWrap');
     const consolePreviewDom = document.getElementById('consolePreviewDom');
     const consoleReqProgress = document.getElementById('consoleReqProgress');
     const runEndpointBtn = document.getElementById('runEndpointBtn');
 
     function switchConsoleTab(targetView) {
         if (!targetView) return;
-        consoleTabs.forEach((t) => {
-            t.classList.toggle('is-active', t.getAttribute('data-console-tab') === targetView);
+        consoleTabs.forEach((tabBtn) => {
+            tabBtn.classList.toggle('is-active', tabBtn.getAttribute('data-console-tab') === targetView);
         });
         Object.keys(consoleViews).forEach((key) => {
             consoleViews[key]?.classList.toggle('is-active', key === targetView);
         });
     }
 
-    consoleTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-            switchConsoleTab(tab.getAttribute('data-console-tab'));
+    consoleTabs.forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+            switchConsoleTab(tabBtn.getAttribute('data-console-tab'));
         });
     });
 
     let isQueryRunning = false;
 
     function executeConsolePreset(presetKey, showNotification = true) {
-        const data = consolePresetsData[presetKey] || consolePresetsData.quiz;
+        const data = consolePresetsData[presetKey] || consolePresetsData.ngankeo;
         currentPresetKey = presetKey;
 
         presetChips.forEach((chip) => {
@@ -467,33 +568,44 @@ ${pageRows}
         if (consoleEngineLabel) consoleEngineLabel.textContent = data.engine;
         if (consoleStatusBadge) consoleStatusBadge.textContent = data.status;
         if (consoleSqlCode) consoleSqlCode.innerHTML = data.sql;
+
         if (consolePreviewImg) {
             if (data.previewImg) {
                 consolePreviewImg.src = data.previewImg;
                 consolePreviewImg.hidden = false;
+                if (consoleImgWrap) consoleImgWrap.hidden = false;
             } else {
                 consolePreviewImg.hidden = true;
+                if (consoleImgWrap) consoleImgWrap.hidden = true;
             }
         }
         if (consolePreviewDom) {
-            const useDomPreview = Boolean(data.previewHtml);
-            consolePreviewDom.hidden = !useDomPreview;
-            if (useDomPreview) consolePreviewDom.innerHTML = buildPostsPreviewDom();
+            if (typeof data.previewDom === 'function') {
+                consolePreviewDom.innerHTML = data.previewDom();
+                consolePreviewDom.hidden = false;
+            } else {
+                consolePreviewDom.hidden = true;
+            }
         }
 
         if (isQueryRunning) return;
         isQueryRunning = true;
 
         const btnSpan = runEndpointBtn ? runEndpointBtn.querySelector('span') : null;
-        if (btnSpan) btnSpan.textContent = 'Running';
+        if (btnSpan) btnSpan.textContent = t('projects.console.running');
 
         if (window.gsap && consoleReqProgress && !prefersReducedMotion()) {
             window.gsap.fromTo(
                 consoleReqProgress,
                 { scaleX: 0, autoAlpha: 1 },
-                { scaleX: 1, duration: 0.22, ease: 'power2.out', onComplete: () => {
-                    window.gsap.to(consoleReqProgress, { autoAlpha: 0, duration: 0.2 });
-                }}
+                {
+                    scaleX: 1,
+                    duration: 0.22,
+                    ease: 'power2.out',
+                    onComplete: () => {
+                        window.gsap.to(consoleReqProgress, { autoAlpha: 0, duration: 0.2 });
+                    }
+                }
             );
         }
 
@@ -510,7 +622,7 @@ ${pageRows}
                     { y: 0, autoAlpha: 1, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
                 );
             }
-            if (btnSpan) btnSpan.textContent = 'Send';
+            if (btnSpan) btnSpan.textContent = t('projects.console.send');
             isQueryRunning = false;
 
             if (showNotification) {
@@ -534,52 +646,79 @@ ${pageRows}
         executeConsolePreset(currentPresetKey, true);
     });
 
-    // External Triggers that jump to API Console and load a preset
     document.querySelectorAll('[data-console-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
-            const preset = btn.getAttribute('data-console-preset') || 'quiz';
-            smoothScrollToSelector('#quizApiConsole');
+            const preset = btn.getAttribute('data-console-preset') || 'ngankeo';
+            goToPage('projects');
             switchConsoleTab('response');
-            setTimeout(() => executeConsolePreset(preset, true), 320);
+            setTimeout(() => executeConsolePreset(preset, true), 260);
         });
     });
 
     document.querySelectorAll('[data-console-tab-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const tabName = btn.getAttribute('data-console-tab-jump') || 'sql';
-            smoothScrollToSelector('#quizApiConsole');
+            goToPage('projects');
             switchConsoleTab(tabName);
-            showToast('Switched console to SQL schema view.', 'success');
+            showToast(t('toast.sqlTab'), 'success');
         });
     });
 
-    const heroTestApiBtn = document.getElementById('heroTestApiBtn');
-    heroTestApiBtn?.addEventListener('click', () => {
-        smoothScrollToSelector('#quizApiConsole');
+    document.getElementById('heroTestApiBtn')?.addEventListener('click', () => {
+        goToPage('projects');
         switchConsoleTab('response');
-        setTimeout(() => executeConsolePreset('quiz', true), 350);
+        setTimeout(() => executeConsolePreset('ngankeo', true), 260);
     });
 
     // ----------------------------------------------------
-    // 7b. Command Palette — inject Dev Log entries from registry
-    // (must run here so module 8 binds click handlers to them)
+    // 9. Language Switcher Engine (EN / VI)
     // ----------------------------------------------------
-    (function injectPostCommands() {
-        const cmdList = document.getElementById('cmdList');
-        if (!cmdList || !window.POSTS_REGISTRY) return;
-        getSortedPosts().forEach((post) => {
-            const li = document.createElement('li');
-            li.className = 'cmd-item';
-            li.setAttribute('role', 'option');
-            li.setAttribute('tabindex', '0');
-            li.setAttribute('data-cmd-action', `open-post:${post.slug}`);
-            li.innerHTML = `<span class="cmd-item-left"><i class="fa-solid fa-feather"></i> Read: ${escapeHtmlValue(post.title)} (ENTRY ${post.entryNo})</span><span class="cmd-item-tag">Dev Log</span>`;
-            cmdList.appendChild(li);
+    const langToggleBtn = document.getElementById('langToggle');
+    const langOpts = document.querySelectorAll('.lang-opt[data-lang-code]');
+
+    function applyLanguage(lang, notify = false) {
+        currentLang = lang === 'vi' ? 'vi' : 'en';
+        document.documentElement.lang = currentLang;
+        document.title = t('meta.title');
+        localStorage.setItem('portfolio-lang', currentLang);
+
+        langOpts.forEach((opt) => {
+            opt.classList.toggle('is-active', opt.getAttribute('data-lang-code') === currentLang);
         });
-    })();
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (key) el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (key) el.setAttribute('placeholder', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-aria');
+            if (key) el.setAttribute('aria-label', t(key));
+        });
+
+        activateTopologyNode(activeTopoKey);
+        updateInspectorKey(activeInspectorKey);
+        updateSitePagerUI();
+        renderProjectsSubPage(currentProjectSubPage);
+
+        if (notify) {
+            showToast(t('toast.langSwitched'), 'success');
+        }
+    }
+
+    function toggleLanguage() {
+        applyLanguage(currentLang === 'en' ? 'vi' : 'en', true);
+    }
+
+    langToggleBtn?.addEventListener('click', toggleLanguage);
 
     // ----------------------------------------------------
-    // 8. Command Palette Modal (Ctrl+K / Cmd+K)
+    // 10. Command Palette Modal (Ctrl+K / Cmd+K)
     // ----------------------------------------------------
     const cmdDialog = document.getElementById('cmdDialog');
     const cmdPaletteBtn = document.getElementById('cmdPaletteBtn');
@@ -636,42 +775,32 @@ ${pageRows}
 
     function runCommandAction(action) {
         closeCommandPalette();
-        if (action && action.startsWith('open-post:')) {
-            const slug = action.slice('open-post:'.length);
-            window.location.href = getSiteRootPrefix() + 'posts/' + slug + '.html';
+        if (action && action.startsWith('page:')) {
+            goToPage(action.slice('page:'.length));
             return;
         }
         switch (action) {
-            case 'preset-quiz':
-                smoothScrollToSelector('#quizApiConsole');
+            case 'preset-ngankeo':
+            case 'preset-mcdc':
+            case 'preset-album': {
+                const preset = action.replace('preset-', '');
+                goToPage('projects');
                 switchConsoleTab('response');
-                setTimeout(() => executeConsolePreset('quiz', true), 300);
+                setTimeout(() => executeConsolePreset(preset, true), 260);
                 break;
-            case 'preset-warning':
-                smoothScrollToSelector('#quizApiConsole');
-                switchConsoleTab('response');
-                setTimeout(() => executeConsolePreset('warning', true), 300);
-                break;
-            case 'preset-optimize':
-                smoothScrollToSelector('#quizApiConsole');
-                switchConsoleTab('response');
-                setTimeout(() => executeConsolePreset('optimize', true), 300);
-                break;
+            }
             case 'download-cv':
                 cvBtn?.click();
                 break;
             case 'copy-email':
                 navigator.clipboard?.writeText('tungquang2573@gmail.com');
-                showToast('Copied tungquang2573@gmail.com to clipboard!', 'success');
+                showToast(t('toast.copied', { val: 'tungquang2573@gmail.com' }), 'success');
+                break;
+            case 'toggle-lang':
+                toggleLanguage();
                 break;
             case 'toggle-theme':
                 toggleThemeWithAnim();
-                break;
-            case 'goto-contact':
-                smoothScrollToSelector('#contact');
-                break;
-            case 'open-blog':
-                window.location.href = getSiteRootPrefix() + 'blog.html';
                 break;
         }
     }
@@ -689,7 +818,7 @@ ${pageRows}
     });
 
     // ----------------------------------------------------
-    // 9. Contact Form Topic Chips & Real-Time Validation
+    // 11. Contact Form Topic Chips & Real-Time Validation
     // ----------------------------------------------------
     const scriptURL = 'https://script.google.com/macros/s/AKfycbzhyYf5xhpSUc0N7jxexPf83PXnyixGeGVJtzq5eXjNBJPqFgGr7i73MEMuNoh4LQXtSg/exec';
     const contactForm = document.forms['submit-to-google-sheet'];
@@ -713,14 +842,14 @@ ${pageRows}
             chip.addEventListener('click', () => {
                 topicChips.forEach((c) => c.classList.remove('is-active'));
                 chip.classList.add('is-active');
-                const topic = chip.getAttribute('data-topic');
+                const topic = chip.textContent.trim();
                 if (msgInput && topic) {
                     const current = msgInput.value.trim();
-                    const prefix = `[Inquiry: ${topic}] `;
-                    if (!current.startsWith('[Inquiry:')) {
+                    const prefix = `[${topic}] `;
+                    if (!current.startsWith('[')) {
                         msgInput.value = prefix + current;
                     } else {
-                        msgInput.value = current.replace(/^\[Inquiry:[^\]]+\]\s*/, prefix);
+                        msgInput.value = current.replace(/^\[[^\]]+\]\s*/, prefix);
                     }
                     msgInput.focus();
                     if (charCounter) {
@@ -779,19 +908,18 @@ ${pageRows}
             const isMsgValid = validateMessage();
 
             if (!isNameValid || !isEmailValid || !isMsgValid) {
-                showToast('Please correct the highlighted fields before submitting.', 'error');
+                showToast(t('toast.formInvalid'), 'error');
                 return;
             }
 
             if (!submitBtn) return;
             const submitBtnSpan = submitBtn.querySelector('span');
-            const originalText = submitBtnSpan ? submitBtnSpan.textContent : 'Submit';
 
             submitBtn.disabled = true;
             nameInput.disabled = true;
             emailInput.disabled = true;
             msgInput.disabled = true;
-            if (submitBtnSpan) submitBtnSpan.textContent = 'Sending...';
+            if (submitBtnSpan) submitBtnSpan.textContent = t('contact.form.sending');
 
             try {
                 const response = await fetch(scriptURL, {
@@ -800,7 +928,7 @@ ${pageRows}
                 });
 
                 if (response.ok) {
-                    const successMessage = "Thanks for submitting your message. I'll get back to you soon.";
+                    const successMessage = t('toast.formSuccess');
                     if (msgSpan) {
                         msgSpan.textContent = successMessage;
                         msgSpan.className = 'msg-success';
@@ -822,7 +950,7 @@ ${pageRows}
                 }
             } catch (error) {
                 console.error('Submission failed:', error);
-                const failMessage = 'Could not send automatically. Please email tungquang2573@gmail.com directly.';
+                const failMessage = t('toast.formFail');
                 if (msgSpan) {
                     msgSpan.textContent = failMessage;
                     msgSpan.className = 'msg-error';
@@ -833,329 +961,31 @@ ${pageRows}
                 nameInput.disabled = false;
                 emailInput.disabled = false;
                 msgInput.disabled = false;
-                if (submitBtnSpan) submitBtnSpan.textContent = originalText;
+                if (submitBtnSpan) submitBtnSpan.textContent = t('contact.form.submit');
             }
         });
     }
 
     // ----------------------------------------------------
-    // 10. Dev Log & Blog System (registry-driven renderers)
+    // 12. Initial Render & GSAP Motion
     // ----------------------------------------------------
-    function formatDateDisplay(iso) {
-        if (!iso) return '';
-        const parts = iso.split('-');
-        return parts.length === 3 ? `${parts[0]}.${parts[1]}.${parts[2]}` : iso;
-    }
+    const initialHash = window.location.hash.replace('#', '').toLowerCase();
+    applyLanguage(currentLang, false);
+    goToPage(PAGES.includes(initialHash) ? initialHash : 'home', { skipHash: true, skipScroll: true, force: true });
 
-    function createEntryRow(post) {
-        const link = document.createElement('a');
-        link.className = 'devlog-entry';
-        link.href = getSiteRootPrefix() + post.file;
-        link.innerHTML = `
-            <span class="devlog-entry-no">ENTRY ${post.entryNo}</span>
-            <span class="devlog-entry-main">
-                <span class="devlog-entry-title">${escapeHtmlValue(post.title)}</span>
-                <span class="devlog-entry-excerpt">${escapeHtmlValue(post.excerpt)}</span>
-                <span class="devlog-entry-meta">
-                    <span>${formatDateDisplay(post.date)}</span>
-                    <span>·</span>
-                    <span>${post.readingTime} min read</span>
-                    <span>·</span>
-                    <span>${escapeHtmlValue(post.tags.join(' / '))}</span>
-                </span>
-            </span>
-            <span class="devlog-entry-arrow" aria-hidden="true">→</span>`;
-        return link;
-    }
-
-    function renderDevlogLatest() {
-        const container = document.getElementById('devlogLatest');
-        if (!container) return;
-        container.innerHTML = '';
-        getSortedPosts().slice(0, 3).forEach((post) => {
-            container.appendChild(createEntryRow(post));
-        });
-    }
-
-    function renderBlogArchive(pageOverride) {
-        const listEl = document.getElementById('blogList');
-        const pagerEl = document.getElementById('blogPager');
-        const kickerEl = document.getElementById('blogKicker');
-        if (!listEl || !pagerEl) return;
-
-        const posts = getSortedPosts();
-        const perPage = window.POSTS_PER_PAGE || 3;
-        const totalPages = Math.max(1, Math.ceil(posts.length / perPage));
-
-        let page = typeof pageOverride === 'number'
-            ? pageOverride
-            : parseInt(new URLSearchParams(window.location.search).get('page'), 10);
-        if (!Number.isFinite(page) || page < 1 || page > totalPages) page = 1;
-
-        const start = (page - 1) * perPage;
-        const pagePosts = posts.slice(start, start + perPage);
-
-        listEl.innerHTML = '';
-        if (!pagePosts.length) {
-            listEl.innerHTML = '<p class="blog-empty">// no entries yet — dev log is warming up</p>';
-        } else {
-            pagePosts.forEach((post) => listEl.appendChild(createEntryRow(post)));
-        }
-
-        if (kickerEl) {
-            kickerEl.textContent = `GET /api/v1/posts?page=${page}&limit=${perPage}`;
-        }
-
-        pagerEl.innerHTML = '';
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'pager-btn';
-        prevBtn.innerHTML = '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Prev';
-        prevBtn.disabled = page <= 1;
-        prevBtn.addEventListener('click', () => goToBlogPage(page - 1));
-
-        const center = document.createElement('div');
-        center.className = 'pager-center';
-        const status = document.createElement('span');
-        status.className = 'pager-status';
-        status.textContent = `${posts.length} entries · page ${page} of ${totalPages}`;
-        const pages = document.createElement('div');
-        pages.className = 'pager-pages';
-        for (let p = 1; p <= totalPages; p++) {
-            const pageBtn = document.createElement('button');
-            pageBtn.type = 'button';
-            pageBtn.className = 'pager-page' + (p === page ? ' is-active' : '');
-            pageBtn.textContent = String(p);
-            pageBtn.setAttribute('aria-label', `Page ${p}`);
-            pageBtn.addEventListener('click', () => goToBlogPage(p));
-            pages.appendChild(pageBtn);
-        }
-        center.appendChild(status);
-        center.appendChild(pages);
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'pager-btn';
-        nextBtn.innerHTML = 'Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-        nextBtn.disabled = page >= totalPages;
-        nextBtn.addEventListener('click', () => goToBlogPage(page + 1));
-
-        pagerEl.appendChild(prevBtn);
-        pagerEl.appendChild(center);
-        pagerEl.appendChild(nextBtn);
-
-        const url = new URL(window.location.href);
-        if (page === 1) {
-            url.searchParams.delete('page');
-        } else {
-            url.searchParams.set('page', String(page));
-        }
-        window.history.replaceState({}, '', url);
-    }
-
-    function goToBlogPage(page) {
-        renderBlogArchive(page);
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-        const rows = document.querySelectorAll('#blogList .devlog-entry');
-        if (window.gsap && rows.length && !prefersReducedMotion()) {
-            window.gsap.fromTo(
-                rows,
-                { y: 10, autoAlpha: 0.4 },
-                { y: 0, autoAlpha: 1, duration: 0.3, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
-            );
-        }
-    }
-
-    function buildPostPagerLink(post, dirLabel, isNext) {
-        const link = document.createElement('a');
-        link.className = 'post-pager-link' + (isNext ? ' is-next' : '');
-        link.href = getSiteRootPrefix() + post.file;
-        link.innerHTML = `
-            <span class="post-pager-dir">${dirLabel}</span>
-            <span class="post-pager-title">${escapeHtmlValue(post.title)}</span>`;
-        return link;
-    }
-
-    function renderPostPager() {
-        const pagerEl = document.getElementById('postPager');
-        const slug = document.body.getAttribute('data-post-slug');
-        if (!pagerEl || !slug) return;
-
-        const posts = getSortedPosts();
-        const index = posts.findIndex((p) => p.slug === slug);
-        if (index === -1) return;
-
-        // posts are sorted newest-first: index-1 is newer, index+1 is older
-        const older = posts[index + 1];
-        const newer = posts[index - 1];
-
-        const olderSlot = document.createElement('div');
-        olderSlot.appendChild(older ? buildPostPagerLink(older, '← Older entry', false) : Object.assign(document.createElement('div'), { className: 'post-pager-link post-pager-empty' }));
-
-        const newerSlot = document.createElement('div');
-        newerSlot.appendChild(newer ? buildPostPagerLink(newer, 'Newer entry →', true) : Object.assign(document.createElement('div'), { className: 'post-pager-link post-pager-empty' }));
-
-        pagerEl.appendChild(olderSlot);
-        pagerEl.appendChild(newerSlot);
-    }
-
-    function initReadingProgress() {
-        const bar = document.getElementById('readingProgress');
-        if (!bar) return;
-        const update = () => {
-            const doc = document.documentElement;
-            const max = doc.scrollHeight - window.innerHeight;
-            const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-            bar.style.transform = `scaleX(${ratio})`;
-        };
-        window.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update, { passive: true });
-        update();
-    }
-
-    renderDevlogLatest();
-    renderBlogArchive();
-    renderPostPager();
-    initReadingProgress();
-
-    // ----------------------------------------------------
-    // 11. GSAP Core, ScrollTrigger, SVG Pulses & Magnetic Controls
-    // ----------------------------------------------------
     if (window.gsap) {
-        if (window.ScrollTrigger) {
-            window.gsap.registerPlugin(window.ScrollTrigger);
-        }
-
         const mm = window.gsap.matchMedia();
 
         mm.add(
             {
                 isDesktop: '(min-width: 961px)',
-                isMobile: '(max-width: 960px)',
                 reduceMotion: '(prefers-reduced-motion: reduce)'
             },
             (context) => {
                 const { isDesktop, reduceMotion } = context.conditions;
                 if (reduceMotion) return;
 
-                // 1) Top Scroll Bar & Left Telemetry Spine Fill
-                if (window.ScrollTrigger) {
-                    window.gsap.to('#scrollProgress', {
-                        scaleX: 1,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: document.documentElement,
-                            start: 'top top',
-                            end: 'bottom bottom',
-                            scrub: 0.15
-                        }
-                    });
-
-                    window.gsap.to('#spineFill', {
-                        scaleY: 1,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: document.documentElement,
-                            start: 'top top',
-                            end: 'bottom bottom',
-                            scrub: 0.15
-                        }
-                    });
-
-                    // 2) Active Navigation & Telemetry Spine Nodes on Scroll
-                    const sections = ['header', 'about', 'services', 'portfolio', 'devlog', 'contact'];
-                    sections.forEach((secId) => {
-                        const sec = document.getElementById(secId);
-                        const navLink = document.querySelector(`#sidemenu a[href="#${secId}"]`);
-                        const spineNode = document.querySelector(`.spine-node[data-spine="${secId}"]`);
-                        if (sec) {
-                            window.ScrollTrigger.create({
-                                trigger: sec,
-                                start: 'top 55%',
-                                end: 'bottom 55%',
-                                onToggle: (self) => {
-                                    if (self.isActive) {
-                                        document.querySelectorAll('#sidemenu a').forEach((l) => l.classList.remove('active-nav'));
-                                        navLink?.classList.add('active-nav');
-                                        document.querySelectorAll('.spine-node').forEach((n) => n.classList.remove('is-active'));
-                                        spineNode?.classList.add('is-active');
-                                    }
-                                }
-                            });
-                        }
-                    });
-
-                    // 3) Section Headers Reveal
-                    document.querySelectorAll('section:not(#header)').forEach((sec) => {
-                        const title = sec.querySelector('.section-title');
-                        const label = sec.querySelector('.section-label');
-                        if (title) {
-                            window.gsap.fromTo(
-                                [title, label].filter(Boolean),
-                                { y: 20, autoAlpha: 0.35 },
-                                {
-                                    y: 0,
-                                    autoAlpha: 1,
-                                    duration: 0.55,
-                                    stagger: 0.08,
-                                    ease: 'power2.out',
-                                    scrollTrigger: {
-                                        trigger: sec,
-                                        start: 'top 85%',
-                                        toggleActions: 'play none none none'
-                                    },
-                                    clearProps: 'transform,opacity,visibility'
-                                }
-                            );
-                        }
-                    });
-
-                    // 4) Staggered Service Blueprint Cards
-                    const serviceCards = document.querySelectorAll('.service-card');
-                    if (serviceCards.length) {
-                        window.gsap.fromTo(
-                            serviceCards,
-                            { y: 22, autoAlpha: 0.4 },
-                            {
-                                y: 0,
-                                autoAlpha: 1,
-                                duration: 0.55,
-                                stagger: 0.1,
-                                ease: 'power2.out',
-                                scrollTrigger: {
-                                    trigger: '.services-bento',
-                                    start: 'top 85%',
-                                    toggleActions: 'play none none none'
-                                },
-                                clearProps: 'transform,opacity,visibility'
-                            }
-                        );
-                    }
-
-                    // 5) Staggered Portfolio Items
-                    const workItems = document.querySelectorAll('.work-item-featured, .work-item');
-                    if (workItems.length) {
-                        window.gsap.fromTo(
-                            workItems,
-                            { y: 24, autoAlpha: 0.4 },
-                            {
-                                y: 0,
-                                autoAlpha: 1,
-                                duration: 0.6,
-                                stagger: 0.12,
-                                ease: 'power2.out',
-                                scrollTrigger: {
-                                    trigger: '.work-showcase',
-                                    start: 'top 82%',
-                                    toggleActions: 'play none none none'
-                                },
-                                clearProps: 'transform,opacity,visibility'
-                            }
-                        );
-                    }
-                }
-
-                // 6) Live SVG Data Packet Pulses (Hero Topology & Service Diagrams)
+                // Live SVG Data Packet Pulses
                 window.gsap.fromTo(
                     '.topo-pulse-1',
                     { attr: { cx: 120 }, autoAlpha: 1 },
@@ -1177,20 +1007,7 @@ ${pageRows}
                     { attr: { cx: 250 }, autoAlpha: 0.2, duration: 1.6, delay: 0.8, repeat: -1, ease: 'none' }
                 );
 
-                // 7) Hero Stage Entrance
-                window.gsap.fromTo(
-                    ['.hero-title', '.hero-meta', '.hero-copy', '.hero-actions', '.hero-topology'],
-                    { y: 16 },
-                    {
-                        y: 0,
-                        duration: 0.6,
-                        stagger: 0.06,
-                        ease: 'power3.out',
-                        clearProps: 'transform'
-                    }
-                );
-
-                // 8) Desktop Multi-Layer Parallax on Hero Portrait + Magnetic Buttons
+                // Desktop Hero Portrait Parallax & Magnetic CTAs
                 if (isDesktop) {
                     const portraitStage = document.querySelector('.hero-portrait-stage');
                     const portraitImg = document.querySelector('.hero-portrait-img');
@@ -1205,7 +1022,7 @@ ${pageRows}
                         const c2X = chipRight ? window.gsap.quickTo(chipRight, 'x', { duration: 0.35, ease: 'power3.out' }) : null;
                         const c2Y = chipRight ? window.gsap.quickTo(chipRight, 'y', { duration: 0.35, ease: 'power3.out' }) : null;
 
-                        const onStageMove = (e) => {
+                        portraitStage.addEventListener('mousemove', (e) => {
                             const rect = portraitStage.getBoundingClientRect();
                             const relX = (e.clientX - rect.left) / rect.width - 0.5;
                             const relY = (e.clientY - rect.top) / rect.height - 0.5;
@@ -1215,32 +1032,26 @@ ${pageRows}
                             c1Y?.(relY * -14);
                             c2X?.(relX * 22);
                             c2Y?.(relY * 16);
-                        };
+                        });
 
-                        const onStageLeave = () => {
+                        portraitStage.addEventListener('mouseleave', () => {
                             imgX(0);
                             imgY(0);
                             c1X?.(0);
                             c1Y?.(0);
                             c2X?.(0);
                             c2Y?.(0);
-                        };
-
-                        portraitStage.addEventListener('mousemove', onStageMove);
-                        portraitStage.addEventListener('mouseleave', onStageLeave);
+                        });
                     }
 
-                    // Magnetic CTAs
                     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
                         const xTo = window.gsap.quickTo(btn, 'x', { duration: 0.3, ease: 'power3.out' });
                         const yTo = window.gsap.quickTo(btn, 'y', { duration: 0.3, ease: 'power3.out' });
 
                         btn.addEventListener('mousemove', (e) => {
                             const r = btn.getBoundingClientRect();
-                            const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
-                            const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-                            xTo(dx);
-                            yTo(dy);
+                            xTo((e.clientX - (r.left + r.width / 2)) * 0.18);
+                            yTo((e.clientY - (r.top + r.height / 2)) * 0.22);
                         });
 
                         btn.addEventListener('mouseleave', () => {
@@ -1251,11 +1062,5 @@ ${pageRows}
                 }
             }
         );
-
-        window.addEventListener('load', () => {
-            if (window.ScrollTrigger) {
-                window.ScrollTrigger.refresh();
-            }
-        });
     }
 })();
